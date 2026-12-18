@@ -76,16 +76,33 @@ body {
     10px 0, 6px 0,
     calc(100% - 10px) 0, calc(100% - 6px) 0;
 }
+/* The whole page fits the window on a laptop: the game shrinks (keeping its shape) so the header and the
+   buttons below it stay in view without scrolling. --chrome is the height of everything but the game. */
+:root { --chrome: 372px; }
+@media (max-height: 820px) {
+  :root { --chrome: 236px; }
+  .page { padding-top: 12px; padding-bottom: 12px; }
+  .site-header { margin-bottom: 10px; gap: 12px; }
+  .mascot { width: 44px; height: 44px; }
+  .sign { padding: 6px 24px 8px; }
+  .site-tagline { display: none; }
+  .fence { padding: 16px; }
+  .site-footer { margin-top: 12px; padding: 8px 14px; gap: 10px; }
+  .btn { padding: 9px 18px; font-size: 15px; }
+  .btn-small { padding: 7px 14px; font-size: 13px; }
+}
+
 #unity-fullscreen-container {
   position: relative;
-  width: 100%;
+  width: min(100%, max(420px, calc((100vh - var(--chrome)) * 1.6)));
+  margin: 0 auto;
   aspect-ratio: 16 / 10;
   background: #231f20;
   border: 4px solid var(--wood-dark);
   border-radius: 6px;
   box-shadow: 0 6px 0 rgba(0, 0, 0, .22);
 }
-#unity-fullscreen-container:fullscreen { border: 0; border-radius: 0; box-shadow: none; }
+#unity-fullscreen-container:fullscreen { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
 #unity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: #231f20; display: block; }
 
 /* Loading */
