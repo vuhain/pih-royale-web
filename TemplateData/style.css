@@ -1,18 +1,153 @@
-body { padding: 0; margin: 0 }
-#unity-container { position: absolute }
-#unity-container.unity-desktop { left: 50%; top: 50%; transform: translate(-50%, -50%) }
-#unity-container.unity-mobile { position: fixed; width: 100%; height: 100% }
-.unity-mobile #unity-fullscreen-container { width: 100%; height: 100% }
-#unity-fullscreen-container { position: relative; }
-#unity-canvas { position: absolute; width: 100%; height: 100%; background: #231F20 }
-#unity-loading-container { position: absolute; width: 100%; height: 100%; backdrop-filter: blur(5px); display: none; }
-#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-#unity-logo { width: 154px; height: 130px; background: url('unity-logo-dark.png') no-repeat center }
-#unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; margin-left: 6.5px; background: url('progress-bar-empty-dark.png') no-repeat center }
-#unity-progress-bar-full { width: 0%; height: 18px; margin-top: 10px; background: url('progress-bar-full-dark.png') no-repeat center }
-#unity-footer { position: relative }
-.unity-mobile #unity-footer { display: none }
-#unity-logo-title-footer { float:left; width: 102px; height: 38px; background: url('unity-logo-title-footer.png') no-repeat center }
-#unity-build-title { float: right; margin-right: 10px; line-height: 38px; font-family: arial; font-size: 18px }
-#unity-fullscreen-button { cursor:pointer; float: right; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center }
-#unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: white; padding: 10px; display: none }
+/* Pih Royale web page, in the game's own look: checkered grass, wooden fence,
+   dirt path, thin dark-brown outlines, pink pigs and carrot orange. */
+:root {
+  --grass-a: #78b84f;
+  --grass-b: #6eae47;
+  --dirt: #cb9d60;
+  --dirt-dark: #a8773f;
+  --wood: #c89b5b;
+  --wood-dark: #5a3a1c;
+  --rail: #7a4f26;
+  --cream: #fff4d6;
+  --carrot: #f08a24;
+  --carrot-dark: #b85f0c;
+  --hay: #ebc54e;
+  --heading: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: var(--body);
+  color: var(--wood-dark);
+  /* same checker as the game's grass */
+  background-color: var(--grass-a);
+  background-image: conic-gradient(var(--grass-b) 25%, transparent 0 50%, var(--grass-b) 0 75%, transparent 0);
+  background-size: 96px 96px;
+}
+
+.page { max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
+
+/* Header: a wooden sign with a pig on each side */
+.site-header { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 22px; }
+.mascot { width: 64px; height: 64px; flex: none; }
+.mascot.flip { transform: scaleX(-1); }
+/* Panels copy the game's Ui.Panel: see-through dark fill with a solid 4px black edge. */
+.sign {
+  text-align: center;
+  padding: 14px 34px 16px;
+  background: rgba(0, 0, 0, .3);
+  border: 4px solid #000;
+  border-radius: 0;
+}
+.site-title {
+  margin: 0;
+  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: 3px;
+  color: #fff;
+}
+.site-tagline { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: #fff; }
+
+/* Fence around the game: rails and square posts, like the map's border */
+#unity-container { width: 100%; }
+.fence {
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 26px;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(90deg, var(--wood-dark) 0 14px, transparent 14px 84px),
+    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(90deg, var(--wood-dark) 0 14px, transparent 14px 84px),
+    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(var(--wood-dark) 0 14px, transparent 14px 84px),
+    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(var(--wood-dark) 0 14px, transparent 14px 84px);
+  background-size:
+    100% 5px, 100% 14px,
+    100% 5px, 100% 14px,
+    5px 100%, 14px 100%,
+    5px 100%, 14px 100%;
+  background-position:
+    0 10px, 0 6px,
+    0 calc(100% - 10px), 0 calc(100% - 6px),
+    10px 0, 6px 0,
+    calc(100% - 10px) 0, calc(100% - 6px) 0;
+}
+#unity-fullscreen-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #231f20;
+  border: 4px solid var(--wood-dark);
+  border-radius: 6px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .22);
+}
+#unity-fullscreen-container:fullscreen { border: 0; border-radius: 0; box-shadow: none; }
+#unity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: #231f20; display: block; }
+
+/* Loading */
+#unity-loading-container { position: absolute; inset: 0; display: none; background: #231f20; }
+#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(320px, 80%); text-align: center; }
+#unity-loading-pig { width: 64px; height: 64px; margin-bottom: 6px; animation: hop .5s ease-in-out infinite alternate; }
+@keyframes hop { to { transform: translateY(-10px); } }
+#unity-loading-text { font-family: var(--heading); font-weight: 700; font-size: 20px; letter-spacing: 2px; color: var(--cream); margin-bottom: 12px; }
+#unity-progress-bar-empty { height: 22px; padding: 3px; border: 3px solid var(--cream); border-radius: 8px; }
+#unity-progress-bar-full { width: 0%; height: 100%; background: var(--carrot); border-radius: 3px; }
+
+#unity-warning {
+  position: absolute; left: 50%; top: 5%; transform: translate(-50%);
+  z-index: 5; display: none; max-width: 90%;
+  background: var(--cream); border: 3px solid var(--wood-dark); border-radius: 8px; padding: 10px 14px; font-size: 14px;
+}
+
+/* Footer: the same panel as the header */
+.site-footer {
+  max-width: 1008px;
+  margin: 26px auto 0;
+  padding: 16px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  background: rgba(0, 0, 0, .3);
+  border: 4px solid #000;
+  border-radius: 0;
+}
+.spacer { flex: 1; }
+
+/* Buttons copy the game's own (Ui.Button): see-through dark panel, solid 4px black edge,
+   bold white text, square corners. Hovering turns edge and text yellow. */
+.btn {
+  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(0, 0, 0, .3);
+  border: 4px solid #000;
+  border-radius: 0;
+  padding: 14px 26px;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+}
+.btn:hover, .btn:focus-visible { border-color: #ff0; color: #ff0; outline: none; }
+.btn-small { padding: 10px 18px; font-size: 14px; }
+
+/* Mobile: game fills the whole screen, page chrome hidden (same as before) */
+body.mobile { background: #231f20; }
+body.mobile .page { padding: 0; max-width: none; }
+body.mobile .site-header, body.mobile .site-footer { display: none; }
+body.mobile #unity-container { position: fixed; inset: 0; }
+body.mobile .fence { padding: 0; max-width: none; height: 100%; background: none; }
+body.mobile #unity-fullscreen-container { width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
+
+@media (max-width: 640px) {
+  .page { padding: 18px 12px 28px; }
+  .mascot { width: 40px; height: 40px; }
+  .site-header { gap: 8px; }
+  .sign { padding: 8px 14px 10px; }
+  .fence { padding: 20px; }
+  .spacer { display: none; }
+}
