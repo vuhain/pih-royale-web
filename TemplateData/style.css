@@ -89,7 +89,11 @@ body {
   .fence { padding: 16px; }
   .site-footer { margin-top: 12px; padding: 8px 14px; gap: 10px; }
   .btn { padding: 9px 18px; font-size: 15px; }
-  .btn-small { padding: 7px 14px; font-size: 13px; }
+  /* The download button on a computer that is not Windows: shown, but off. */
+.btn-off { opacity: .55; cursor: default; }
+.btn-off:hover { border-color: #000; color: #fff; }
+
+.btn-small { padding: 7px 14px; font-size: 13px; }
 }
 
 #unity-fullscreen-container {

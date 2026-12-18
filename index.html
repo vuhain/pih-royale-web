@@ -97,6 +97,17 @@
         document.body.classList.add("mobile");
       }
 
+      // The download is a Windows program. Anyone else (Mac, Linux, phone) plays here in the browser,
+      // so the button says so instead of handing them a file that will not open.
+      if (!/Windows/i.test(navigator.userAgent) || /Phone|Android/i.test(navigator.userAgent)) {
+        var dl = document.querySelector("#pih-download");
+        dl.removeAttribute("href");
+        dl.removeAttribute("download");
+        dl.textContent = "Download game (Windows only)";
+        dl.classList.add("btn-off");
+        dl.title = "The download is for Windows. Play here in the browser instead.";
+      }
+
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
