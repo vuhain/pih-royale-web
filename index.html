@@ -44,7 +44,7 @@
         <a id="pih-download" class="btn" href="PihRoyale-Windows.zip" download>Download game</a>
         <button id="unity-fullscreen-button" class="btn" type="button">Fullscreen</button>
         <span class="spacer"></span>
-        <a id="pih-tools" class="btn btn-small" href="tools/" target="_blank" rel="noopener">PihTools (for developers)</a>
+        <a id="pih-tools" class="btn btn-small" href="PihTools.html" download>PihTools (for developers)</a>
       </footer>
     </div>
 
@@ -87,17 +87,6 @@
         productVersion: "1.0",
         showBanner: unityShowBanner,
       };
-
-      // Unity calls keyboard.lock() right after requesting fullscreen. On the first press
-      // it can run before fullscreen is active and fail with InvalidStateError, which
-      // Unity's loader shows as a fatal alert. Fullscreen itself still works, so swallow it.
-      window.addEventListener("unhandledrejection", (e) => {
-        const r = e.reason;
-        if (r && r.name === "InvalidStateError" && /lock\(\)/.test(r.message || "")) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      });
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas.
