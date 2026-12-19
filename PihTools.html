@@ -61,6 +61,15 @@
   #help td:first-child { white-space: nowrap; color: #fff; width: 1%; }
   #help kbd { display: inline-block; min-width: 14px; padding: 1px 5px; border: 1px solid #555; border-bottom-width: 2px; border-radius: 4px; background: #333; font: 11px "Segoe UI", system-ui, sans-serif; text-align: center; }
   #help .close { float: right; background: #333; border: 1px solid #454545; border-radius: 6px; padding: 4px 12px; }
+  #send { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: #000a; }
+  #sendBox { width: 380px; max-width: 92vw; padding: 18px; background: #2b2b2b; border: 1px solid #454545; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+  #sendBox h2 { margin: 0; font-size: 16px; }
+  #sendBox p { margin: 0; color: #bbb; }
+  #sendBox input, #sendBox textarea { width: 100%; padding: 8px; background: #1c1c1c; border: 1px solid #454545; border-radius: 6px; color: #e6e6e6; font: inherit; user-select: text; resize: vertical; }
+  #sendBox .row { display: flex; justify-content: flex-end; gap: 8px; }
+  #sendBox .row button { padding: 7px 16px; background: #333; border: 1px solid #454545; border-radius: 6px; }
+  #sendBox .row .go { background: #e9798f; color: #000; font-weight: 700; border-color: #000; }
+  #sendBox .row button:disabled { opacity: .5; }
   .toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #e9798f; color: #000; font-weight: 700; padding: 8px 16px; border: 2px solid #000; border-radius: 6px; pointer-events: none; z-index: 80; }
 </style>
 </head>
@@ -72,6 +81,7 @@
   <span class="bar"></span>
   <button id="saveBtn" title="Save to game (Ctrl+S)" aria-label="Save to game"></button>
   <button id="shareBtn" title="Share this as a file" aria-label="Share"></button>
+  <button id="sendBtn" title="Send this to the developer" aria-label="Send to developer" hidden></button>
   <span class="bar"></span>
   <button id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo"></button>
   <button id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo"></button>
@@ -83,6 +93,13 @@
 <div id="pages"></div>
 <div id="menu" hidden></div>
 <div id="help" hidden><div id="helpBody"></div></div>
+<div id="send" hidden><div id="sendBox">
+  <h2>Send to the developer</h2>
+  <p id="sendWhat"></p>
+  <input id="sendFrom" placeholder="Your name (optional)" maxlength="40">
+  <textarea id="sendNote" placeholder="A note: what is it, what should change? (optional)" maxlength="1000" rows="4"></textarea>
+  <div class="row"><button id="sendCancel">Cancel</button><button id="sendGo" class="go">Send</button></div>
+</div></div>
 <input type="file" id="loadIn" accept=".pihkill,.pihskin,.pihmap,.pih,.json" hidden>
 <script>
 const TABS = [["map", "Maps"], ["skin", "Skins"], ["kill", "Kill animations"]];
@@ -92,6 +109,7 @@ const $ = id => document.getElementById(id);
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
   save: svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'),
+  send: svg('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>'),
   share: svg('<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/>'),
   undo: svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
   redo: svg('<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>'),
@@ -102,7 +120,7 @@ const ICON = {
   image: svg('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>'),
   file: svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>'),
 };
-$('saveBtn').innerHTML = ICON.save; $('shareBtn').innerHTML = ICON.share;
+$('saveBtn').innerHTML = ICON.save; $('shareBtn').innerHTML = ICON.share; $('sendBtn').innerHTML = ICON.send;
 $('undoBtn').innerHTML = ICON.undo; $('redoBtn').innerHTML = ICON.redo;
 
 // ---- The tabs ----
@@ -241,6 +259,42 @@ async function shareFile() {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   toast('This browser cannot share. Saved "' + f.name + '": send that file.');
 }
+// ---- Send to developer: the file goes to a small relay (Tools/worker) that emails it. Empty means the button is hidden. ----
+const SEND_URL = 'https://pihtools-send.pihroyale-tools.workers.dev';
+if (SEND_URL) $('sendBtn').hidden = false;
+let sending = null;
+async function openSend() {
+  const f = await exportFile();
+  if (!f) return;
+  sending = f;
+  $('sendWhat').textContent = 'File: ' + f.name + ' (' + Math.max(1, Math.round(f.text.length / 1024)) + ' KB)';
+  try { $('sendFrom').value = localStorage.getItem('pihSendName') || ''; } catch (e) {}
+  $('sendNote').value = '';
+  $('sendGo').disabled = false; $('sendGo').textContent = 'Send';
+  $('send').hidden = false;
+  $('sendNote').focus();
+}
+async function doSend() {
+  if (!sending) return;
+  const go = $('sendGo');
+  go.disabled = true; go.textContent = 'Sending...';
+  try { localStorage.setItem('pihSendName', $('sendFrom').value); } catch (e) {}
+  try {
+    const res = await fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: current, from: $('sendFrom').value.trim(), note: $('sendNote').value.trim(), file: sending }) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(out.message || 'Could not send');
+    $('send').hidden = true; sending = null;
+    toast('Sent to the developer. Thank you!');
+  } catch (e) {
+    go.disabled = false; go.textContent = 'Send';
+    toast('Could not send: ' + (e.message === 'Failed to fetch' ? 'no connection.' : e.message) + ' Try again, or use Share.');
+  }
+}
+$('sendBtn').onclick = openSend;
+$('sendCancel').onclick = () => { $('send').hidden = true; sending = null; };
+$('sendGo').onclick = doSend;
+$('send').onclick = e => { if (e.target.id === 'send') { $('send').hidden = true; sending = null; } };
 // Which tab a file belongs to comes from what is inside it, not from its name.
 function kindOf(text) {
   let d = null;
