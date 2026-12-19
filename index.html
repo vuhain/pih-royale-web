@@ -44,7 +44,7 @@
         <a id="pih-download" class="btn" href="PihRoyale-Windows.zip" download>Download game</a>
         <button id="unity-fullscreen-button" class="btn" type="button">Fullscreen</button>
         <span class="spacer"></span>
-        <a id="pih-tools" class="btn btn-small" href="PihTools.html" download>PihTools (for developers)</a>
+        <a id="pih-tools" class="btn btn-small" href="tools/" target="_blank" rel="noopener">PihTools (for developers)</a>
       </footer>
     </div>
 
@@ -88,6 +88,17 @@
         showBanner: unityShowBanner,
       };
 
+      // Unity calls keyboard.lock() right after requesting fullscreen. On the first press
+      // it can run before fullscreen is active and fail with InvalidStateError, which
+      // Unity's loader shows as a fatal alert. Fullscreen itself still works, so swallow it.
+      window.addEventListener("unhandledrejection", (e) => {
+        const r = e.reason;
+        if (r && r.name === "InvalidStateError" && /lock\(\)/.test(r.message || "")) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      });
+
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas.
         var meta = document.createElement('meta');
@@ -95,17 +106,6 @@
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.body.classList.add("mobile");
-      }
-
-      // The download is a Windows program. Anyone else (Mac, Linux, phone) plays here in the browser,
-      // so the button says so instead of handing them a file that will not open.
-      if (!/Windows/i.test(navigator.userAgent) || /Phone|Android/i.test(navigator.userAgent)) {
-        var dl = document.querySelector("#pih-download");
-        dl.removeAttribute("href");
-        dl.removeAttribute("download");
-        dl.textContent = "Download game (Windows only)";
-        dl.classList.add("btn-off");
-        dl.title = "The download is for Windows. Play here in the browser instead.";
       }
 
       var script = document.createElement("script");
