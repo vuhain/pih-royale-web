@@ -5,6 +5,13 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pih Royale</title>
+    <meta name="description" content="Pigs. Carrots. Last one standing. A free pig battle royale: build walls, grab guns, outlast 15 rivals. Plays right in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pih Royale: pigs, carrots, last one standing">
+    <meta property="og:description" content="Free pig battle royale in your browser. Warm up with other players, then outlast the rest. Build walls, grab guns, stay out of the zone.">
+    <meta property="og:image" content="https://vuhain.github.io/pih-royale-web/TemplateData/pig.png">
+    <meta property="og:url" content="https://vuhain.github.io/pih-royale-web/">
+    <meta name="twitter:card" content="summary">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +113,17 @@
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.body.classList.add("mobile");
+      }
+
+      // The download is a Windows program. Anyone else (Mac, Linux, phone) plays here in the browser,
+      // so the button says so instead of handing them a file that will not open.
+      if (!/Windows/i.test(navigator.userAgent) || /Phone|Android/i.test(navigator.userAgent)) {
+        var dl = document.querySelector("#pih-download");
+        dl.removeAttribute("href");
+        dl.removeAttribute("download");
+        dl.textContent = "Download game (Windows only)";
+        dl.classList.add("btn-off");
+        dl.title = "The download is for Windows. Play here in the browser instead.";
       }
 
       var script = document.createElement("script");
