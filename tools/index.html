@@ -361,7 +361,16 @@ let first = TABS[0][0];
 try { const saved = localStorage.getItem('pihToolsTab'); if (PAGES[saved]) first = saved; } catch (e) {}
 show(first);
 // Lets the tablet or phone install this page as an app, and keeps it working without a connection. Only on the web, not from a file.
-if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  const opened = Date.now(), had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(() => {});
+  // A newer version took over. Right after opening, switch to it. Later, ask for a reopen, so nothing is lost mid-drawing.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had) return;
+    if (Date.now() - opened < 15000) location.reload();
+    else toast('A new version is ready. Close the app and open it again.');
+  });
+}
 </script>
 </body>
 </html>
