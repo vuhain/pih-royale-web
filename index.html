@@ -123,7 +123,11 @@
             unityInstance.SetFullscreen(1);
           };
         }).catch((message) => {
-          alert(message);
+          // A start-up crash (seen on an Android tablet: "Maximum call stack size exceeded") used to pop a
+          // wall of text. Say it plainly instead and keep the page buttons usable.
+          loadingContainer.style.display = "none";
+          console.error(message);
+          unityShowBanner("Pih Royale could not start on this device or browser. Try a computer with Chrome or Edge, or download the Windows game below.", "error");
         });
       };
 
