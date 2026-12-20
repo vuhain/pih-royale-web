@@ -13,9 +13,6 @@
     <meta property="og:url" content="https://pihroyale.com/">
     <meta name="twitter:card" content="summary">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
@@ -32,7 +29,7 @@
       <div id="unity-container">
         <div class="fence">
           <div id="unity-fullscreen-container">
-            <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+            <canvas id="unity-canvas" width="960" height="600" tabindex="-1" role="application" aria-label="Pih Royale game. Played with a keyboard and mouse or a controller."></canvas>
             <div id="unity-loading-container">
               <div id="unity-loading-bar">
                 <img id="unity-loading-pig" src="TemplateData/pig.png" alt="">
@@ -47,10 +44,14 @@
         </div>
       </div>
 
+      <noscript><p>Pih Royale needs JavaScript to run in the browser. You can also download the Windows version below.</p></noscript>
+
       <footer class="site-footer">
         <a id="pih-download" class="btn" href="PihRoyale-Windows.zip" download>Download game</a>
         <button id="unity-fullscreen-button" class="btn" type="button">Fullscreen</button>
         <span class="spacer"></span>
+        <a class="btn btn-small" href="privacy.html">Privacy</a>
+        <a class="btn btn-small" href="terms.html">Terms</a>
         <a id="pih-tools" class="btn btn-small" href="tools/" target="_blank" rel="noopener">PihTools (for developers)</a>
       </footer>
     </div>
