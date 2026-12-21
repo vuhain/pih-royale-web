@@ -107,6 +107,14 @@
         }
       });
 
+      // The mouse's side buttons (MB4 and MB5) go back and forward in the browser, which would
+      // leave the game. Block that. The game still gets the press, so it can be bound.
+      for (const type of ["mousedown", "mouseup", "auxclick"]) {
+        window.addEventListener(type, (e) => {
+          if (e.button === 3 || e.button === 4) e.preventDefault();
+        }, true);
+      }
+
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas.
         var meta = document.createElement('meta');
