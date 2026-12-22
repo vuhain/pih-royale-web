@@ -14,16 +14,16 @@
     <meta name="twitter:card" content="summary">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="apple-touch-icon" href="TemplateData/pig.png">
+    <link rel="apple-touch-icon" href="TemplateData/icon.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=3a041d94ca">
+    <link rel="stylesheet" href="TemplateData/style.css?v=26e8c58354">
   </head>
   <body>
     <div class="page">
       <h1 class="hidden-title">Pih Royale</h1>
       <div id="unity-container">
         <div id="unity-fullscreen-container">
-          <canvas id="unity-canvas" width="960" height="600" tabindex="-1" role="application" aria-label="Pih Royale game. Played with a keyboard and mouse or a controller."></canvas>
+          <canvas id="unity-canvas" width="960" height="600" tabindex="-1" role="application" aria-label="Pih Royale game. Played with a keyboard and mouse, a controller or by touch."></canvas>
           <div id="unity-loading-container">
             <div id="unity-loading-bar">
               <img id="unity-loading-pig" src="TemplateData/pig.png" alt="">
@@ -166,7 +166,11 @@
         const all = [];
         let paused = [];
         window.AudioContext = class extends Native {
-          constructor(...options) { super(...options); all.push(this); }
+          constructor(...options) {
+            super(...options);
+            all.push(this);
+            this.addEventListener("statechange", () => { if (this.state === "running") this.hasRun = true; });
+          }
         };
         document.addEventListener("visibilitychange", () => {
           if (document.hidden && !pih.online) {
@@ -177,6 +181,11 @@
             paused = [];
           }
         });
+        // A phone call, an alarm or locking the screen stops the sound of a page on an iPhone, and only
+        // a touch may start it again.
+        window.addEventListener("touchend", () => {
+          for (const sound of all) if (sound.hasRun && sound.state !== "running") sound.resume().catch(() => {});
+        }, true);
       })();
 
       // The browser can take the graphics away (a driver restart, or a computer waking up). Unity does not
@@ -218,7 +227,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=3a041d94ca";
+      var version = "?v=26e8c58354";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -324,6 +333,26 @@
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.body.classList.add("mobile");
+        // Upright the game cannot be seen, and coming back from another app the thumbs are not ready.
+        // The game asks (PihState) and pauses a match that is not online.
+        pih.upright = window.matchMedia("(orientation: portrait)");
+        document.addEventListener("visibilitychange", () => { if (document.hidden) pih.putDown = true; });
+        // The screen going dark while waiting for a match, or watching one, would cut the connection.
+        let awake = null, asking = false;
+        setInterval(() => {
+          if (!navigator.wakeLock) return;
+          const wanted = (pih.match || pih.online) && !pih.paused && !document.hidden;
+          if (wanted && !awake && !asking) {
+            asking = true;
+            navigator.wakeLock.request("screen").then((lock) => {
+              awake = lock;
+              lock.addEventListener("release", () => { if (awake === lock) awake = null; });
+            }).catch(() => {}).finally(() => { asking = false; });
+          } else if (!wanted && awake) {
+            awake.release().catch(() => {});
+            awake = null;
+          }
+        }, 2000);
         // Android can hold the screen sideways, in fullscreen only.
         document.addEventListener("fullscreenchange", () => {
           if (document.fullscreenElement && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
@@ -373,7 +402,9 @@
           console.error(message);
           // Unity counts the downloads as the first 90%.
           if (loaded < 0.9 || /download|fetch|network/i.test(String(message))) { showDownloadError(); return; }
-          unityShowBanner("Pih Royale could not start on this device or browser. Try a computer with Chrome or Edge, or download the Windows game below.", "error");
+          unityShowBanner(isPhone
+            ? "Pih Royale could not start on this device. Close other tabs and apps, then reload the page. If that does not help, try another browser or a computer."
+            : "Pih Royale could not start on this device or browser. Try a computer with Chrome or Edge, or download the Windows game below.", "error");
         });
       };
 

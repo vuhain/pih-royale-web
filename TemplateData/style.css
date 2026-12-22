@@ -126,3 +126,5 @@ body.mobile #unity-fullscreen-container { max-height: none; }
 body.mobile .site-footer { padding: 6px 8px; gap: 8px; border-top-width: 3px; background: #231f20; }
 body.mobile .site-footer .btn { padding: 8px 12px; font-size: 13px; border-width: 3px; }
 body.mobile .spacer { display: none; }
+/* On a small phone the buttons took two rows, a quarter of the screen. It cannot use the download anyway. */
+@media (max-width: 720px) { body.mobile #pih-download { display: none; } }
