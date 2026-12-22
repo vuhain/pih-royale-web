@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="TemplateData/pig.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=d5fc035470">
+    <link rel="stylesheet" href="TemplateData/style.css?v=320a7d4826">
   </head>
   <body>
     <div class="page">
@@ -218,7 +218,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=d5fc035470";
+      var version = "?v=320a7d4826";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -268,9 +268,17 @@
       const gameBox = document.querySelector("#unity-fullscreen-container");
       const pageFullscreen = gameBox.requestFullscreen;
       // An iPhone has no fullscreen for pages, only for ones kept on its Home Screen.
-      if (!pageFullscreen) document.querySelector("#unity-fullscreen-button").addEventListener("click", () => {
-        unityShowBanner("For fullscreen, tap Share, then Add to Home Screen, and open the game from there.", "", 8);
-      });
+      // Unity must never ask for it there: it then takes fullscreen to be on and tries again without end.
+      pih.noFullscreen = !pageFullscreen && !gameBox.webkitRequestFullscreen;
+      let toldFullscreen = -Infinity;
+      pih.tellFullscreen = () => {
+        // One message at a time, however often it is tapped.
+        if (performance.now() - toldFullscreen < 8000) return;
+        toldFullscreen = performance.now();
+        unityShowBanner(navigator.standalone
+          ? "The game is as large as this phone allows."
+          : "For fullscreen, tap Share, then Add to Home Screen, and open the game from there.", "", 8);
+      };
       if (pageFullscreen) gameBox.requestFullscreen = function (options) {
         if (escapeKept || !hasF11) return pageFullscreen.call(this, options);
         unityShowBanner(document.body.classList.contains("filled")
@@ -350,7 +358,8 @@
           const fullscreenButton = document.querySelector("#unity-fullscreen-button");
           fullscreenButton.disabled = false;
           fullscreenButton.onclick = () => {
-            unityInstance.SetFullscreen(1);
+            if (pih.noFullscreen) pih.tellFullscreen();
+            else unityInstance.SetFullscreen(1);
             // Keys go to the game from here on, not to this button.
             canvas.focus();
           };
