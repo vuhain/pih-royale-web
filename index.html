@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://pihroyale.com/">
     <meta name="twitter:card" content="summary">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=34df684c4e">
+    <link rel="stylesheet" href="TemplateData/style.css?v=6bae6c7cd5">
   </head>
   <body>
     <div class="page">
@@ -52,12 +52,39 @@
       // What the game says about itself every frame (PihState in EscapeKey.jslib).
       //   match: a match is being played.  online: others rely on this game, so it must keep running.
       //   away: the player left the tab since the game last asked.
-      const pih = window.pih = { match: false, online: false, away: false };
+      const pih = window.pih = { match: false, online: false, away: false, unfinished: "" };
 
       // Closing the tab in a match (Ctrl+W is close to the walking keys) asks first.
       window.addEventListener("beforeunload", (e) => {
         if (pih.match) { e.preventDefault(); e.returnValue = true; }
       });
+
+      // Closing or reloading the page in a match that counts is a loss. The game hears nothing of it and
+      // its own save is too slow, so the match is written down here and the game counts it at the next start.
+      (function rememberClosedMatch() {
+        const key = "pih-closed";
+        let written = null;
+        const change = (edit) => {
+          try {
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(key)).matches || []; } catch (e) {}
+            list = edit(list);
+            if (list.length) localStorage.setItem(key, JSON.stringify({ matches: list.slice(-20) }));
+            else localStorage.removeItem(key);
+          } catch (e) {}
+        };
+        window.addEventListener("pagehide", () => {
+          if (!pih.unfinished) return;
+          written = JSON.parse(pih.unfinished);
+          change((list) => list.filter((m) => m.session !== written.session).concat(written));
+        });
+        // The browser brought the same page back, with the match still going.
+        window.addEventListener("pageshow", (e) => {
+          if (!e.persisted || !written) return;
+          change((list) => list.filter((m) => m.session !== written.session));
+          written = null;
+        });
+      })();
 
       // A browser stops drawing a tab nobody looks at, and that stops the game. Alone that is a welcome
       // pause, but online it froze the match for everyone when the host looked at another tab. A
@@ -151,7 +178,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=34df684c4e";
+      var version = "?v=6bae6c7cd5";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
