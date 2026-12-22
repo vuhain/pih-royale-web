@@ -76,7 +76,10 @@ body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10
   position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center;
   padding: 20px; text-align: center; color: #fff; font-size: 22px; background: #231f20;
 }
+#pih-turn small { display: block; margin-top: 10px; font-size: 15px; opacity: .7; }
 @media (orientation: portrait) { body.mobile #pih-turn { display: flex; } }
+
+#pih-details { margin: 8px 0 0; font-size: 10px; text-align: left; white-space: pre-wrap; word-break: break-all; max-height: 40vh; overflow: auto; }
 
 /* Another tab has the game */
 #pih-waiting {

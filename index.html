@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="TemplateData/icon.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=26e8c58354">
+    <link rel="stylesheet" href="TemplateData/style.css?v=c938c15153">
   </head>
   <body>
     <div class="page">
@@ -33,7 +33,7 @@
               </div>
             </div>
           </div>
-          <div id="pih-turn">Turn your phone sideways to play.</div>
+          <div id="pih-turn"><div>Turn your phone sideways to play.<small>Nothing happens? Turn off the rotation lock of your phone.</small></div></div>
           <div id="unity-warning"> </div>
         </div>
       </div>
@@ -227,7 +227,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=26e8c58354";
+      var version = "?v=c938c15153";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -333,6 +333,8 @@
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.body.classList.add("mobile");
+        // An iPhone can leave the page pushed up after its keyboard closes.
+        document.addEventListener("focusout", () => setTimeout(() => window.scrollTo(0, 0), 100));
         // Upright the game cannot be seen, and coming back from another app the thumbs are not ready.
         // The game asks (PihState) and pauses a match that is not online.
         pih.upright = window.matchMedia("(orientation: portrait)");
@@ -400,11 +402,17 @@
           // wall of text. Say it plainly instead and keep the page buttons usable.
           loadingContainer.style.display = "none";
           console.error(message);
+          const details = String((message && message.stack) || message).slice(0, 700);
           // Unity counts the downloads as the first 90%.
           if (loaded < 0.9 || /download|fetch|network/i.test(String(message))) { showDownloadError(); return; }
           unityShowBanner(isPhone
             ? "Pih Royale could not start on this device. Close other tabs and apps, then reload the page. If that does not help, try another browser or a computer."
             : "Pih Royale could not start on this device or browser. Try a computer with Chrome or Edge, or download the Windows game below.", "error");
+          // Small print for a screenshot, as nobody can open a console on a phone.
+          const print = document.createElement("pre");
+          print.id = "pih-details";
+          print.textContent = details;
+          document.querySelector("#unity-warning").lastElementChild.appendChild(print);
         });
       };
 
