@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://pihroyale.com/">
     <meta name="twitter:card" content="summary">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=6bae6c7cd5">
+    <link rel="stylesheet" href="TemplateData/style.css?v=cb3a89faee">
   </head>
   <body>
     <div class="page">
@@ -52,7 +52,8 @@
       // What the game says about itself every frame (PihState in EscapeKey.jslib).
       //   match: a match is being played.  online: others rely on this game, so it must keep running.
       //   away: the player left the tab since the game last asked.
-      const pih = window.pih = { match: false, online: false, away: false, unfinished: "" };
+      //   filled: the browser's own fullscreen (F11) is on.
+      const pih = window.pih = { match: false, online: false, away: false, filled: false, unfinished: "" };
 
       // Closing the tab in a match (Ctrl+W is close to the walking keys) asks first.
       window.addEventListener("beforeunload", (e) => {
@@ -153,9 +154,44 @@
         window.addEventListener("blur", () => { pih.away = true; });
       })();
 
+      // Out of sight a match alone is paused, but its sounds went on, and a running pig's steps never
+      // ended. So the sound is paused with it. Online the game goes on, and so does its sound.
+      (function quietWhenPaused() {
+        const Native = window.AudioContext;
+        if (!Native) return;
+        const all = [];
+        let paused = [];
+        window.AudioContext = class extends Native {
+          constructor(...options) { super(...options); all.push(this); }
+        };
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && !pih.online) {
+            paused = all.filter((sound) => sound.state === "running");
+            for (const sound of paused) sound.suspend().catch(() => {});
+          } else if (!document.hidden) {
+            for (const sound of paused) sound.resume().catch(() => {});
+            paused = [];
+          }
+        });
+      })();
+
+      // The browser can take the graphics away (a driver restart, or a computer waking up). Unity does not
+      // recover from that and left an empty page.
+      canvas.addEventListener("webglcontextlost", () => {
+        unityShowBanner("The browser stopped the game's graphics. <button class=\"btn btn-small\" onclick=\"location.reload()\">Reload</button>", "error");
+      });
+
+      // Keys that open something of the browser's own (find, save, bookmark, print, its menu) stay in the
+      // game during a match.
+      window.addEventListener("keydown", (e) => {
+        if (!pih.match) return;
+        const shortcut = (e.ctrlKey || e.metaKey) && !e.altKey && ["KeyS", "KeyD", "KeyF", "KeyG", "KeyE", "KeyP"].includes(e.code);
+        if (shortcut || ["AltLeft", "Slash", "Quote", "F1", "F3"].includes(e.code)) e.preventDefault();
+      }, true);
+
       // Shows a temporary message banner/ribbon for a few seconds, or
       // a permanent error message on top of the canvas if type=='error'.
-      function unityShowBanner(msg, type) {
+      function unityShowBanner(msg, type, seconds = 5) {
         // Unity's warnings are advice for whoever runs the site, not for players.
         if (type == "warning") { console.warn(msg); return; }
         var warningBanner = document.querySelector("#unity-warning");
@@ -170,7 +206,7 @@
           setTimeout(function() {
             warningBanner.removeChild(div);
             updateBannerVisibility();
-          }, 5000);
+          }, seconds * 1000);
         }
         updateBannerVisibility();
       }
@@ -178,7 +214,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=6bae6c7cd5";
+      var version = "?v=cb3a89faee";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -239,6 +275,7 @@
       const ownFullscreen = window.matchMedia("(display-mode: fullscreen)");
       function fillScreen() {
         document.body.classList.toggle("filled", ownFullscreen.matches && !document.fullscreenElement);
+        pih.filled = document.body.classList.contains("filled");
       }
       ownFullscreen.addEventListener("change", fillScreen);
       document.addEventListener("fullscreenchange", fillScreen);
@@ -266,6 +303,10 @@
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.body.classList.add("mobile");
+        // There are no touch controls. A tablet with a mouse has a fine pointer.
+        if (!window.matchMedia("(any-pointer: fine)").matches) {
+          unityShowBanner("Pih Royale needs a keyboard and mouse, or a controller. It can't be played by touch.", "", 15);
+        }
       }
 
       // The download is a Windows program. Anyone else (Mac, Linux, phone) plays here in the browser,
@@ -282,7 +323,6 @@
       var script = document.createElement("script");
       script.src = loaderUrl;
       const loadingContainer = document.querySelector("#unity-loading-container");
-      loadingContainer.style.display = "block";
       function showDownloadError() {
         loadingContainer.style.display = "none";
         unityShowBanner("Pih Royale could not be downloaded. Check your internet connection, then reload the page.", "error");
@@ -315,7 +355,29 @@
         });
       };
 
-      document.body.appendChild(script);
+      // Two tabs share one save, and the older one wrote over what the newer one had saved. So only one
+      // tab runs the game, and any other waits until that one is closed.
+      let started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        const notice = document.querySelector("#pih-waiting");
+        if (notice) notice.remove();
+        loadingContainer.style.display = "block";
+        document.body.appendChild(script);
+      }
+      if (navigator.locks) {
+        // Held for as long as this page is open. The browser gives it back when the page goes.
+        navigator.locks.request("pih-game", () => { start(); return new Promise(() => {}); }).catch(start);
+        // A moment's wait is normal on a reload, while the old page goes.
+        setTimeout(() => {
+          if (started) return;
+          const notice = document.createElement("div");
+          notice.id = "pih-waiting";
+          notice.textContent = "Pih Royale is already open in another tab. Close that tab to play here.";
+          gameBox.appendChild(notice);
+        }, 700);
+      } else start();
     </script>
   </body>
 </html>

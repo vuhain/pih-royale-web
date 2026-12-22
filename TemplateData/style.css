@@ -71,6 +71,12 @@ body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10
   background: var(--cream); border: 3px solid var(--wood-dark); border-radius: 8px; padding: 10px 14px; font-size: 17px;
 }
 
+/* Another tab has the game */
+#pih-waiting {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max-content; max-width: 85%; text-align: center; color: #fff; font-size: 22px;
+}
+
 /* The bar under the game */
 .site-footer {
   flex: none;
