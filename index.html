@@ -12,8 +12,11 @@
     <meta property="og:image" content="https://pihroyale.com/TemplateData/pig.png">
     <meta property="og:url" content="https://pihroyale.com/">
     <meta name="twitter:card" content="summary">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="TemplateData/pig.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=cb3a89faee">
+    <link rel="stylesheet" href="TemplateData/style.css?v=d5fc035470">
   </head>
   <body>
     <div class="page">
@@ -30,6 +33,7 @@
               </div>
             </div>
           </div>
+          <div id="pih-turn">Turn your phone sideways to play.</div>
           <div id="unity-warning"> </div>
         </div>
       </div>
@@ -214,7 +218,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=cb3a89faee";
+      var version = "?v=d5fc035470";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -263,6 +267,10 @@
       const hasF11 = !/Mac|iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       const gameBox = document.querySelector("#unity-fullscreen-container");
       const pageFullscreen = gameBox.requestFullscreen;
+      // An iPhone has no fullscreen for pages, only for ones kept on its Home Screen.
+      if (!pageFullscreen) document.querySelector("#unity-fullscreen-button").addEventListener("click", () => {
+        unityShowBanner("For fullscreen, tap Share, then Add to Home Screen, and open the game from there.", "", 8);
+      });
       if (pageFullscreen) gameBox.requestFullscreen = function (options) {
         if (escapeKept || !hasF11) return pageFullscreen.call(this, options);
         unityShowBanner(document.body.classList.contains("filled")
@@ -296,17 +304,19 @@
         }, true);
       }
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // An iPad says it is a Mac, but no Mac has a touch screen.
+      const isPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      if (isPhone) {
         // Mobile device style: fill the whole browser client area with the game canvas.
         var meta = document.createElement('meta');
         meta.name = 'viewport';
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.body.classList.add("mobile");
-        // There are no touch controls. A tablet with a mouse has a fine pointer.
-        if (!window.matchMedia("(any-pointer: fine)").matches) {
-          unityShowBanner("Pih Royale needs a keyboard and mouse, or a controller. It can't be played by touch.", "", 15);
-        }
+        // Android can hold the screen sideways, in fullscreen only.
+        document.addEventListener("fullscreenchange", () => {
+          if (document.fullscreenElement && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+        });
       }
 
       // The download is a Windows program. Anyone else (Mac, Linux, phone) plays here in the browser,

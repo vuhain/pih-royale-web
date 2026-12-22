@@ -71,6 +71,13 @@ body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10
   background: var(--cream); border: 3px solid var(--wood-dark); border-radius: 8px; padding: 10px 14px; font-size: 17px;
 }
 
+/* The game needs a wide screen. Shown only on a phone or tablet held upright. */
+#pih-turn {
+  position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center;
+  padding: 20px; text-align: center; color: #fff; font-size: 22px; background: #231f20;
+}
+@media (orientation: portrait) { body.mobile #pih-turn { display: flex; } }
+
 /* Another tab has the game */
 #pih-waiting {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -110,7 +117,11 @@ body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10
 .btn-small { padding: 7px 14px; font-size: 13px; }
 
 /* Phones and tablets: the game takes any shape it is given, and the bar is slimmer. */
-body.mobile { background: #231f20; }
+body.mobile { background: #231f20; overflow: hidden; overscroll-behavior: none; }
+/* No zooming, text marking or page dragging under the thumbs. */
+body.mobile #unity-canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* A phone held sideways is low: in a match the game gets the bar's space too. */
+body.mobile.playing .site-footer { display: none; }
 body.mobile #unity-fullscreen-container { max-height: none; }
 body.mobile .site-footer { padding: 6px 8px; gap: 8px; border-top-width: 3px; background: #231f20; }
 body.mobile .site-footer .btn { padding: 8px 12px; font-size: 13px; border-width: 3px; }
