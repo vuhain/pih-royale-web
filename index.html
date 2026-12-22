@@ -96,15 +96,18 @@
         showBanner: unityShowBanner,
       };
 
-      // Unity calls keyboard.lock() right after requesting fullscreen. On the first press
-      // it can run before fullscreen is active and fail with InvalidStateError, which
-      // Unity's loader shows as a fatal alert. Fullscreen itself still works, so swallow it.
-      window.addEventListener("unhandledrejection", (e) => {
-        const r = e.reason;
-        if (r && r.name === "InvalidStateError" && /lock\(\)/.test(r.message || "")) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
+      // In fullscreen a short press of Esc belongs to the game (it opens and closes the settings),
+      // and holding it leaves fullscreen. Only Chrome and Edge can do this. Asked for once fullscreen
+      // is really on, and again if refused: a refusal used to leave Esc closing fullscreen instead.
+      function keepEscape(tries) {
+        if (!document.fullscreenElement || !navigator.keyboard || !navigator.keyboard.lock) return;
+        navigator.keyboard.lock(["Escape"]).catch(() => {
+          if (tries > 1) setTimeout(() => keepEscape(tries - 1), 250);
+        });
+      }
+      document.addEventListener("fullscreenchange", () => {
+        if (document.fullscreenElement) keepEscape(8);
+        else if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
       });
 
       // The mouse's side buttons (MB4 and MB5) go back and forward in the browser, which would
@@ -148,6 +151,8 @@
         }).then((unityInstance) => {
           document.querySelector("#unity-fullscreen-button").onclick = () => {
             unityInstance.SetFullscreen(1);
+            // Keys go to the game from here on, not to this button.
+            canvas.focus();
           };
         }).catch((message) => {
           // A start-up crash (seen on an Android tablet: "Maximum call stack size exceeded") used to pop a
