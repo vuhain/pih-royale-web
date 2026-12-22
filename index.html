@@ -110,6 +110,48 @@
         else if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
       });
 
+      // Vivaldi refuses to hand Esc to any page, and Firefox may not know how, so there Esc always closes
+      // a page's fullscreen. The browser's own fullscreen (F11) is not closed by Esc. Those browsers are
+      // told to use that, both by the button below and by the game's own Fullscreen switch.
+      let escapeKept = false;
+      function tryEscape() {
+        if (escapeKept || document.fullscreenElement || !navigator.keyboard || !navigator.keyboard.lock) return;
+        navigator.keyboard.lock(["Escape"]).then(() => {
+          escapeKept = true;
+          if (!document.fullscreenElement) navigator.keyboard.unlock();
+        }, () => {});
+      }
+      tryEscape();
+      // Asked again on a click, as a page opened in the background may be refused at first.
+      window.addEventListener("pointerdown", tryEscape, true);
+
+      const hasF11 = !/Mac|iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      const gameBox = document.querySelector("#unity-fullscreen-container");
+      const pageFullscreen = gameBox.requestFullscreen;
+      if (pageFullscreen) gameBox.requestFullscreen = function (options) {
+        if (escapeKept || !hasF11) return pageFullscreen.call(this, options);
+        unityShowBanner(document.body.classList.contains("filled")
+          ? "Press F11 to leave fullscreen."
+          : "Press F11 for fullscreen. In this browser, Esc then stays in the game.");
+        return Promise.resolve();
+      };
+
+      // In the browser's own fullscreen the game fills the whole screen.
+      const ownFullscreen = window.matchMedia("(display-mode: fullscreen)");
+      function fillScreen() {
+        document.body.classList.toggle("filled", ownFullscreen.matches && !document.fullscreenElement);
+      }
+      ownFullscreen.addEventListener("change", fillScreen);
+      document.addEventListener("fullscreenchange", fillScreen);
+      fillScreen();
+
+      // The game takes every key, F11 too. That one belongs to the browser.
+      for (const type of ["keydown", "keyup"]) {
+        window.addEventListener(type, (e) => {
+          if (e.key === "F11") e.stopImmediatePropagation();
+        }, true);
+      }
+
       // The mouse's side buttons (MB4 and MB5) go back and forward in the browser, which would
       // leave the game. Block that. The game still gets the press, so it can be bound.
       for (const type of ["mousedown", "mouseup", "auxclick"]) {
