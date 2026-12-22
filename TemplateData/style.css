@@ -7,20 +7,14 @@
   src: url("fredoka-latin.woff2") format("woff2");
 }
 
-/* Pih Royale web page, in the game's own look: checkered grass, wooden fence,
-   dirt path, thin dark-brown outlines, pink pigs and carrot orange. */
+/* Pih Royale web page: the game takes the whole tab, with one bar of buttons under it. Colors and
+   buttons are the game's own. */
 :root {
   --grass-a: #78b84f;
   --grass-b: #6eae47;
-  --dirt: #cb9d60;
-  --dirt-dark: #a8773f;
-  --wood: #c89b5b;
   --wood-dark: #5a3a1c;
-  --rail: #7a4f26;
   --cream: #fff4d6;
   --carrot: #f08a24;
-  --carrot-dark: #b85f0c;
-  --hay: #ebc54e;
   --heading: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
@@ -28,7 +22,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  min-height: 100vh;
   font-family: var(--body);
   color: var(--wood-dark);
   /* same checker as the game's grass */
@@ -37,87 +30,30 @@ body {
   background-size: 96px 96px;
 }
 
-.page { max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
+.page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 
-/* Header: a wooden sign with a pig on each side */
-.site-header { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 22px; }
-.mascot { width: 64px; height: 64px; flex: none; }
-.mascot.flip { transform: scaleX(-1); }
-/* Panels copy the game's Ui.Panel: see-through dark fill with a solid 4px black edge. */
-.sign {
-  text-align: center;
-  padding: 14px 34px 16px;
-  background: rgba(0, 0, 0, .3);
-  border: 4px solid #000;
-  border-radius: 0;
-}
-.site-title {
-  margin: 0;
-  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
-  font-weight: 700;
-  font-size: clamp(26px, 5vw, 44px);
-  line-height: 1.1;
-  letter-spacing: 3px;
-  color: #fff;
-}
-.site-tagline { margin: 8px 0 0; font-size: 15px; font-weight: 700; color: #fff; }
+/* The name for search engines and screen readers. The game shows its own menus. */
+.hidden-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
-/* Fence around the game: rails and square posts, like the map's border */
-#unity-container { width: 100%; }
-.fence {
-  max-width: 1008px;
-  margin: 0 auto;
-  padding: 26px;
-  background-repeat: no-repeat;
-  background-image:
-    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(90deg, var(--wood-dark) 0 14px, transparent 14px 84px),
-    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(90deg, var(--wood-dark) 0 14px, transparent 14px 84px),
-    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(var(--wood-dark) 0 14px, transparent 14px 84px),
-    linear-gradient(var(--rail), var(--rail)), repeating-linear-gradient(var(--wood-dark) 0 14px, transparent 14px 84px);
-  background-size:
-    100% 5px, 100% 14px,
-    100% 5px, 100% 14px,
-    5px 100%, 14px 100%,
-    5px 100%, 14px 100%;
-  background-position:
-    0 10px, 0 6px,
-    0 calc(100% - 10px), 0 calc(100% - 6px),
-    10px 0, 6px 0,
-    calc(100% - 10px) 0, calc(100% - 6px) 0;
+/* Everything the bar leaves over is the game's. Its menus need some width, so in a tall narrow
+   window it stops growing upward and sits in the middle, with grass above and below. */
+#unity-container { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#unity-fullscreen-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vw / 1.5);
+  background: #231f20;
 }
-/* The whole page fits the window on a laptop: the game shrinks (keeping its shape) so the header and the
-   buttons below it stay in view without scrolling. --chrome is the height of everything but the game. */
-:root { --chrome: 376px; }
-@media (max-height: 820px) {
-  :root { --chrome: 236px; }
-  .page { padding-top: 12px; padding-bottom: 12px; }
-  .site-header { margin-bottom: 10px; gap: 12px; }
-  .mascot { width: 44px; height: 44px; }
-  .sign { padding: 6px 24px 8px; }
-  .site-tagline { display: none; }
-  .fence { padding: 16px; }
-}
+
 /* The download button on a computer that is not Windows: shown, but off. */
 .btn-off { opacity: .55; cursor: default; }
 .btn-off:hover { border-color: #000; color: #fff; }
 
-#unity-fullscreen-container {
-  position: relative;
-  width: min(100%, max(420px, calc((100vh - var(--chrome)) * 1.6)));
-  margin: 0 auto;
-  aspect-ratio: 16 / 10;
-  background: #231f20;
-  border: 4px solid var(--wood-dark);
-  border-radius: 6px;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, .22);
-}
-#unity-fullscreen-container:fullscreen { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+#unity-fullscreen-container:fullscreen { max-height: none; }
 /* The browser's own fullscreen (F11): the game covers the page. */
 body.filled { overflow: hidden; }
-body.filled #unity-fullscreen-container {
-  position: fixed; inset: 0; z-index: 10; width: 100%; height: 100%; aspect-ratio: auto;
-  border: 0; border-radius: 0; box-shadow: none;
-}
+body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10; max-height: none; }
 #unity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: #231f20; display: block; outline: none; }
 
 /* Loading */
@@ -135,15 +71,13 @@ body.filled #unity-fullscreen-container {
   background: var(--cream); border: 3px solid var(--wood-dark); border-radius: 8px; padding: 10px 14px; font-size: 17px;
 }
 
-/* Footer: the same panel as the header */
+/* The bar under the game */
 .site-footer {
-  max-width: 1008px;
-  margin: 26px auto 0;
-  padding: 16px 20px;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  flex: none;
+  padding: 7px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   background: rgba(0, 0, 0, .3);
-  border: 4px solid #000;
-  border-radius: 0;
+  border-top: 4px solid #000;
 }
 .spacer { flex: 1; }
 
@@ -152,44 +86,24 @@ body.filled #unity-fullscreen-container {
 .btn {
   font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
   text-decoration: none;
   color: #fff;
   background: rgba(0, 0, 0, .3);
   border: 4px solid #000;
   border-radius: 0;
-  padding: 14px 26px;
+  padding: 9px 18px;
   cursor: pointer;
   display: inline-block;
   text-align: center;
 }
 .btn:hover, .btn:focus-visible { border-color: #ff0; color: #ff0; outline: none; }
-.btn-small { padding: 10px 18px; font-size: 14px; }
-/* After the normal sizes above, or those would win. */
-@media (max-height: 820px) {
-  .site-footer { margin-top: 12px; padding: 8px 14px; gap: 10px; }
-  .btn { padding: 9px 18px; font-size: 15px; }
-  .btn-small { padding: 7px 14px; font-size: 13px; }
-}
+.btn-small { padding: 7px 14px; font-size: 13px; }
 
-/* Mobile: game fills the whole screen, page chrome hidden (same as before) */
+/* Phones and tablets: the game takes any shape it is given, and the bar is slimmer. */
 body.mobile { background: #231f20; }
-/* The header goes, but the footer (download, fullscreen, PihTools) stays as a slim bar under the game. */
-body.mobile .page { padding: 0; max-width: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-body.mobile .site-header { display: none; }
-body.mobile #unity-container { flex: 1; min-height: 0; }
-body.mobile .site-footer { max-width: none; width: 100%; margin: 0; padding: 6px 8px; gap: 8px; border-width: 3px 0 0; background: #231f20; }
+body.mobile #unity-fullscreen-container { max-height: none; }
+body.mobile .site-footer { padding: 6px 8px; gap: 8px; border-top-width: 3px; background: #231f20; }
 body.mobile .site-footer .btn { padding: 8px 12px; font-size: 13px; border-width: 3px; }
 body.mobile .spacer { display: none; }
-body.mobile .fence { padding: 0; max-width: none; height: 100%; background: none; }
-body.mobile #unity-fullscreen-container { width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
-
-@media (max-width: 640px) {
-  .page { padding: 18px 12px 28px; }
-  .mascot { width: 40px; height: 40px; }
-  .site-header { gap: 8px; }
-  .sign { padding: 8px 14px 10px; }
-  .fence { padding: 20px; }
-  .spacer { display: none; }
-}
