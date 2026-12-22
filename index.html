@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://pihroyale.com/">
     <meta name="twitter:card" content="summary">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="TemplateData/style.css?v=34df684c4e">
   </head>
   <body>
     <div class="page">
@@ -37,22 +37,100 @@
       <noscript><p>Pih Royale needs JavaScript to run in the browser. You can also download the Windows version below.</p></noscript>
 
       <footer class="site-footer">
-        <a class="btn btn-small" href="privacy.html">Privacy</a>
-        <a class="btn btn-small" href="terms.html">Terms</a>
+        <a class="btn btn-small" href="privacy.html" target="_blank">Privacy</a>
+        <a class="btn btn-small" href="terms.html" target="_blank">Terms</a>
         <a id="pih-tools" class="btn btn-small" href="tools/" target="_blank" rel="noopener">PihTools (for developers)</a>
         <span class="spacer"></span>
         <a id="pih-download" class="btn" href="PihRoyale-Windows.zip" download>Download game</a>
-        <button id="unity-fullscreen-button" class="btn" type="button">Fullscreen</button>
+        <button id="unity-fullscreen-button" class="btn" type="button" disabled>Fullscreen</button>
       </footer>
     </div>
 
     <script>
       let canvas = document.querySelector("#unity-canvas");
 
+      // What the game says about itself every frame (PihState in EscapeKey.jslib).
+      //   match: a match is being played.  online: others rely on this game, so it must keep running.
+      //   away: the player left the tab since the game last asked.
+      const pih = window.pih = { match: false, online: false, away: false };
+
+      // Closing the tab in a match (Ctrl+W is close to the walking keys) asks first.
+      window.addEventListener("beforeunload", (e) => {
+        if (pih.match) { e.preventDefault(); e.returnValue = true; }
+      });
+
+      // A browser stops drawing a tab nobody looks at, and that stops the game. Alone that is a welcome
+      // pause, but online it froze the match for everyone when the host looked at another tab. A
+      // worker's clock is not stopped, so while online and out of sight that runs the game instead.
+      (function keepOnlineRunning() {
+        const nativeFrame = window.requestAnimationFrame.bind(window);
+        const nativeTimeout = window.setTimeout.bind(window);
+        const nativeClear = window.clearTimeout.bind(window);
+        const frames = new Map();  // id: { run, asked }, asked when the browser has been told of it
+        const timers = new Map();  // id: { run, due }, only those started out of sight
+        let lastId = 0, worker = null;
+        const hidden = () => pih.online && document.hidden;
+
+        function runFrame(id, time) {
+          const frame = frames.get(id);
+          if (!frame) return;
+          frames.delete(id);
+          frame.run(time);
+        }
+        function ask(id) {
+          frames.get(id).asked = true;
+          nativeFrame((time) => runFrame(id, time));
+        }
+        function tick() {
+          const now = performance.now();
+          for (const [id, timer] of [...timers]) {
+            if (timer.due <= now && timers.delete(id)) timer.run();
+          }
+          if (hidden()) {
+            for (const id of [...frames.keys()]) runFrame(id, now);
+            return;
+          }
+          // Back in sight, or no longer online: the browser takes over again.
+          for (const [id, frame] of frames) if (!frame.asked) ask(id);
+          if (!timers.size && worker) { worker.terminate(); worker = null; }
+        }
+        function start() {
+          if (worker) return;
+          const code = "setInterval(() => postMessage(0), 25)";
+          const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+          worker = new Worker(url);
+          URL.revokeObjectURL(url);
+          worker.onmessage = tick;
+        }
+
+        window.requestAnimationFrame = (run) => {
+          const id = ++lastId;
+          frames.set(id, { run, asked: false });
+          if (!hidden() || !worker) ask(id);
+          return id;
+        };
+        window.cancelAnimationFrame = (id) => { frames.delete(id); };
+        // With an FPS limit set, the game runs on timers, which are slowed down out of sight too.
+        window.setTimeout = (run, delay, ...rest) => {
+          if (!hidden() || !worker || typeof run !== "function") return nativeTimeout(run, delay, ...rest);
+          const id = -(++lastId);
+          timers.set(id, { run: () => run(...rest), due: performance.now() + (delay || 0) });
+          return id;
+        };
+        window.clearTimeout = (id) => { if (!timers.delete(id)) nativeClear(id); };
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) pih.away = true;
+          if (hidden()) start(); else if (worker) tick();
+        });
+        window.addEventListener("blur", () => { pih.away = true; });
+      })();
+
       // Shows a temporary message banner/ribbon for a few seconds, or
       // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
       function unityShowBanner(msg, type) {
+        // Unity's warnings are advice for whoever runs the site, not for players.
+        if (type == "warning") { console.warn(msg); return; }
         var warningBanner = document.querySelector("#unity-warning");
         function updateBannerVisibility() {
           warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
@@ -62,7 +140,6 @@
         warningBanner.appendChild(div);
         if (type == 'error') div.style = 'background: #ff6b6b; padding: 10px; border-radius: 6px;';
         else {
-          if (type == 'warning') div.style = 'background: #ffe066; padding: 10px;';
           setTimeout(function() {
             warningBanner.removeChild(div);
             updateBannerVisibility();
@@ -72,18 +149,23 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js";
+      // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
+      // time, so a browser never mixes files it kept from the last version with new ones.
+      var version = "?v=34df684c4e";
+      var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Web.data.unityweb",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web.wasm.unityweb",
+        dataUrl: buildUrl + "/Web.data.unityweb" + version,
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb" + version,
+        codeUrl: buildUrl + "/Web.wasm.unityweb" + version,
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-fullscreen-container",
         companyName: "DefaultCompany",
         productName: "Pih Royale",
         productVersion: "1.0",
         showBanner: unityShowBanner,
+        // Leaves keeping files to the browser. Unity's own store would keep a copy of every version.
+        cacheControl: () => "no-store",
       };
 
       // In fullscreen a short press of Esc belongs to the game (it opens and closes the settings),
@@ -172,16 +254,25 @@
 
       var script = document.createElement("script");
       script.src = loaderUrl;
+      const loadingContainer = document.querySelector("#unity-loading-container");
+      loadingContainer.style.display = "block";
+      function showDownloadError() {
+        loadingContainer.style.display = "none";
+        unityShowBanner("Pih Royale could not be downloaded. Check your internet connection, then reload the page.", "error");
+      }
+      script.onerror = showDownloadError;
       script.onload = () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
         const progressBarFull = document.querySelector("#unity-progress-bar-full");
-        loadingContainer.style.display = "block";
 
+        let loaded = 0;
         createUnityInstance(canvas, config, (progress) => {
+          loaded = progress;
           progressBarFull.style.width = 100 * progress + "%";
           if (progress >= 1) loadingContainer.style.display = "none";
         }).then((unityInstance) => {
-          document.querySelector("#unity-fullscreen-button").onclick = () => {
+          const fullscreenButton = document.querySelector("#unity-fullscreen-button");
+          fullscreenButton.disabled = false;
+          fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
             // Keys go to the game from here on, not to this button.
             canvas.focus();
@@ -191,6 +282,8 @@
           // wall of text. Say it plainly instead and keep the page buttons usable.
           loadingContainer.style.display = "none";
           console.error(message);
+          // Unity counts the downloads as the first 90%.
+          if (loaded < 0.9 || /download|fetch|network/i.test(String(message))) { showDownloadError(); return; }
           unityShowBanner("Pih Royale could not start on this device or browser. Try a computer with Chrome or Edge, or download the Windows game below.", "error");
         });
       };

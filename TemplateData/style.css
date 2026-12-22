@@ -47,8 +47,8 @@ body {
 }
 
 /* The download button on a computer that is not Windows: shown, but off. */
-.btn-off { opacity: .55; cursor: default; }
-.btn-off:hover { border-color: #000; color: #fff; }
+.btn-off, .btn:disabled { opacity: .55; cursor: default; }
+.btn-off:hover, .btn:disabled:hover { border-color: #000; color: #fff; }
 
 #unity-fullscreen-container:fullscreen { max-height: none; }
 /* The browser's own fullscreen (F11): the game covers the page. */
@@ -78,6 +78,8 @@ body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   background: rgba(0, 0, 0, .3);
   border-top: 4px solid #000;
+  /* Ctrl+A in the game must not mark the buttons. */
+  -webkit-user-select: none; user-select: none;
 }
 .spacer { flex: 1; }
 

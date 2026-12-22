@@ -9,7 +9,8 @@
 </head>
 <body>
   <div class="page">
-    <a class="back" href="./">&larr; Back to the game</a>
+    <!-- Opened from the game, that is still running in its own tab: only close this one. -->
+    <a class="back" href="./" onclick="if (history.length < 2 && document.referrer.startsWith(location.origin)) window.close()">&larr; Back to the game</a>
     <main class="doc">
       <h1>Privacy Policy</h1>
       <p class="updated">Last updated: 20 December 2026</p>
