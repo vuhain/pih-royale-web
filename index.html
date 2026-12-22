@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="TemplateData/pig.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=320a7d4826">
+    <link rel="stylesheet" href="TemplateData/style.css?v=3a041d94ca">
   </head>
   <body>
     <div class="page">
@@ -218,7 +218,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=320a7d4826";
+      var version = "?v=3a041d94ca";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -270,14 +270,17 @@
       // An iPhone has no fullscreen for pages, only for ones kept on its Home Screen.
       // Unity must never ask for it there: it then takes fullscreen to be on and tries again without end.
       pih.noFullscreen = !pageFullscreen && !gameBox.webkitRequestFullscreen;
-      let toldFullscreen = -Infinity;
-      pih.tellFullscreen = () => {
-        // One message at a time, however often it is tapped.
-        if (performance.now() - toldFullscreen < 8000) return;
-        toldFullscreen = performance.now();
-        unityShowBanner(navigator.standalone
-          ? "The game is as large as this phone allows."
-          : "For fullscreen, tap Share, then Add to Home Screen, and open the game from there.", "", 8);
+      // There, fullscreen is this page without its bar. Opened from the Home Screen it starts that way,
+      // and the Fullscreen switch in the game's settings brings the bar back.
+      let toldFullscreen = false;
+      pih.noBar = pih.noFullscreen && !!navigator.standalone;
+      document.body.classList.toggle("no-bar", pih.noBar);
+      pih.switchBar = () => {
+        pih.noBar = !pih.noBar;
+        document.body.classList.toggle("no-bar", pih.noBar);
+        if (!pih.noBar || navigator.standalone || toldFullscreen) return;
+        toldFullscreen = true;
+        unityShowBanner("To hide Safari's bars too, tap Share, then Add to Home Screen, and open the game from there.", "", 6);
       };
       if (pageFullscreen) gameBox.requestFullscreen = function (options) {
         if (escapeKept || !hasF11) return pageFullscreen.call(this, options);
@@ -358,7 +361,7 @@
           const fullscreenButton = document.querySelector("#unity-fullscreen-button");
           fullscreenButton.disabled = false;
           fullscreenButton.onclick = () => {
-            if (pih.noFullscreen) pih.tellFullscreen();
+            if (pih.noFullscreen) pih.switchBar();
             else unityInstance.SetFullscreen(1);
             // Keys go to the game from here on, not to this button.
             canvas.focus();

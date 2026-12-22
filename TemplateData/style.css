@@ -121,7 +121,7 @@ body.mobile { background: #231f20; overflow: hidden; overscroll-behavior: none; 
 /* No zooming, text marking or page dragging under the thumbs. */
 body.mobile #unity-canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* A phone held sideways is low: in a match the game gets the bar's space too. */
-body.mobile.playing .site-footer { display: none; }
+body.mobile.playing .site-footer, body.no-bar .site-footer { display: none; }
 body.mobile #unity-fullscreen-container { max-height: none; }
 body.mobile .site-footer { padding: 6px 8px; gap: 8px; border-top-width: 3px; background: #231f20; }
 body.mobile .site-footer .btn { padding: 8px 12px; font-size: 13px; border-width: 3px; }
