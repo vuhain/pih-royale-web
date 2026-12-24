@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="TemplateData/icon.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=055a27e171">
+    <link rel="stylesheet" href="TemplateData/style.css?v=3ae46a8e46">
   </head>
   <body>
     <div class="page">
@@ -227,7 +227,7 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=055a27e171";
+      var version = "?v=3ae46a8e46";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
       var config = {
         arguments: [],
@@ -327,6 +327,9 @@
       // An iPad says it is a Mac, but no Mac has a touch screen.
       const isPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
       if (isPhone) {
+        // Phones have three or four pixels to a point. Two look nearly as sharp on a screen that small, for less
+        // than half the drawing.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
         // Mobile device style: fill the whole browser client area with the game canvas.
         var meta = document.createElement('meta');
         meta.name = 'viewport';
