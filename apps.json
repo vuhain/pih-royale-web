@@ -1,14 +1,14 @@
 {
     "PihTools":  {
-                     "version":  "2.1",
-                     "size":  1259008,
-                     "sha256":  "7839fb0fdc58ae2b79d4459b6d30eb207da40937a2ee5b9997fe490ba8c45c9c",
-                     "notes":  "The website now has a download button. Nothing else changed."
+                     "version":  "2.2",
+                     "size":  1264640,
+                     "sha256":  "01b8b59be13c04838dd19050d4316fb53950bc132d46258e04840c12465303f7",
+                     "notes":  "New: a trail can have up to 8 pictures, which the pig drops in turn. Press New drop at the bottom. The preview of a trail now looks like it does in the game."
                  },
     "PihMaps":  {
                     "version":  "1.2",
                     "size":  1305600,
-                    "sha256":  "a56bc2455b2764a8a3fdadcd8ae0303ef2650d5c56144552be73e5682357b98e",
+                    "sha256":  "a0100f3361990cb9ea6f0a5fe3bc1cbc8ad4e3a08b568ce0aee9ed00af8472eb",
                     "notes":  "New: spawn points, the places where pigs start. They are with the objects, next to the chest. The circle of the zone is gone, as the first zone of the game now covers the whole map."
                 }
 }

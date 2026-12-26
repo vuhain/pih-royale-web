@@ -1,6 +1,6 @@
 // Keeps the app working without a connection. The page is fetched fresh when there is one, and the last copy is used when there is not.
 // build.js fills in the names. PihTools, PihMaps and the game share one website, so this only touches its own copies.
-const CACHE = 'pihtools-2.1', MINE = 'pihtools-';
+const CACHE = 'pihtools-2.2', MINE = 'pihtools-';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])).then(() => self.skipWaiting()));
 });

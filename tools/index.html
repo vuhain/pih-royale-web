@@ -327,7 +327,7 @@ h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 </div>
 <script>
 'use strict';
-const VERSION = "2.1";
+const VERSION = "2.2";
 const CLASSIC = {"Hands/normal":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFJElEQVR4AeyYPZLUMBCFbaogooiIiIk4AgFnIOAkHISTEHAGAo5ARLzRRhQRBEN/KvVUW6OftmzZSy2U30rq39dvNLszPJke+b//AjzyCzCdcQMuInoN4j7uOVKAMPTlx91Ug4we4mQ95DlKgIsO3ZrKxCFEK3yz/wgBwvBrmSKE5AwXYbQAi+Hn168mIINlH3xAnUeIMFoAnWWx2iHVkbOpb+R6igAjB1pbe6QAxfdvvNoLrjmbCSjWMjFd21ECXH5/+z4Be7UZEpSY4gPqJ5caQGxDRBghQBheCIcH8gwSDit+kEOupsT97iLsKQDkFsNb8gwE1FZaiQFx4EVYtIU+C8eGQ48ASiBdw5UvcYE8YLgaiAG1OtGX9tdzdPuWkgBa7GaFXA65ds/evpmA9eVyrc3GkgusTfc2x+7Ff8PZ2CbZL56SAOHVtIV1v8iuHCB+ucBluhGhknZ1kc+BGrrn3ILyTNdSXkmAudQUe4pS8XmeSy63fZ7LNVIenHOFoz1bqCTAtQ7JFr8+fZksroEnbSwX9pYr+xatpgBcJYpQHLDPgThPw1zuGhs96FXKgSPAX4vDD5oCENQD29zuvbVsjt17871xwwSAAMQB+x6QC3pyvTk1Aa6/CCHx/OP7m5rY8N04DjLQGw5pO2z4sPOWkTX7C1Ds/f8naJtQiEbalPMo0INeWp8zXPS8dq3dgEUt24iGnDUAQvas9lErveip9TnDiTMrZ/YetAS4vg0oRuG0AUSw4z8S9KS39uSc4yb+4vUXn+stcCMCicAS4HwGLAdEUA7RXh2e2NYNIAYsRMDgbUDsYGzi5hUgzBCHtp/t+bB/QyAED/4RufAKw+HKKdrd3b0ChO/5XDEasCqkU/Bhl/0hD73oL81Cb/ZA7ezxCZqPR4DQRCvF4uGoDcNBfnCWZehje8AlPWtzfLIPt0PW4uMRoJhsHTQElpD177GnNj2At14rrlsAJZM2gBy+1L71TE1qp3Ww4Uvt3nO3ALUGSmoLMa1PDUBNte25DhEAghAGkFdg90DjWakBPHk9MV0CQOz+81dXP8gryPNA41k9TeBCXU9sGuMRYLe/8wzkQUqy5xwF4XNCNd0jAAWCCBQFGF68esnyIKBc4KYQYs3hJcb1XYA4QEHF9PPuHtuDgOGi/Fhd3Lw3wFWsFvRUbswa1Grt6esR4MIvnTUkGHxNPLFrcyKn5ic/alv0CGDz//n9JgHMe68qxJ+O3xfeHC+HEsE1AnC9wPTyw7tSvaKdgdagWKjgMJzgCAqRS7NXgPCNUP+G2xJbXwFba+0+7a38WKWWSwSvAFKv/KREypH7efbq6REgvPqWOgqbKxdcexEKxRo/0l5wgZNNi+fmLfAIYOtW9xAD1aANTmqDWom1vm4BUBjlcw0hCXK+Hhu1QC4XDnDJ+Ty2bgEoTmMIsM8B0ha5mJzN5rDPxWCjNxzY98IjQPgiVGsAkZpffQzjgcbX1lZPvhRJfvM7gUcAqdN8ZgiBZuTGAHoAKdMcTmKaj1eAcAtQNYV0UCKsw4RgaBD70Uu2k4cXcUV4BaAATXPAZxFiIGthAzx7m8teckJdWdNH7emaxmXPawTIFqgYF4QYYg2k7iJfzkOekQKkhNOBOBPDmgO+4ThSgNwwDM6nNZDzD7edJQADAwZEBKBnbIfhDAEYlIEB+8OGzTU6QwDlcfrwEDlDAH3lWQE8EEP3nA/DGQIwHMMytIIz9sNxlgAMytAKzqfgTAF2GXhrkb8AAAD//3LGQM8AAAAGSURBVAMA1EwZrsy6FvMAAAAASUVORK5CYII=","Hands/sprint":"data:image/png;base64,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","Hands/hit":"data:image/png;base64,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","Hands/dead":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFW0lEQVR4AeyYO44kRRCGazgASCBACHEADCQcXFyExwU4BT4GPqfgAngIFxcHCYMDIIQAgcReYDa+7IzaqOiMfNSre7S7yn8y4/3n37XdM/3a9JL/eyXAS/4ATLd4Ah5F9BokfN46U4B06f9//3OqQa6e8mQ/ZZ0lwKNeunUrk4cQrfTN8TMESJcfZYoQUnO4CEcLsLj8Gx+8NwG5WHERAxo0IiCEQsO77EcLUCRpL6kJJR+xH775dgLmvKsQNxGAy4xCRRita+UfKQCvVHF+frQXsZKPhM+//mryEP+DYJd1lACPf/zy2wTso80lQcScGNA4tfQA2cfFQTa3b0cIkC6v1CDPRdTu3amhVvPzOXyqNG9031MAyC0ur2Qgz4WA+qKdHECNz8m+NMfH1tprBFACfk+PfEQE8oDL1UAOqPXJMT9f7Rzu2yIBtNnVDrkS7Lj3P/7QmvMZf6nW+siZC8zB+22NPUvJFWfjm+S8WJEA6dW0jfW8qK4YnrC3K6WTz/V2rVZ5+j2qiQR4iIbi9/DNGY6PPLurH18EzempJcej1Jcc8Rc/PSIBJP+yKLb4+bvvJ4tL1vVPfxG1rzOvPZrLXKJqc/awXDhTY+Hzvd0UQIfTHPgGapPHYLWP2pnBrKg/HAHxWh5x0BSApDWAKHVKQm18LWjumtpWbx8/RAB/gZGLbKn1l+uxawLMb4Rc4JMvv7jqh4/YVUAc3u9tSQmXz/W2FuKHg9q64yOGnQUtvgESrwlAPIQdQhKDdKju+C0if0+O1rIzS2uw4aL26N4tgB3EQGwdBiFrq/+onVnM1P7YcMJmx+bcg5YA838DmtHYD4AIfuJngpnM1pnYJW4SDx9/ifV9Le4HUQisH/sWsBwQQTlYv/pKe+sJSH/d0dg3zHZV3dLAA3yLp5T+cIMzEJu/DWQrr5oA6fJaRjMaY+vOWXBFQHyHr8xhfgGynf6OgKsSyOdQhJoA2mPeacYgdiABGieh8It9ymKWn49t/N08hgSgK4PYFdaGgPqP2u0MO5t53sbXwrAAUUOGA0swyl3rpzczQG+PVt5qAZSMHwA5Yt6/1aYnvX0ffMS8v9deLUBtgJLaQkz70wPQU3177jUBNr27QxhAXtFLXPPZ6QF6a30ePcQ3f1rIebFqApCYRKCJx68//kS8CcgrfI/I1nz25gBJgEvUS8Lh5SXW9ZsgDTyoHQYX6sFw4xcFnif2i2jh1HoCCiUX15vvvn053MHPLVxWC/DfX//cwdUvFLZwWS3AZXT/z9ffeWsaQX/nbZlrBHjkTWdkLBcfySd3tCZz4ldzyruxRoDu5k8hcZMAvf/3nv3977AWvTW9HCICawR4+OizT6N+oZ8LjSBsFAQyp+bHni9fI8Cix9ZXYNFs0Nhjdo8AvLF4LKjuQWTRsMMIZnqe2NVuLQHSlx2l397yIzc3DwjN8T0PfhZcShzxydyqCC0BpL5/QQz0V4xl0hvUqkZjNQHSqx81RF2UL8UhCUqxNT56gVItHOBSiuHLsfApqAlAfRMQiJIgbRHleb+t4ezjatdma05r3yyADOj+WOQyPZCezZUvP/yx5xvvIQA9kwiZFPZhYAaQAZsvLz2q3wekL0NIKoEvIMRvSXA+TAguDfJMZskxrVGeqUh/7PUEaD92yM1CQBoQGAE1FlKb+sq+62oJkNTl1fYQFhCSLVzEZ9jL9Jyl61ybz7KFazXPlgBM9ETUJjYCrbM79da2Z2IjsLX2XO3RI0C1wVMPvhLgDl7B8Le0M7jd+gng/+oZ9wxn3FoAJcZTANQ+bb8HAXgKFKddXAfdgwDK5Sb7kxdgq2rPAQAA//8DzUKfAAAABklEQVQDADY2V66HUBBNAAAAAElFTkSuQmCC","NoHands/normal":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE7klEQVR4AeyYPZLUMBCFbaogooiIiIk4AgFnIOAkHISTEHAGAo5ARLzRRhQRBIM+rXuqLaulljyyi1oov5XUv6/faIbdeTI98n//BXjkF2A64wZcguglBPdxz5ECxKEvP+6mEsLoMS6shzxHCXCRoWtTqTiEqIXv9h8hQBy+lSlChJzhIowWYDX8/PrVBMJg2QcfEOcRIowWQGZZrXpIceRs4hu5niLAyIFaa48UwHz/Lld7xTVnUwFmLRXTtR0lwOX3t+8T0FebIYHFFB8QP7nUAME2RIQRAsThA+H4QJ5B4qHhBznkSsqyv7kItxQAcqvhNXkGAmKzVmLAMvAqbLHFPivHjkOPAEIgXeOVt7hAHjBcCcSAUp3Fl/aX8+L2LZYAUmyzQi6HXLtnb99MQPtyudqmY8kF2iZ7naP3wb/hrGxT2K8eS4D4aurCsl9lFw4Qv1zgMm1EKKRdXeRzoIbsOdcgPNPVyrMEmK2m2FNYxed5tlxu+zzbNVIenHOFF3u2kCXAtQ7JGr8+fZk0roEnbTQX9por+xqtqgBcJYpQHLDPgThPw1xui40e9LJy4Ajwl+Lwg6oABPVAN9d7by2do/fefG/cMAEgAHHAvgfkgp5cb05JgOsHISSef3y/qYkN38ZxkIHecEjbYcOHnbdMWLMfgMHe/52gbkIhGklTzqNAD3pJfc5wkXPrWroBq1q6EQ05SwCE9Fnso1Z60VPqc4YTZ1bO7D2oCXB9G1CMwmkDiGDHfyToSW/pyTnHLfjN6x98rrfARgQSgSbA+QxoDoggHBZ7cXhiazeAGLASAYO3AbGDsYubVwBmuDZKhr/aCToKFofEXqXTIgDFZFh9teJ3AEtjYoaDXst1f/hr66FjjtuDp/CzVQBKbYbHCCDGOhK6R06E1t49AmR7QAZogtnAHUZq0wN4y9Ti9ggQr37aAHIQTe17z9Skdlpnsem3QhpSPO8RwCwMKQgDM8jpoAagpjOlKWyIADCAMIC8ALsHEs9KDeDJ64npFeBy//mrqx/kBQzkgcSzeposXLreBr0CeHhtYhjIg03iQEO3AC9evRxIq630Hi7dAvy8u29jOTB6D5duAVrneRpuTAta6/fG9wjg/gAUUgwue+/amtP7QdgjgHeGfyJulwDe996fjs8Lb46Xg/VqtAjA/7NgevnhnVXPtDNQC8xChkNxgiMwItdmrwDx9375P1yX2PsK6Fqt+7S38GMNtVwieAUI9ewnJWJH3s5zq54eAeKrr6mjsLpy0XUrQrFY5UfaCy5w0mnLuXoLPALousU9xEAxaIeT2qBUotXXLQAKo3yuISRBztdjoxbI5cIBLjmfx9YtAMVpDAH2OUBaIxeTs+kc9rkYbPSGA/teeASQLxvNHhAxncrBMB6oFHNb68mf3SFZf38ZjtvHI8A2a2uZIQS2rtta6AFC1epwIab6eAWItwBVU4QOQoR1mBAMDZZ+9ArbycOLOBNeAShA0xzwacQYyGroAM9e57IPObFuWNNH7OmaxmXPLQJkCxSMK0IM0YJQd5UfzkOekQKkhNOBOBPDmgO+4ThSgNwwDM5vayDnH247SwAGBgyICEDO2A7DGQIwKAMD9ocNm2t0hgDC4/ThIXKGAPLKswJ4IIbsOR+GMwRgOIZlaAFn7IfjLAEYlKEFnE/BmQLcZOC9Rf4CAAD//wwUzfYAAAAGSURBVAMAkTjvnyCwOHEAAAAASUVORK5CYII=","NoHands/sprint":"data:image/png;base64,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","NoHands/hit":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFf0lEQVR4AeyZS64URxBFqy17YtkDtuFVeCFegUe2JU9t2VMkYMQKWAirYBsMQExAauKkMkpRWRn5reoSAlT3Rcb/RnR2vw/fLV/5v28L+MovwFK7AfcTFkTNEo5uSS+3ZmkB9/ubX0ksFiCgEdS535+/XEqQWiFO5BFPdYbcAnIEcrYeguvgtSRdjsTRU8TQQy6wyejA2rJvgRsR8dVfVIot2EX2PmH47iS5KZKzIyy2lidwVe4qJTHYRa5P7gbgvN1+eY1cotwlBmf9y2b425+/L8BLwwfUz22Q8/ASIvfiDN4CQlMpoIMHXcgc8tghtWDOpr5BGTjXZvAWwOCA3kjA+UsCnAGckYDzBt4CNkGDSngFcrnxam9cOZsJcGuZmKHjWQu4f/zv6QLs1WZI4DHFB9RPLjWA2E5ZwhkLCMML4fBAnkGC0vGFHHI1JZ4PX8KRC4DcZnhLnoGA2jxJDIgDb8KiLfTZOCaUkQUogVSGKw+XH/79G7EB5AHDlUAM2CSLojWNL+2vukS3P94CtNhOQiCHtCWEQWrP5VpbGk8NkNptjj1L3I6zsS1y3jzeAsKraQvreZPtKMSqK0defTVpc23NUh5xOXg53gJutrlNxp7C+vWsJNA1nnMLbLytk+ZqnJVpDDp+kWM/B5Bs8eG3vxYLKVx8GEADqKNnT9oYm+vFWy6cybfw8tTu3QD1h7cCCsUB5xwgS+Oc70gbPejl1YQjwF+Kww+qCyBoBhDW/BZCNsbmao2j5WkLgDyAMEMBzi0gFhBLDcD5DJQWsH4QQubHV892/bHhSx2WcM6fxnu6zbU1NR4/HFRXiQ0feszLfgDiLy0AvwvbhCAaaVN0zoDzDKgBtAZnelkdLqr3yuYF0FgbIdG1GYSsbs8aMyttTc701JrocEJHonNuQW0B69uAYhROG0AEO/5Hgp701p7oOW7id6+/+LJ/E8RusVuCOi0BtT1aWg4sQftHe3F4Yms3gBiwWQKG1gbEnowpbq0LYIa1UTL8aifoUfA4JPYqnZ4FUEyHtVcr/A0gNibmdNArXnd+89N+OW7qc2XvAii0Gx4jgBjyTNgeuSX09h5ZQLYHZIAlmA2cMFKbHqC1TC1uZgHh6qcNIAfR1D6rU5PaaZ1os2+FNKSozyzALQwpCAM3qNFBDUDNxpSusFMWAAMIA8grsLdA45HUAC15IzGjC7i//eOfpn6QVzBQCzQe2dIkchl6G4wuoIXXLoaBWrBLPNEwvICfnvx8Iq2+0jNchhfw/u27PpYnRs9wGV5A7zzfy43pQW/90fiRBTR/ACopBtdzq+zNGf0gHFlA6wxfRNzUAlrfe58GPi9ac1o5eK/GyAJuT17879Vz7QzUA7eQ44ic7C9qTuTWPLKATYXZV2BTrFM5onfLAvgJK8WG6hFENgUbFKdnyhO9WK22gPAbX+6nt3jl1uIOodV/5CHtBZccR2zSt7iE2gIkv/2BGGjP6IukNihl9fpKCwivvleQ7bL5nB+SIOcbsVEL5HLhAJecD1v0ubegtADyq4CAFwRpCy8utdsczqlf9VJvjanJ6QVIg+ZviwzTAqlZfeLw3d/20sJHLICaYQmRFPppoAeQBtPDS43i/wzpn5mJ24E/bIjRkuB82iIYGsSe9JJjeHp5hiT9ctQN0HpIyK2LgDTA0QNyLCQ31BV56FNbQNgur3YKYQEhEe6Df4UdpuUsVdfceBbhPsM8awugY0pEdXw90Dwrybe6PePrgc2152KNlgUUC0w6Icr3aDBZaiz9qgUwMIA1SwCqY3sYrlgAgzIw4PywYXONrliA8rh8eIhcsQB95ZEAHixDz+gPwxULYDiGZWgFOvaH46oFMChDK9AvwZULOGTg2SKfAQAA//8rV9PPAAAABklEQVQDAMZxQ65aTUr6AAAAAElFTkSuQmCC","trotter":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABHUlEQVR4AdyTLQ7CQBCFp4QgEYQgEASNRiE4BRLBITgG4QwIJIIzIFAIFIIgqipIJYKAWOY1bLvbdltayk/a7Nedvp3u68ymFfrw9RcGgosEPGkDGtDE8ENaBWI2GRHgF9XNTDqn6SPNQM/O8ZRk4H0l9twfbRoP+ghRhUnHeoQkg0hyHsFkoH2luvHzPAhVSV2pTkr+bDLwE94Nymlg7H9Su0znUM4WWdPFisByuyMVtAg6UHUZ87rFaCOuRUKcHAK37YHSuMzXJOGd8afzFIw4g2C1gOhHBtUqEXihgmunQZK49EpIFMI+e9Ldcb057VZvN/0Ud7VBrJ1D2AAJhfJVg8ztkaUmtUmtwLK6LQK1QY+y0hwNScLG/g/3AAAA//8tXynYAAAABklEQVQDAAITix9XdPK5AAAAAElFTkSuQmCC","grave":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABNklEQVR4nO3aPW7CQBAF4DdPe6LUKCdJQU2VgmOkpkpBkZMgCqoUFLnORolsyVoR2RCY3dWbr0L8zZ/tkQxACCGEEEIIkqxS3NxKPlaj8OPx8+KLq9WTe17WQuE1G2EexS8tfOp8/sJm8/LwHNli8aPd7uP3O9BxA5rHVqfvdRQQ4tjy9D2OAkIcawb/2feTnV8FIY4QR4hLnsH+Ot/L5++5QeYQ4pJnsHKy4+Q9J14ixBHiCHGEOEIcIY4Ql2oGr7n/R4Q4QhwhjhBHiCPEEeIIcYQ4QhwhLv3jsw/93f6GmObRgDw+eFs/w9NcvO3+kG9pRroih+xd9DWmuQ3NsHteA3LLxZeGXHPV+wGn91f0gAvfZ9v9Ab0Ycl10ClgvF8E5xYAW12WdrcEW//YbQgghhIAufQNsKkyckQZnaQAAAABJRU5ErkJggg=="};
 // ---- Shared by PihMaps and PihTools: small helpers, windows, menus and the color picker ----
 
@@ -1419,6 +1419,7 @@ if (typeof module !== 'undefined') module.exports = { blank, sideOf, isEmpty, sa
 //   { kind, name, price, size, stack: [{ id, name, vis, solid }], frames: [{ id, px: { layer: pixels }, red, gray, hold, hide }] }
 // stack holds the layers from the bottom up. In a kill animation it also holds { id: 'pig' }: what is above it is drawn in front of the pig.
 // A skin has a fixed list of pictures, each a file of the game. A kill animation has as many frames as you like, all of one size.
+// A trail has 1 to 8 drops: trail.png, trail2.png, trail3.png and so on. The game drops them in turn (PoopTrail).
 
 const FPS = 12;                 // KillFx.FramesPerSecond
 const CORPSE = 0.5;             // PigLook.CorpseSeconds
@@ -1436,7 +1437,11 @@ const KINDS = {
   trail: { name: 'Trail', word: 'trail', root: 'Trail', about: 'What a running pig drops', ext: '.pihskin', first: 'trail', frames: [{ id: 'trail', name: 'One drop', size: 16, tip: 'A running pig drops many of these' }] },
   kill: { name: 'Kill animation', word: 'kill animation', root: 'Kill', about: 'Plays when you beat a pig', ext: '.pihkill', size: 128 },
 };
-const infoOf = (doc, i) => KINDS[doc.kind].frames ? KINDS[doc.kind].frames[i] : { name: String(i + 1), size: doc.size };
+const MOST_DROPS = 8;           // PoopTrail.MostPictures
+const dropId = i => i ? 'trail' + (i + 1) : 'trail';
+// Drawings whose pictures can be added, copied, moved and deleted.
+const hasList = doc => doc.kind === 'kill' || doc.kind === 'trail';
+const infoOf = (doc, i) => doc.kind === 'trail' ? { ...KINDS.trail.frames[0], id: dropId(i), name: doc.frames.length > 1 ? 'Drop ' + (i + 1) : 'One drop' } : KINDS[doc.kind].frames ? KINDS[doc.kind].frames[i] : { name: String(i + 1), size: doc.size };
 const sizeOf = (doc, i) => infoOf(doc, i).size;
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -1483,6 +1488,14 @@ function finalOf(doc, i) {
 }
 const frameEmpty = (doc, i) => isEmpty(flatOf(doc, i));
 const docEmpty = doc => doc.frames.every((f, i) => layersOf(doc).every(l => !f.px[l.id] || isEmpty(f.px[l.id])));
+// The drops of a trail are named after their place.
+const numbered = doc => doc.kind === 'trail' ? { ...doc, frames: doc.frames.map((f, i) => f.id === dropId(i) ? f : { ...f, id: dropId(i) }) } : doc;
+// A trail without its empty drops. One always stays. empty: which ones count as empty.
+function withoutEmpty(doc, empty) {
+  if (doc.kind !== 'trail') return doc;
+  const frames = doc.frames.filter((f, i) => !empty(doc, i));
+  return numbered({ ...doc, frames: frames.length ? frames : doc.frames.slice(0, 1) });
+}
 const gameFrames = doc => doc.frames.reduce((n, f) => n + f.hold, 0);
 
 // One frame with a finished picture in it: on the lowest layer that is shown, with the others empty.
@@ -1494,6 +1507,7 @@ function flatFrame(doc, i, px, more = {}) {
 function fitFrames(doc, from) {
   const front = doc.stack.slice(doc.stack.findIndex(l => l.id === 'pig') + 1)[0], back = doc.stack.slice(0, doc.stack.findIndex(l => l.id === 'pig')).pop();
   const same = layersOf(from).every(l => layerIn(doc, l.id));
+  if (doc.kind === 'trail') return from.frames.map((f, i) => same ? { ...f } : { ...f, px: { [layersOf(doc)[0].id]: flatOf(from, i) } });
   return from.frames.map((f, i) => {
     if (same) return { ...f, px: Object.fromEntries(Object.entries(f.px).map(([k, px]) => [k, recenter(px, doc.size)])) };
     const px = {};
@@ -1534,6 +1548,8 @@ async function readPngText(src, size, how) {
 // The finished pictures are in it the way they always were, so older versions can read it too. "work" holds the layers.
 
 function docFile(doc) {
+  // A drop with something on a hidden layer is not empty.
+  doc = withoutEmpty(doc, (d, i) => Object.values(d.frames[i].px).every(isEmpty));
   const work = layersOf(doc).length > (doc.kind === 'kill' ? 2 : 1) || layersOf(doc).some(l => !l.vis || l.solid !== 100)
     ? { stack: doc.stack.map(l => l.id === 'pig' ? { pig: true } : { name: l.name, vis: l.vis, solid: l.solid }), frames: doc.frames.map(f => doc.stack.map(l => l.id !== 'pig' && f.px[l.id] && !isEmpty(f.px[l.id]) ? pngText(f.px[l.id]) : null)) } : undefined;
   if (doc.kind === 'kill') return JSON.stringify({ pihKillAnimation: 2, name: doc.name, price: doc.price, size: doc.size, work,
@@ -1570,7 +1586,13 @@ async function readWork(doc, work) {
 }
 async function readSkinFile(data) {
   const doc = newDoc(data.kind);
-  for (const [i, f] of KINDS[data.kind].frames.entries()) {
+  if (data.kind === 'trail') {
+    let count = data.work && Array.isArray(data.work.frames) ? data.work.frames.length : 1;
+    for (let i = 1; i < MOST_DROPS; i++) if (Object.hasOwn(data.pictures, dropId(i))) count = Math.max(count, i + 1);
+    doc.frames = Array.from({ length: clamp(count, 1, MOST_DROPS) }, (_, i) => newFrame({ id: dropId(i) }));
+  }
+  for (const i of doc.frames.keys()) {
+    const f = infoOf(doc, i);
     const src = Object.hasOwn(data.pictures, f.id) ? data.pictures[f.id] : null, strength = from => { const v = from && typeof from === 'object' ? +from[f.id] : 0; return Number.isFinite(v) ? clamp(Math.round(v), 0, 100) : 0; };
     doc.frames[i] = { ...doc.frames[i], px: src == null ? {} : { base: await readPngText(src, f.size) }, red: strength(data.red), gray: strength(data.gray) };
   }
@@ -1840,9 +1862,15 @@ async function readSkin(kind, item) {
   let found = 0;
   for (const [i, f] of KINDS[kind].frames.entries()) try { doc.frames[i] = { ...doc.frames[i], px: { base: await readPixels(await gameFile(`${RES}${item.folder}${f.id}.png`), f.size) } }; found++; } catch (e) {}
   if (!found) throw new Error('It has no pictures in the game folder.');
+  if (kind === 'trail') for (let i = 1; i < MOST_DROPS; i++) {
+    const file = await gameFile(`${RES}${item.folder}${dropId(i)}.png`).catch(() => null);
+    if (!file) break;                                // the game stops there too
+    doc.frames.push(newFrame({ id: dropId(i), px: { base: await readPixels(file, sizeOf(doc, i)) } }));
+  }
   return { ...doc, name: item.name, price: item.price };
 }
 async function writeSkin(doc, path, backups, there) {
+  doc = withoutEmpty(doc, frameEmpty);
   // Pictures left empty borrow from one that is drawn, so the game never misses a file.
   const out = [], drawn = id => { const i = frameAt(doc, id); return i >= 0 && !frameEmpty(doc, i); };
   for (const [i, f] of doc.frames.entries()) {
@@ -1862,6 +1890,14 @@ async function writeSkin(doc, path, backups, there) {
     try { before = await (await gameFile(RES + at)).arrayBuffer(); } catch (e) {}
     if (before) await gameWrite(`${backups}${f.id}.png`, before);
     await gameWrite(RES + at, out[i]);
+  }
+  // Drops the old version had and this one does not would otherwise stay in the trail.
+  if (doc.kind === 'trail') for (let i = doc.frames.length; i < MOST_DROPS; i++) {
+    const name = dropId(i) + '.png', before = await gameFile(RES + path + name).catch(() => null);
+    if (!before) continue;
+    await gameWrite(backups + name, await before.arrayBuffer());
+    const dir = await GAME.folder(RES + path.slice(0, -1));
+    await dir.removeEntry(name); await dir.removeEntry(name + '.meta').catch(() => {});
   }
 }
 
@@ -2189,8 +2225,10 @@ const picking = () => !!W && !!(W.sel || W.float);
 function selectAll() { setTool('select'); W.float = null; W.sel = { x: 0, y: 0, w: side(), h: side(), mask: null }; refresh(); }
 const selectNone = () => { W.sel = W.float = null; refresh(); };
 let clip = null;                 // what was copied last: { w, h, px, x, y } or { frames: a drawing with only those }
+// With nothing selected, copy and cut are about whole frames. In a trail only when several drops are picked.
+const framesMeant = () => W.doc.kind === 'kill' || hasList(W.doc) && W.marks.size > 0;
 function copyPicked() {
-  if (!picking()) { if (W.doc.kind === 'kill') copyFrames(); else { const px = here(); if (isEmpty(px)) { toast('This picture is empty.'); return false; } keepClip(px, trimSpot({ x: 0, y: 0, w: side(), h: side(), mask: px.filter((v, i) => i % 4 === 3) }, side())); toast('Copied the whole picture.'); } return true; }
+  if (!picking()) { if (framesMeant()) copyFrames(); else { const px = here(); if (isEmpty(px)) { toast('This picture is empty.'); return false; } keepClip(px, trimSpot({ x: 0, y: 0, w: side(), h: side(), mask: px.filter((v, i) => i % 4 === 3) }, side())); toast('Copied the whole picture.'); } return true; }
   let px = here(), spot = W.sel;
   if (W.float) { px = putDownFloat({ ...W.float, base: blank(side()) }); const n = side(), mask = new Uint8Array(n * n); for (let k = 0; k < mask.length; k++) mask[k] = px[k * 4 + 3] ? 1 : 0; spot = trimSpot({ x: 0, y: 0, w: n, h: n, mask }, n); }
   if (!spot || !keepClip(px, spot)) { toast('Nothing is drawn in there on this layer.'); return false; }
@@ -2208,12 +2246,12 @@ function keepClip(px, spot) {
   return true;
 }
 function cutPicked() {
-  if (!picking() && W.doc.kind === 'kill') { copyFrames(); deleteFrames(); return; }
+  if (!picking() && framesMeant()) { copyFrames(); deleteFrames(); return; }
   if (!picking()) selectAll();
   if (copyPicked()) deletePicked('Cut');
 }
 function deletePicked(name) {
-  if (!picking()) { if (W.doc.kind === 'kill' && W.marks.size) deleteFrames(); return; }
+  if (!picking()) { if (hasList(W.doc) && W.marks.size) deleteFrames(); return; }
   if (!canDraw()) return;
   const f = lift();
   if (f) commit(typeof name === 'string' ? name : 'Delete', { doc: withPx(W.doc, W.frame, W.layer, f.base) });
@@ -2424,30 +2462,38 @@ function moveLayer(id, to) {
   commit(id === 'pig' ? 'Move the pig' : 'Move layer', { doc: { ...W.doc, stack } });
 }
 
-// ---- Frames of a kill animation ----
+// ---- Frames of a kill animation, and the drops of a trail ----
 
-function addFrame() { const at = W.frame + 1; commit('New frame', { doc: { ...W.doc, frames: [...W.doc.frames.slice(0, at), newFrame(), ...W.doc.frames.slice(at)] }, frame: at, marks: new Set() }); }
-function copyFrameHere() { const list = chosen(), at = list[list.length - 1] + 1; commit('Copy frame', { doc: { ...W.doc, frames: [...W.doc.frames.slice(0, at), ...list.map(i => ({ ...W.doc.frames[i] })), ...W.doc.frames.slice(at)] }, frame: at, marks: new Set(list.length > 1 ? list.map((i, k) => at + k) : []) }); }
+const frameWord = () => W.doc.kind === 'trail' ? 'drop' : 'frame';
+const withFrames = frames => numbered({ ...W.doc, frames });
+function roomFor(count) {
+  if (W.doc.kind !== 'trail' || W.doc.frames.length + count <= MOST_DROPS) return true;
+  toast(`A trail can have ${MOST_DROPS} drops at most.`);
+  return false;
+}
+function addFrame() { if (!roomFor(1)) return; const at = W.frame + 1; commit('New ' + frameWord(), { doc: withFrames([...W.doc.frames.slice(0, at), newFrame(), ...W.doc.frames.slice(at)]), frame: at, marks: new Set() }); }
+function copyFrameHere() { const list = chosen(), at = list[list.length - 1] + 1; if (!roomFor(list.length)) return; commit('Copy ' + frameWord(), { doc: withFrames([...W.doc.frames.slice(0, at), ...list.map(i => ({ ...W.doc.frames[i] })), ...W.doc.frames.slice(at)]), frame: at, marks: new Set(list.length > 1 ? list.map((i, k) => at + k) : []) }); }
 function deleteFrames() {
   const list = chosen(), { frames } = W.doc;
-  if (frames.length === list.length) { if (frames.length === 1) clearPicture(); else toast('An animation needs at least one frame. Leave one of them.'); return; }
-  commit(list.length > 1 ? 'Delete frames' : 'Delete frame', { doc: { ...W.doc, frames: frames.filter((f, i) => !list.includes(i)) }, frame: Math.min(list[0], frames.length - list.length - 1), marks: new Set() });
+  if (frames.length === list.length) { if (frames.length === 1) clearPicture(); else toast(`${W.doc.kind === 'trail' ? 'A trail' : 'An animation'} needs at least one ${frameWord()}. Leave one of them.`); return; }
+  commit(`Delete ${frameWord()}${list.length > 1 ? 's' : ''}`, { doc: withFrames(frames.filter((f, i) => !list.includes(i))), frame: Math.min(list[0], frames.length - list.length - 1), marks: new Set() });
 }
 function copyFrames() { const list = chosen(); clip = { frames: { ...W.doc, frames: list.map(i => W.doc.frames[i]) } };
   // A picture copied earlier in another program would be pasted instead, so that is taken off the clipboard.
   try { navigator.clipboard.writeText('PihTools frames').catch(() => {}); } catch (e) {}
-  toast(list.length > 1 ? `Copied ${list.length} frames.` : `Copied frame ${list[0] + 1}.`); }
+  toast(list.length > 1 ? `Copied ${list.length} ${frameWord()}s.` : `Copied ${frameWord()} ${list[0] + 1}.`); }
 function pasteFrames() {
   if (!clip || !clip.frames) return;
-  if (W.doc.kind !== 'kill') { toast('Frames only fit in a kill animation.'); return; }
+  if (W.doc.kind !== clip.frames.kind) { toast(clip.frames.kind === 'trail' ? 'Drops only fit in a trail.' : 'Frames only fit in a kill animation.'); return; }
+  if (!roomFor(clip.frames.frames.length)) return;
   const add = fitFrames(W.doc, clip.frames), at = chosen().pop() + 1;
-  commit('Paste frames', { doc: { ...W.doc, frames: [...W.doc.frames.slice(0, at), ...add, ...W.doc.frames.slice(at)] }, frame: at, marks: new Set(add.length > 1 ? add.map((f, k) => at + k) : []) });
+  commit(`Paste ${frameWord()}s`, { doc: withFrames([...W.doc.frames.slice(0, at), ...add, ...W.doc.frames.slice(at)]), frame: at, marks: new Set(add.length > 1 ? add.map((f, k) => at + k) : []) });
 }
 // Puts the chosen frames before frame number to.
 function moveFrames(list, to) {
   const { frames } = W.doc, rest = frames.filter((f, i) => !list.includes(i)), at = to - list.filter(i => i < to).length;
   if (list.every((i, k) => i === at + k)) return;
-  commit('Move frame', { doc: { ...W.doc, frames: [...rest.slice(0, at), ...list.map(i => frames[i]), ...rest.slice(at)] }, frame: at + Math.max(0, list.indexOf(W.frame)), marks: new Set(list.length > 1 ? list.map((i, k) => at + k) : []) });
+  commit('Move ' + frameWord(), { doc: withFrames([...rest.slice(0, at), ...list.map(i => frames[i]), ...rest.slice(at)]), frame: at + Math.max(0, list.indexOf(W.frame)), marks: new Set(list.length > 1 ? list.map((i, k) => at + k) : []) });
 }
 function setHold(n) { n = clamp(Math.round(n) || 1, 1, 240); const list = chosen(); if (list.some(i => W.doc.frames[i].hold !== n)) commit('Time', { doc: list.reduce((d, i) => withFrame(d, i, { hold: n }), W.doc), marks: W.marks }, 'hold'); }
 function setHide(on) { commit(on ? 'Hide the pig' : 'Show the pig', { doc: chosen().reduce((d, i) => withFrame(d, i, { hide: on }), W.doc), marks: W.marks }); }
@@ -2729,25 +2775,25 @@ function dragRow(row, id) {
 
 const cellsMade = new WeakMap();
 function buildStrip() {
-  const { kind } = W.doc, box = $('strip');
-  box.textContent = ''; box.hidden = W.doc.kind !== 'kill' && W.doc.frames.length < 2;
+  const { kind } = W.doc, many = hasList(W.doc), word = frameWord(), box = $('strip');
+  box.textContent = ''; box.hidden = !many && W.doc.frames.length < 2;
   if (box.hidden) return;
-  const list = h('div', { class: 'cells', role: 'listbox', 'aria-label': kind === 'kill' ? 'Frames' : 'Pictures' });
+  const list = h('div', { class: 'cells', role: 'listbox', 'aria-label': kind === 'kill' ? 'Frames' : kind === 'trail' ? 'Drops' : 'Pictures' });
   if (kind === 'kill') {
     const play = h('button', { class: 'play', type: 'button', onclick: () => PLAY.toggle() }), time = h('span', { class: 'dim' });
     withSync(play, () => { const n = PLAY.on ? 'stop' : 'play'; if (play.ico !== n) { play.ico = n; play.innerHTML = icon(n, 20); play.title = PLAY.on ? 'Stop (Enter)' : 'Play it (Enter)'; play.setAttribute('aria-label', PLAY.on ? 'Stop' : 'Play'); } time.textContent = (gameFrames(W.doc) / FPS).toFixed(1) + ' s'; });
     box.append(h('div', { class: 'player' }, play, time));
   }
   box.append(list);
-  if (kind === 'kill') box.append(h('div', { class: 'frame-buttons' }, h('button', { class: 'soft', type: 'button', title: 'An empty frame after this one (N)', onclick: addFrame }, h('span', { html: icon('plus', 15) }), 'New frame'), h('button', { class: 'soft', type: 'button', title: 'The same frame once more, to change a little (D)', onclick: copyFrameHere }, h('span', { html: icon('copy', 15) }), 'Copy frame'), h('button', { class: 'soft', type: 'button', title: 'Delete this frame', onclick: deleteFrames }, h('span', { html: icon('trash', 15) }), 'Delete')));
+  if (many) box.append(h('div', { class: 'frame-buttons' }, h('button', { class: 'soft', type: 'button', title: kind === 'trail' ? 'Another picture for this trail, after this one (N). The pig drops them in turn' : 'An empty frame after this one (N)', onclick: addFrame }, h('span', { html: icon('plus', 15) }), 'New ' + word), h('button', { class: 'soft', type: 'button', title: `The same ${word} once more, to change a little (D)`, onclick: copyFrameHere }, h('span', { html: icon('copy', 15) }), 'Copy ' + word), h('button', { class: 'soft', type: 'button', title: `Delete this ${word}`, onclick: deleteFrames }, h('span', { html: icon('trash', 15) }), 'Delete')));
   let was = null;
   withSync(list, () => {
     const key = [W.doc.frames, W.doc.stack];
     if (!was || key[0] !== was[0] || key[1] !== was[1]) {
       was = key;
-      const next = W.doc.frames.map((f, i) => { let c = cellsMade.get(f); if (!c || c.stack !== W.doc.stack) cellsMade.set(f, c = makeCell(f, i)); c.at = i; if (kind === 'kill') c.querySelector('.cell-name').textContent = i + 1; return c; });
+      const next = W.doc.frames.map((f, i) => { let c = cellsMade.get(f); if (!c || c.stack !== W.doc.stack) cellsMade.set(f, c = makeCell(f, i)); c.at = i; if (many) c.querySelector('.cell-name').textContent = infoOf(W.doc, i).name; return c; });
       // The same frame object can be in the list twice, right after it was copied. Each needs its own place.
-      const seen = new Set(), unique = next.map((c, i) => { if (!seen.has(c)) { seen.add(c); return c; } const own = makeCell(W.doc.frames[i], i); own.at = i; if (kind === 'kill') own.querySelector('.cell-name').textContent = i + 1; return own; });
+      const seen = new Set(), unique = next.map((c, i) => { if (!seen.has(c)) { seen.add(c); return c; } const own = makeCell(W.doc.frames[i], i); own.at = i; if (many) own.querySelector('.cell-name').textContent = infoOf(W.doc, i).name; return own; });
       if (unique.length !== list.children.length || unique.some((c, i) => list.children[i] !== c)) list.replaceChildren(...unique);
     }
     [...list.children].forEach((c, i) => { c.classList.toggle('on', i === W.frame); c.classList.toggle('marked', W.marks.has(i)); c.setAttribute('aria-selected', i === W.frame); });
@@ -2756,10 +2802,10 @@ function buildStrip() {
   });
 }
 function makeCell(f, i) {
-  const kill = W.doc.kind === 'kill', info = infoOf(W.doc, i), px = kill ? flatten([{ px: flatOf(W.doc, i, 'back'), solid: 100 }, { px: flatOf(W.doc, i, 'front'), solid: 100 }], sizeOf(W.doc, i)) : finalOf(W.doc, i);
-  const c = h('button', { class: 'cell', type: 'button', role: 'option', title: kill ? 'Click to draw on it. Ctrl or Shift + click picks several. Drag to move' : info.tip }, thumb(px, 56), h('span', { class: 'cell-name' }, info.name), f.hold > 1 && h('span', { class: 'cell-hold', title: `Stays ${f.hold} times as long` }, 'x' + f.hold));
+  const kill = W.doc.kind === 'kill', many = hasList(W.doc), info = infoOf(W.doc, i), px = kill ? flatten([{ px: flatOf(W.doc, i, 'back'), solid: 100 }, { px: flatOf(W.doc, i, 'front'), solid: 100 }], sizeOf(W.doc, i)) : finalOf(W.doc, i);
+  const c = h('button', { class: 'cell', type: 'button', role: 'option', title: many ? 'Click to draw on it. Ctrl or Shift + click picks several. Drag to move' : info.tip }, thumb(px, 56), h('span', { class: 'cell-name' }, info.name), f.hold > 1 && h('span', { class: 'cell-hold', title: `Stays ${f.hold} times as long` }, 'x' + f.hold));
   c.stack = W.doc.stack; c.at = i;
-  if (!kill) { c.onclick = () => goFrame(c.at); return c; }
+  if (!many) { c.onclick = () => goFrame(c.at); return c; }
   c.addEventListener('pointerdown', e => {
     if (e.button) return;
     PLAY.stop();
@@ -2782,7 +2828,7 @@ function makeCell(f, i) {
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   });
-  c.oncontextmenu = e => { e.preventDefault(); if (!W.marks.has(c.at)) goFrame(c.at); openMenu([{ text: 'Copy', key: 'Ctrl+C', run: copyFrames }, { text: 'Paste after it', key: 'Ctrl+V', off: !clip || !clip.frames, run: pasteFrames }, { text: 'Copy frame', key: 'D', run: copyFrameHere }, null, { text: 'Delete', run: deleteFrames }], { x: e.clientX, y: e.clientY }); };
+  c.oncontextmenu = e => { e.preventDefault(); if (!W.marks.has(c.at)) goFrame(c.at); openMenu([{ text: 'Copy', key: 'Ctrl+C', run: copyFrames }, { text: 'Paste after it', key: 'Ctrl+V', off: !clip || !clip.frames, run: pasteFrames }, { text: 'Copy ' + frameWord(), key: 'D', run: copyFrameHere }, null, { text: 'Delete', run: deleteFrames }], { x: e.clientX, y: e.clientY }); };
   c.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); goFrame(c.at); } };
   return c;
 }
@@ -2791,13 +2837,15 @@ function markPlaying(i) { const list = document.querySelector('#strip .cells'); 
 // ---- What it looks like in the game ----
 
 const PREVIEW = {
-  canvas: null, clock: 0, then: 0, drops: [], nextDrop: 0,
+  canvas: null, clock: 0, then: 0, drops: [], nextDrop: 0, run: 0, dropped: 0,
   tick(t) {
     requestAnimationFrame(n => this.tick(n));
     const dt = Math.min(100, t - this.then) / 1000; this.then = t;
     if (!W || !this.canvas || !this.canvas.offsetParent || document.hidden) return;
     const doc = now(), g = this.canvas.getContext('2d');
-    if (doc.kind === 'kill') this.kill(doc, dt); else { if (this.canvas.width !== 140) this.canvas.width = this.canvas.height = 140; this.grass(g, 140, 5); this.skin(g, doc, t); }
+    // The sprint picture is drawn larger than it is shown, so it is made smaller smoothly.
+    this.canvas.style.imageRendering = state === 'sprint' || state === 'trail' ? 'auto' : '';
+    if (doc.kind === 'kill') this.kill(doc, dt); else if (state === 'sprint' || state === 'trail') this.sprint(g, doc, dt); else { if (this.canvas.width !== 140) this.canvas.width = this.canvas.height = 140; this.grass(g, 140, 5); this.skin(g, doc, t); }
   },
   grass(g, size, n) { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? 'rgb(118,174,74)' : 'rgb(128,186,82)'; g.fillRect(i * size / n, j * size / n, size / n + 1, size / n + 1); } g.imageSmoothingEnabled = false; },
   put(g, px, x, y, a, size) { const c = canvasOf(px), s = size || c.width; g.save(); g.translate(x, y); g.rotate(a); g.drawImage(c, -s / 2, -s / 2, s, s); g.restore(); },
@@ -2818,14 +2866,35 @@ const PREVIEW = {
     if (state === 'grave') { const px = own('grave'); if (px) this.put(g, px, 70, 70, 0); return; }
     if (state === 'dead') { const px = own('Hands/dead') || own('Hands/normal'); if (px) this.put(g, px, 70, 70, 0); return; }
     // The pig runs in a circle. The art faces up.
-    const fast = state === 'sprint' || state === 'trail', k = t / (fast ? 650 : 1400), x = 70 + Math.cos(k) * 38, y = 70 + Math.sin(k) * 38;
-    this.drops = this.drops.filter(d => t - d.at < 1500);
-    if (fast && t > this.nextDrop) { this.nextDrop = t + 80; this.drops.push({ at: t, x: x + Math.sin(k) * 22 + Math.random() * 10 - 5, y: y - Math.cos(k) * 22 + Math.random() * 10 - 5, r: Math.random() }); }
-    const drop = own('trail');
-    for (const d of this.drops) { if (drop) this.put(g, drop, d.x, d.y, 0, 17 + d.r * 12); else { g.fillStyle = '#6b4514'; g.beginPath(); g.arc(d.x, d.y, 3 + d.r * 4, 0, 7); g.fill(); } }
-    const px = doc.kind === 'trail' ? ART['Hands/sprint'] : state === 'hold' ? own('NoHands/normal') || own('Hands/normal') : own('Hands/' + state) || own('Hands/normal');
+    const k = t / 1400, x = 70 + Math.cos(k) * 38, y = 70 + Math.sin(k) * 38;
+    const px = state === 'hold' ? own('NoHands/normal') || own('Hands/normal') : own('Hands/' + state) || own('Hands/normal');
     if (px) this.put(g, px, x, y, k + Math.PI);
     if (state === 'hold') this.hold(g, x, y, k + Math.PI, own('trotter') || ART.trotter);
+  },
+  // A sprinting pig, with the camera going along. Speed, drops and sizes are those of the game (PigMovement,
+  // PlayerController, PoopTrail, Arena), at 48 pixels per unit, so the trail is as dense as it is there.
+  sprint(g, doc, dt) {
+    const unit = 48, view = 224, sharp = 1.5, speed = 5 * 1.2 * unit, every = 0.08, life = 2, tile = 2.6 * unit, c = this.canvas, d = Math.SQRT1_2;
+    if (c.width !== view * sharp) c.width = c.height = view * sharp;
+    // It runs to the top right, and is ahead of the middle so more of the trail is in sight.
+    this.run += dt;
+    const x = this.run * speed * d, y = -x, left = x - 150, top = y - 74;
+    this.drops = this.drops.filter(o => this.run - o.at < life);
+    if (this.run >= this.nextDrop) {
+      this.nextDrop = this.run + every;
+      const a = Math.random() * 2 * Math.PI, far = Math.sqrt(Math.random()) * 0.2 * unit, back = 0.45 * unit * d;
+      this.drops.push({ at: this.run, x: x - back + Math.cos(a) * far, y: y + back + Math.sin(a) * far, n: this.dropped++ });
+    }
+    g.save(); g.scale(sharp, sharp); g.translate(-left, -top); g.imageSmoothingEnabled = false;
+    for (let i = Math.floor(left / tile); i * tile < left + view; i++) for (let j = Math.floor(top / tile); j * tile < top + view; j++) { g.fillStyle = (i + j) % 2 ? 'rgb(118,174,74)' : 'rgb(128,186,82)'; g.fillRect(i * tile, j * tile, tile + 1, tile + 1); }
+    const own = id => { const i = frameAt(doc, id); return i >= 0 && !frameEmpty(doc, i) ? finalOf(doc, i) : null; };
+    // The drops of a trail come in turn. An empty one is left out, as when it is saved.
+    const pictures = doc.kind === 'trail' ? doc.frames.map((f, i) => i).filter(i => !frameEmpty(doc, i)).map(i => finalOf(doc, i)) : [];
+    // Without a drawing of its own, the brown dots of the Classic trail.
+    for (const o of this.drops) { if (pictures.length) this.put(g, pictures[o.n % pictures.length], o.x, o.y, 0); else { g.fillStyle = '#6b4514'; g.beginPath(); g.arc(o.x, o.y, 6, 0, 7); g.fill(); } }
+    const px = doc.kind === 'trail' ? ART['Hands/sprint'] : own('Hands/sprint') || own('Hands/normal');
+    if (px) this.put(g, px, x, y, Math.PI / 4);
+    g.restore();
   },
   // A pig with something in its hands: both trotters on a stick.
   hold(g, x, y, a, hand) {
@@ -2847,7 +2916,7 @@ const STEPS = {
     { text: 'Make the other pictures', more: 'The pig that runs, gets hit and dies. They are made from this one.', done: () => W.doc.frames.every((f, i) => !frameEmpty(W.doc, i)), go: 'Make them for me', run: askPoses },
   ],
   grave: [{ text: 'Draw a grave', more: 'It is seen from the front.', done: () => !docEmpty(W.doc), go: 'Take the Pencil', run: () => setTool('pencil') }],
-  trail: [{ text: 'Draw one drop', more: 'It is small: 16 pixels. The running pig drops many of them.', done: () => !docEmpty(W.doc), go: 'Take the Pencil', run: () => setTool('pencil') }],
+  trail: [{ text: 'Draw one drop', more: 'It is small: 16 pixels. The running pig drops many of them. With New drop, below, a trail gets more pictures.', done: () => !docEmpty(W.doc), go: 'Take the Pencil', run: () => setTool('pencil') }],
   kill: [
     { text: 'Draw the first frame', more: 'The pig in the middle is only there to draw around.', done: () => !docEmpty(W.doc), go: 'Take the Brush', run: () => setTool('brush') },
     { text: 'Add more frames', more: 'Copy the frame, change it a little, and again. Press Play to see it.', done: () => gameFrames(W.doc) > 1, go: 'Copy frame', run: copyFrameHere },
@@ -3045,8 +3114,8 @@ window.addEventListener('keydown', e => {
   if (k === '0') return go(() => view.fit());
   if (k === 'h') return go(() => { prefs.grid = !prefs.grid; later(); });
   if (k === 'x') return go(() => { [prefs.one, prefs.two] = [prefs.two, prefs.one]; later(); });
-  if (W.doc.kind === 'kill' && k === 'n') return go(addFrame);
-  if (W.doc.kind === 'kill' && k === 'd') return go(copyFrameHere);
+  if (hasList(W.doc) && k === 'n') return go(addFrame);
+  if (hasList(W.doc) && k === 'd') return go(copyFrameHere);
   if (OLD_KEYS[k]) return go(() => { prefs.shape = OLD_KEYS[k]; setTool('shape'); });
   if (PLAIN[k]) go(() => setTool(PLAIN[k]));
 });
@@ -3199,7 +3268,7 @@ async function sendDoc() { if (docEmpty(W.doc)) { toast('It is still empty. Draw
 async function saveToGame(asking) {
   const w = W, { kind } = w.doc, k = KINDS[kind];
   if (docEmpty(w.doc)) { toast('It is still empty. Draw something first.'); return false; }
-  if (k.first && frameEmpty(w.doc, frameAt(w.doc, k.first))) { goFrame(frameAt(w.doc, k.first)); toast(`The picture "${k.frames[0].name}" is empty. Draw that one first.`); return false; }
+  if (kind === 'trail' ? w.doc.frames.every((f, i) => frameEmpty(w.doc, i)) : k.first && frameEmpty(w.doc, frameAt(w.doc, k.first))) { goFrame(frameAt(w.doc, k.first)); toast(`The picture "${k.frames[0].name}" is empty. Draw that one first.`); return false; }
   if (kind === 'kill' && gameFrames(w.doc) > 1000) { await say('Too long', `This is ${gameFrames(w.doc)} pictures in the game. Keep it at 1000 or less: that is more than a minute.`); return false; }
   if (!GAME.dir && !await GAME.connect()) return false;
   try {
@@ -3271,12 +3340,13 @@ function showKeys() {
     h('div', {}, h('h3', {}, 'Tools'), keyRows([...Object.values(TOOLS).map(t => [t.key, t.name]), ['O', 'Oval'], ['T', 'Rectangle']])),
     h('div', {}, h('h3', {}, 'While drawing'), keyRows([['Right button', 'Draws with Color 2'], ['Shift + click', 'Straight line from the last place'], ['Alt + click', 'Takes a color from the picture'], ['[ ]', 'Smaller, bigger'], ['X', 'Swaps the two colors'], ['H', 'Grid'], ['Wheel', 'Zoom'], ['Space + drag', 'Move around'], ['0', 'Fit the picture'], ['Esc', 'Stop']])),
     h('div', {}, h('h3', {}, 'Selection'), keyRows([['Ctrl+A', 'Select all'], ['Ctrl+C, X, V', 'Copy, cut, paste'], ['Ctrl+D', 'Duplicate'], ['Alt + drag', 'Drag out a copy'], ['Arrows', 'Move one pixel'], ['Shift + arrows', 'Move 8 pixels'], ['Del', 'Delete'], ['Ctrl+Z, Y', 'Undo, redo']])),
-    h('div', {}, h('h3', {}, 'Pictures'), keyRows([['Left, right', 'Another picture or frame'], ['Enter', 'Play the animation'], ['N', 'New frame'], ['D', 'Copy frame'], ['Ctrl+C, V', 'Copy and paste frames'], ['Ctrl+S', 'Save'], ['Ctrl+O', 'Open a file']]))) });
+    h('div', {}, h('h3', {}, 'Pictures'), keyRows([['Left, right', 'Another picture or frame'], ['Enter', 'Play the animation'], ['N', 'New frame or drop'], ['D', 'Copy frame or drop'], ['Ctrl+C, V', 'Copy and paste frames'], ['Ctrl+S', 'Save'], ['Ctrl+O', 'Open a file']]))) });
 }
 function showHelp() {
   ask({ title: 'How it works', width: 520, body: h('div', { class: 'help' },
     h('p', {}, h('b', {}, 'Two colors. '), 'The left button draws with Color 1, the right button with Color 2. See-through rubs out, so the right button works as an eraser until you pick another Color 2.'),
     h('p', {}, h('b', {}, 'A pig skin '), 'has eight pictures. Draw Normal, color it in, and press "Make them for me": PihTools makes the others. Change them where you like.'),
+    h('p', {}, h('b', {}, 'A trail '), `is one drop, or up to ${MOST_DROPS} different ones. Press New drop at the bottom for another. The pig drops them in turn, from left to right.`),
     h('p', {}, h('b', {}, 'A kill animation '), 'is a row of frames. Copy a frame, change it a little, and go on. "Stays" makes a frame last longer. What you draw on the layer above the pig is in front of it, the one below is behind it.'),
     h('p', {}, h('b', {}, 'Selecting. '), 'Drag around a part. Then drag it, pull its corners, or turn it with the round handle. It stays loose until you click somewhere else.'),
     h('p', {}, h('b', {}, 'Your drawings '), 'are kept in this browser by themselves, on the first page. Save makes a file you can keep or send. "Send to the developer" sends it to the person who makes the game.')) });
