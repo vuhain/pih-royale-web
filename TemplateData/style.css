@@ -62,6 +62,7 @@ body.filled #unity-fullscreen-container { position: fixed; inset: 0; z-index: 10
 #unity-loading-pig { width: 64px; height: 64px; margin-bottom: 6px; animation: hop .5s ease-in-out infinite alternate; }
 @keyframes hop { to { transform: translateY(-10px); } }
 #unity-loading-text { font-family: var(--heading); font-weight: 700; font-size: 20px; letter-spacing: 2px; color: var(--cream); margin-bottom: 12px; }
+#unity-loading-text small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; letter-spacing: 0; }
 #unity-progress-bar-empty { height: 22px; padding: 3px; border: 3px solid var(--cream); border-radius: 8px; }
 #unity-progress-bar-full { width: 0%; height: 100%; background: var(--carrot); border-radius: 3px; }
 
