@@ -302,7 +302,7 @@ main { position: relative; display: flex; min-height: 0; }
 </footer>
 <script>
 'use strict';
-const VERSION = "1.1";
+const VERSION = "1.2";
 const GAME_ART = {"bush":"data:image/png;base64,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","hay":"data:image/png;base64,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","mud1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAACKCAYAAAADvWDvAAAEZElEQVR42u3dvZHVMBQG0C1kY2KGEggICCmACgiIqYEiKIPuzCzR8njP6x/JuvfqfDN3SJjBXp8VsiRLT08iIiIiIiIiIiIiIiIiIiIiIiKSPkuDuvr6RO7j+P7l/enqiG7t35PZEbfAexB5M8xATw75SsQbcAMtx/q6ESA3gA10VcC9kH39+O50dYT9z717KdRVaI63JfIdOEEG+XrER3DDCnIayAdgS3bMmYHe1u9fP07Bhrow5gyAX9fPb5+Wzx+e//55psWGuhjmbJBvUZ/thgBdBHNmyK371tZuJAc9M+adIyFww1wDtWG+ONPRQHeYdQR70HT02t8H+PxUOthBJj/A1RUxi6darg/xAgezafTSrfLeHzyI18GGuuB0tMkZmEGG2nS0ghpmBbTpaAU0zEDDrKAGWuVYYw3zVd/jnSmId33itQDdGfDL50tnCvBDM4kL0I0Q34Js8T3fPeBQ198XZBjm1+BevpBeq1bAgd61Sm8B+kHdAt2CeEvBafnpJaBbYAXc8tPhoEdBBtvy06ago0AGu/sQX23MreC9vCTODDvqtWdDfQp0K2yv94GrjDrrPWVCfQh0jwfTG/MI1JW6WFlQhwFdpV9d9T7Lgs6OuRfqGe61HOoqmFs+6JnuF+jCD3jW+86AehPoapjPPNyrr/He8thRqIEuBnoE5rXlsVejBroQ6FGYHw1zthjqnLYfXRX01gcbCfPIX2qgi+C++hquwjxtKz0T6NsHPesvsVZalQddarGSBw90uYVKHj7Q5dZ0ABB//fdZ0I++kC8zDg31c7r130cxr51TXhY01Oda5iiYH3U3psMMdv6WueJwXckvvjOg9jJoTw6ldR63YxIwdVYYTt06A10bM9Aq7YcM2TabARrkUtuBdd911Cxgvu8GM+9tB3TnseYrfw6OrBi0L/QM/8Vv2Vg92kY5ttEFusxOp1V277/sKAqYnWFY7mwVmIHehfOmoAY5JejlHsodFzXkBCyQod4MMgPojKhbnMUIdH/Qw0+RrYZ47UTcqKfbhux2HOxDhzrnu0JLvHYibtTTbSuNdIQ9vD5Ln/gW8pHTbaGeBHUv4C2vq8WRyxGObJ4CdETYay2l8wWB3ow6Muy1z+7V3KAfjm1Hxw0z0Kda64zdEjUv5l2tNdRAl4UNCNDpYGfsYyuYd81QQg30FC+R0MAMtQI6+gskQDBbG6J83Q21qraBDNDqTcgwA50eMMxAh0F5FG6VTWSALt7Cggz0lJhBBjo15pMfTAvQXTdLXN7YTAhgoNPO2IELtSloARpmgdqaCqhhhtlaaQuExO5MFgjJqC/IZ5koMfw2UWudDffB2TyZEXVv3L0WA2mVdUF2V2S8IMth2BHLNLXs3p0pKF6IZRzulVVre6r1TlQy29ZjR5AHbUn/uxewIb+yJb1slAdqKTVsCbQALRLp0FOgJdRLaSvUMEuYA5SOoH4yji0RMWtdJSVqXQWp+PKnqyAiIiIiIiKyJ38AILMCTVZsRGEAAAAASUVORK5CYII=","mud2":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAACcCAYAAAAd6WWXAAAE30lEQVR42u3du40UQRAG4AsEGxsRAgYGJgEQAQY2MRAEYZDdIiEWAdrHPPpR1fX9UlnccSvtfNuzPd1dLy8iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiKyN5dGJQLT//Xl45smBZ6sMoIc/r9bYToBTyT2CLIB3lRQsMk0UCMu3mioNmATOYYqw4X+6d3rJgWaDIFVAVMPeKBJl9Gq50gxA9TZ1w6a/MEVaQSJiuootuDITNhEuBXMcrFHhRb04s32YbDWqAVNW2jBLt6Mo+0aoxYk/aBFRwZYp1ELiHHQAl3EloPBBZkkxeXCB0zggkxyAXOxh0MGGlxqwOwiaHCpAc/K7L4GTM1atb8BpMClWiGzGRQwNQEabICpQdA8FoBLDQBpNANM2QwKmLIZFDDAVL59aoApyAADTFl4DJiCDLAJ9eHtq9MFEWRw/a4f37/+qhawoAOsFK4rnkf17fP7X7XlZ0GDrCyuR3ge1fXC3/KzLcEBBlhoXFswtfxedQthC2yAARYS2D1MPSYttoAzmgFWblKj98SFiRDA4AIMMMAAq4gMsGS4sqICDLDQwFaAVREZYMGBrQYLsu7IQiOGC7Sspw7/0zorKrQQwKrAqo6sIYQ0e9GmA6uIqzqyBtAAgwuyHf2mLy1bFkdCBhhkGQ/MAQwuwA6OZqeBRUIGGGAZD8y5ZPkeBlhBZPc2nwabaTzaeN0kB2BzgD3btBoJ2korQHYja/EmQDUe17N9ds/+PTCy0J1fdgG7bkQ8+0aANQ7YFdeCy6xufhdLf6vY6s2CawywLLiOADNdD5gZxH7IUjWjgAyubMjuTtebUSwODKL238VeErS4HYoMLmXavhMyt4YKsk7ITG5AVhlY9xEMsNrAti5UWA3Yxe0hYCOeyW1dqLASsJtTnSY44Jr94HsVZMOn6AFTVYBZUQ8XYA69gQuwXMCciQgWYJWOzM4K6FGzPkhqAgvfTSULrr+nnaGCqxmwEVvLMyEDArBmwFrtal7plhEIwJreHo741IYLLpMbgAEBWE5gWZABARhgcMEFVz5kQAAGGFxwAZYLGQxwLQUsEjIY4IIMrux9nJ25UQ1ahBZDs9sNwVUE2EhkM1DdazF0q91QNmxZjrouD6w3tJmoti5Xi9Dba0KPZsCyYht9G7gXVdTeXidhLYOrBLKt6DKdrrRKo/NVR63SwFQsXKuOWpCpabgydD4BTGWdGSyDCjI1ahVGaViQKUucIFOALQoMNLXlNDHATrYvgkw9O00MsuCtjFTu1kOAQaZ8D6vb8VIBZjSDTAEGmQIMMAWYAKbgAmzCw9XV/y5gkE1/uLrq3wUMsDI7jzPseAYMMgUXZAowsfJewTV35T1ogMmA0Qw0uGQAMtgAk863jFGx+TCAa2loIy/qI68JPLiWg3b0Am/9tyBbv83QMtB6YJtZDhOFC7Z9Z6Rf9r4+uCQFtlHo7mDa/PoqrGCp3A2lJLo9CDf8vmVienjJCYTWYvbp3wWWONau9WMKsASyxrBedEUROwu6whLJtxYzcAtXsGSdlSuBUImsu7OgFTi3f2I0m7T2EiyxNOwgMrBEGo5qG1e2gyWgHR3ZHuzHgkrkyPpLKy1EJs5KQiYCmEjOZ2qAiRjBRHJN8Zs9FOk74ygiIiIiIiIiIiIizfMTNU64XpSExzkAAAAASUVORK5CYII=","mud3":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAB1CAYAAAChz2iJAAAEUElEQVR42u3dvY0UQRCG4QsEGxsRAgYGJgEQAQY2MRAEYZDdojNO2lvN7PRPdddXVW9JLZwTDDePevqnqvvlhSAIgiAIgiAIgiC84tbQCOIYza/vny4bmIh3cFrQNGAigDMNiaiAxxIOiPQHslvx/Pjy8bLxSQvUQxi+jCk0PZgAJPZ5MXgh5nCuIIEoOSBLPCCKC6hl0W8LHhCJz5BaYLS0lXgAlHyavRrPBaKRRqgg2oWnZao/sMoNKK8VYg88lohYYzKaaivB8EQEpI5eJwIQL0QM0BeuDleCV7k3Ao8hqIqIgGMMqRIi8CyCVAEReFj5BhCIwAMgANGqIQIQgJ7m4mwH9O3zh64GINGeZBegXjBVQIUH1PjQQ4Cs0WSEFA7QYPVEF6AdcLJAijqIHtnMa0LU++L//f3d1Twhrfi3mcqf/ILPXvYjiD8/v3a1Fky7wFiAYhp/8Mt+fdH3f97DeQTR+1KOMFkj2vl5zQ7o1ovnEdEbnlEwLZiseqLd4zRjPHK52M05Py0vWn1g7fFMhoDkdvjN8Hg2NTxHz2ZQ0SGXZ9SVbagMqAWRwnNNnqomBag7VTUyIKVnm8ijlgEku9qcEc8oohNI7kn7U3tdAFo3M+uA5DoDA5Doc0apM5Pbba+Cp2e2qIrILNeHmdeejWD5abvSNsCKl7H6GXo3gaOXB7lnG2ZaODzbIF65+Rty+q66PeD5XG94erdzAOT0wtSeaXTPL3pi2vaKC4Wsw6gDaACJtKiAXj+TABpoZ7+40Z+LMmO8b/eJeqsB9fwF8oCe/eJGfi7SjPHo/7iyB3qXQdgIKUQP1IqiB48XItXqjpkVyvKly9XxACgAIvXastk9kqWIIhUKRip6tBw8SwKKXHEaCY4JIIPMNNmd+QifuCwnvs5mpsnmBnGGkP5xwfKJZaDRPbA8TFaiyqo3J90HTmn1XvX2wqN4RYLJwDnTeUBHeHb0ShPFheBRHg/t6JUioUmTTL9yem6xx5b+lLJKgJR7v5BH/WYo5VF5LgAFLeVZ/Swj5zTy+QoKaAWcq3MaV1Sblut9FACtgnN1tN4sosjnI6aqRrUuCLQs4wFQEUQrz3HMeDorgMTOASoPCET0QmHyiumFhG/uiVALDyBxRGpjoiyfyqzXHFzmoHhByjTWyn5Pxq0F0q59s5YcHAAF7Y12FR9e5eBEx5P5pp4tvZFFnXtkPGWuelo9Rsq89sRFcye1ZmqIIh7dWw3Q0EV0FSFxV2qS0812LmBy0W7y4/EyHsUCImFcZy9d7TQNAAWuTc90IAKAnA42GG3qBYMg0sdDZER01WPQ6wTNL/LAc1Kb3ozJ+wrKdJuxAfH0ngQHmAj5RazNgEgKFHiSpIV44AIPkABUDdIMppXTdfAkyy+yxsTiXiFQo7hGVpPBwxiKbQXCfmmAbQXCdCDOKjFxOW56sg8FGsL8smGCIAiCIAiCIAiCIAiCKBH/AWtAJaehwecTAAAAAElFTkSuQmCC"};
 // ---- Shared by PihMaps and PihTools: small helpers, windows, menus and the color picker ----
 
@@ -1460,14 +1460,17 @@ if (typeof module !== 'undefined') module.exports = { Paint, SIZE, C, TILE, CELL
 //        and stands right above the layers in it, which have its id as `in`.
 // item   { id, k, ... } plus g (group), lk (locked), hd (hidden)
 //        k: paint { s: stroke } | wall { x, y, c } in half tiles from the middle, y up
-//           bush, hay, puddle, chest, decor { x, y, r: degrees, z: size in percent, v: puddle look, d: which decoration }
+//           bush, hay, puddle, chest, decor, spawn { x, y, r: degrees, z: size in percent, v: puddle look, d: which decoration }
 
 const SIZES = [13, 17, 21, 25];
-const LISTS = { paint: 'paint', bush: 'bushes', puddle: 'puddles', hay: 'hay', chest: 'chests', wall: 'walls', decor: 'decor' };
+// New kinds go at the end: the layers of a saved map count their things in this order.
+const LISTS = { paint: 'paint', bush: 'bushes', puddle: 'puddles', hay: 'hay', chest: 'chests', wall: 'walls', decor: 'decor', spawn: 'spawns' };
 const KINDS = Object.keys(LISTS);
-const SPOTS = ['bush', 'puddle', 'hay', 'chest', 'decor'];
+const SPOTS = ['bush', 'puddle', 'hay', 'chest', 'decor', 'spawn'];
+// Things with one look: they are never turned, resized or see-through.
+const oneLook = k => k === 'chest' || k === 'spawn';
 // How far each thing reaches from its middle, at its usual size.
-const REACH = { bush: 1.4 * PPU, hay: 1.22 * PPU, chest: 0.58 * PPU, puddle: 0.9 * PPU, decor: 0.9 * PPU };
+const REACH = { bush: 1.4 * PPU, hay: 1.22 * PPU, chest: 0.58 * PPU, puddle: 0.9 * PPU, decor: 0.9 * PPU, spawn: 0.8 * PPU };
 const DECOR = {
   tree: { name: 'Tree', r: 1.6 }, pine: { name: 'Pine', r: 1.6 }, palm: { name: 'Palm', r: 1.6 }, xmas: { name: 'Christmas tree', r: 2.2 },
   rock: { name: 'Rock', r: 0.9 }, log: { name: 'Log', r: 1.1 }, stump: { name: 'Stump', r: 0.7 }, flower: { name: 'Flowers', r: 0.7 },
@@ -1477,6 +1480,8 @@ const WALL_COLORS = [['Barn red', '#b03329'], ['House white', '#ede3cc'], ['Wood
 const wallCss = c => c >= 0x1000000 ? '#' + (c - 0x1000000).toString(16).padStart(6, '0') : (WALL_COLORS[c] || WALL_COLORS[0])[1];
 const wallCode = css => { const i = WALL_COLORS.findIndex(w => w[1] === css); return i >= 0 ? i : 0x1000000 + parseInt(css.slice(1), 16); };
 const MIN_SIZE = 25, MAX_SIZE = 400;
+// How many pigs play a match, and so how many spawn points it can use at once.
+const MATCH_PIGS = 16;
 
 let nextId = 1;
 const newId = () => nextId++;
@@ -1561,7 +1566,7 @@ function writeSpot(i, solid) {
   const out = { x: i.x, y: i.y };
   if (i.v) out.v = i.v;
   if (i.k === 'decor') out.k = i.d;
-  if (i.k !== 'chest') {
+  if (!oneLook(i.k)) {
     if (i.r) out.r = i.r;
     if (i.z && i.z !== 100) out.s = i.z;
     if (solid < 100) out.o = Math.max(5, solid);
@@ -1578,7 +1583,7 @@ function readItem(k, o) {
   } else if (k === 'wall') { i.x = o.x; i.y = o.y; i.c = o.c || 0; }
   else {
     i.x = o.x; i.y = o.y;
-    if (k !== 'chest') { if (o.r) i.r = o.r; if (o.s && o.s !== 100) i.z = o.s; }
+    if (!oneLook(k)) { if (o.r) i.r = o.r; if (o.s && o.s !== 100) i.z = o.s; }
     if (k === 'puddle' && o.v) i.v = o.v;
     if (k === 'decor') i.d = o.k;
   }
@@ -1627,6 +1632,7 @@ function toLayout(doc) {
 
   const layout = { bushes: lists.bushes, puddles: lists.puddles, hay: lists.hay, walls: lists.walls };
   if (lists.chests.length) layout.chests = lists.chests;
+  if (lists.spawns.length) layout.spawns = lists.spawns;
   if (doc.half > 13) layout.halfTiles = doc.half;
   if (doc.noBg) layout.noBackground = true;
   if (!lists.walls.length) layout.noWalls = true;
@@ -1694,8 +1700,11 @@ function fromLayout(data, name = 'Map') {
   const lists = Object.fromEntries(KINDS.map(k => [k, (data[LISTS[k]] || []).map((o, n) => { const e = cleanEntry(k, o); return e && k === 'puddle' ? puddle(e, n) : e; })]));
 
   const saved = data.pihmaps && data.pihmaps.v === 1 && Array.isArray(data.pihmaps.layers) ? data.pihmaps.layers.filter(l => l && typeof l === 'object') : null;
+  // Kinds that are newer than the program that saved the layers are not counted in them. Those things go to the top layer.
+  const counted = saved ? Math.max(0, ...saved.map(l => Array.isArray(l.c) ? l.c.length : 0)) : 0;
+  const loose = KINDS.map((k, n) => counted > 0 && n >= counted && lists[k].length > 0);
   const total = KINDS.map((k, n) => saved ? saved.reduce((sum, l) => sum + (Array.isArray(l.c) ? l.c[n] || 0 : 0), 0) : -1);
-  if (saved && saved.length && KINDS.every((k, n) => total[n] === lists[k].length)) {
+  if (saved && saved.length && KINDS.every((k, n) => loose[n] || total[n] === lists[k].length)) {
     const at = KINDS.map(() => 0);
     doc.layers = saved.map(l => {
       const layer = layerOf(String(l.n || 'Layer').slice(0, 60), { shown: !l.hide, lock: !!l.lock, solid: num(l.o) ? whole(l.o, 1, 100) : 100, guide: !!l.guide });
@@ -1704,11 +1713,13 @@ function fromLayout(data, name = 'Map') {
       if (l.guide || l.items) for (const k of KINDS) for (const o of (l.items && Array.isArray(l.items[LISTS[k]]) ? l.items[LISTS[k]] : [])) { const e = cleanEntry(k, o); if (e) layer.items.push(readItem(k, e)); }
       return layer;
     });
+    const top = doc.layers.filter(l => !l.folder && !l.guide).pop();
+    KINDS.forEach((k, n) => { if (loose[n]) (top || doc.layers[doc.layers.push(layerOf('Objects')) - 1]).items.push(...lists[k].filter(Boolean).map(o => readItem(k, o))); });
     saved.forEach((l, n) => { const p = l.in && doc.layers[l.in - 1]; if (p && p.folder && !l.f) doc.layers[n].in = p.id; });
     // The layers of a folder stand right below it. A file that says otherwise loses the folder, not the layers.
     doc.layers.forEach((l, n) => { if (!l.in) return; for (let i = n + 1; i < doc.layers.length; i++) { if (doc.layers[i].id === l.in) return; if (doc.layers[i].in !== l.in) break; } delete l.in; });
   } else {
-    const made = { Ground: ['paint'], Walls: ['wall'], Objects: ['puddle', 'decor', 'chest', 'hay', 'bush'] };
+    const made = { Ground: ['paint'], Walls: ['wall'], Objects: ['puddle', 'decor', 'chest', 'hay', 'bush', 'spawn'] };
     for (const [n, kinds] of Object.entries(made)) doc.layers.push(layerOf(n, { items: kinds.flatMap(k => lists[k].filter(Boolean).map(o => readItem(k, o))) }));
   }
 
@@ -1795,7 +1806,7 @@ function transformItem(i, t) {
     return { ...i, s };
   }
   const [x, y] = go(i.x, i.y), next = { ...i, x: Math.round(x), y: Math.round(y) };
-  if (i.k === 'chest') return next;
+  if (oneLook(i.k)) return next;
   // A flipped picture is the mirrored one turned the other way. Only puddles have a mirrored look; the rest are near round.
   let r = i.r || 0;
   if (t.flip) { r = t.flip === 'h' ? -r : (i.k === 'puddle' ? 180 - r : -r); if (i.k === 'puddle') next.v = i.v > 3 ? i.v - 3 : i.v + 3; }
@@ -1994,6 +2005,16 @@ function paintChest(g, x, y, unit) {
   rect(gold, 0, 0.04, 0.2, 0.26); rect(dark, 0, 0.02, 0.06, 0.12);
 }
 
+// A spawn point: a round sign with a pig's head on it. Only the editor shows it, the game does not.
+function paintSpawn(g, x, y, unit) {
+  const r = REACH.spawn / PPU, dot = (c, dx, dy, w, tall = w) => { g.beginPath(); g.ellipse(x + dx * unit, y + dy * unit, w * unit, tall * unit, 0, 0, Math.PI * 2); g.fillStyle = c; g.fill(); };
+  dot('#10243c', 0, 0, r); dot('#ffffff', 0, 0, r * 0.94); dot('#2f7fe0', 0, 0, r * 0.82);
+  g.fillStyle = '#f59bb0';
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + s * 0.13 * unit, y - 0.3 * unit); g.lineTo(x + s * 0.42 * unit, y - 0.44 * unit); g.lineTo(x + s * 0.38 * unit, y - 0.08 * unit); g.fill(); }
+  dot('#f9b4c4', 0, 0.04, 0.4, 0.37); dot('#e5819a', 0, 0.15, 0.19, 0.13);
+  for (const s of [-1, 1]) { dot('#3a1a24', s * 0.17, -0.06, 0.05); dot('#8a3a52', s * 0.07, 0.15, 0.035, 0.05); }
+}
+
 const pictureOf = i => i.k === 'puddle' ? art['mud' + (((i.v || 1) - 1) % 3 + 1)] : i.k === 'decor' ? art['d_' + i.d] : art[i.k];
 
 // g is set up so that one unit is one pixel of the map.
@@ -2005,6 +2026,7 @@ function drawItem(g, i, alpha = 1) {
     g.fillStyle = wallCss(i.c); g.fillRect(x - w / 2, y - tall / 2, w, tall);
     g.strokeStyle = '#0006'; g.lineWidth = 1.5; g.strokeRect(x - w / 2, y - tall / 2, w, tall);
   } else if (i.k === 'chest') paintChest(g, i.x, i.y, PPU);
+  else if (i.k === 'spawn') paintSpawn(g, i.x, i.y, PPU);
   else if (i.k !== 'paint') {
     const img = pictureOf(i), z = sizeOf(i);
     g.save();
@@ -2033,8 +2055,8 @@ function drawStrokeRoughly(g, s) {
   g.stroke();
 }
 
-// The order the game draws things in. Within a kind, the layers decide.
-const DRAW_ORDER = ['puddle', 'decor', 'wall', 'chest', 'hay', 'bush'];
+// The order the game draws things in. Within a kind, the layers decide. Spawn points are not drawn in the game, so they lie over everything.
+const DRAW_ORDER = ['puddle', 'decor', 'wall', 'chest', 'hay', 'bush', 'spawn'];
 
 // One paint picture for each open map. It is kept up to date with the map.
 class PaintPicture {
@@ -2080,7 +2102,7 @@ function drawMap(g, doc, picture, { smooth, skip, ground = true } = {}) {
   for (const l of doc.layers) {
     if (l.folder || !layerShown(doc, l)) continue;
     const solid = solidOf(doc, l) / 100;
-    for (const i of l.items) if (i.k !== 'paint' && !i.hd && !(skip && skip.has(i.id))) groups[i.k].push([i, i.k === 'wall' || i.k === 'chest' ? 1 : solid]);
+    for (const i of l.items) if (i.k !== 'paint' && !i.hd && !(skip && skip.has(i.id))) groups[i.k].push([i, i.k === 'wall' || oneLook(i.k) ? 1 : solid]);
   }
   for (const k of DRAW_ORDER) for (const [i, solid] of groups[k]) drawItem(g, i, solid);
   g.restore();
@@ -2105,11 +2127,6 @@ function drawGrid(g, v, doc) {
 function drawEdges(g, v, doc) {
   const edge = edgeOf(doc.half);
   g.strokeStyle = '#000'; g.lineWidth = 2 / v.zoom; g.strokeRect(C - edge, C - edge, edge * 2, edge * 2);
-}
-// The circle the game starts with. Outside of it pigs get hurt.
-function drawZone(g, v, doc) {
-  g.beginPath(); g.arc(C, C, 32 * PPU * (doc.half + 0.5) / 13.5, 0, Math.PI * 2);
-  g.strokeStyle = '#ff5a6a'; g.lineWidth = 2 / v.zoom; g.setLineDash([10 / v.zoom, 7 / v.zoom]); g.stroke(); g.setLineDash([]);
 }
 
 const RULER = 18;
@@ -2181,7 +2198,7 @@ let D = null;                         // the one in front: { doc, steps, at, sel
 const kv = database('pihmaps');
 
 const prefs = Object.assign({
-  tool: 'select', grid: true, rulers: true, zone: false, snap: true, outline: true, panels: true,
+  tool: 'select', grid: true, rulers: true, snap: true, outline: true, panels: true,
   brush: { r: 65, rough: 12, edge: true, check: true, specks: true }, pencil: 3, eraser: 40,
   shape: 'rect', fill: true, pick: 'things', wallMode: 'draw', wall: 0,
   fore: { c: '#80ba52' }, back: { c: '#cca268' }, swatches: [], wallSwatches: [],
@@ -2580,7 +2597,7 @@ function selectionBox(doc = D.live && D.live.doc || D.doc) {
   const box = boxAround(picked(doc));
   return box && [box[0] - px(5), box[1] - px(5), box[2] + px(5), box[3] + px(5)];
 }
-const canScale = () => picked().some(i => i.k !== 'wall' && i.k !== 'chest');
+const canScale = () => picked().some(i => i.k !== 'wall' && !oneLook(i.k));
 // What of the frame is at a point: a corner { corner }, the knob to turn it { turn }, or null.
 function handleAt(p) {
   const box = D.sel.size && selectionBox(D.doc);
@@ -2999,16 +3016,16 @@ TOOLS.wall = {
 
 // ---- Placing things ----
 
-const THINGS = [{ k: 'bush' }, { k: 'hay' }, { k: 'chest' }, { k: 'puddle', v: 1 }, { k: 'puddle', v: 2 }, { k: 'puddle', v: 3 }, ...Object.keys(DECOR).map(d => ({ k: 'decor', d }))];
-const THING_NAMES = { bush: 'Bush', hay: 'Hay bale', chest: 'Chest', puddle: 'Mud puddle' };
+const THINGS = [{ k: 'bush' }, { k: 'hay' }, { k: 'chest' }, { k: 'spawn' }, { k: 'puddle', v: 1 }, { k: 'puddle', v: 2 }, { k: 'puddle', v: 3 }, ...Object.keys(DECOR).map(d => ({ k: 'decor', d }))];
+const THING_NAMES = { bush: 'Bush', hay: 'Hay bale', chest: 'Chest', puddle: 'Mud puddle', spawn: 'Spawn point' };
 const thingName = t => t.k === 'decor' ? DECOR[t.d].name : THING_NAMES[t.k];
-const thingHint = t => ({ bush: 'Pigs hide in it', hay: 'Pigs hide in it', chest: 'Holds guns and food. A map can have as many as you like', puddle: 'Slows pigs down', decor: 'Only looks nice: pigs walk over it' })[t.k];
+const thingHint = t => ({ bush: 'Pigs hide in it', hay: 'Pigs hide in it', chest: 'Holds guns and food. A map can have as many as you like', puddle: 'Slows pigs down', spawn: `A pig can start a match here. Every match the game picks others, so put down more than the ${MATCH_PIGS} pigs need`, decor: 'Only looks nice: pigs walk over it' })[t.k];
 const sameThing = (a, b) => a.k === b.k && a.v === b.v && a.d === b.d;
 function makeThing(t, x, y, z, r) {
   const i = item(t.k, { x: Math.round(x), y: Math.round(y) });
   if (t.v) i.v = t.v;
   if (t.d) i.d = t.d;
-  if (t.k !== 'chest') { if (Math.round(z) !== 100) i.z = Math.round(z); if (turnTo(r)) i.r = turnTo(r); }
+  if (!oneLook(t.k)) { if (Math.round(z) !== 100) i.z = Math.round(z); if (turnTo(r)) i.r = turnTo(r); }
   return i;
 }
 let placing = null, nextTurn = Math.random() * 360;
@@ -3042,10 +3059,10 @@ TOOLS.place = {
   draw(g) { if (mouse && !placing && !mouse.touch && inMap(mouse)) drawItem(g, keepOnMap(makeThing(prefs.place, mouse.x, mouse.y, prefs.placeSize, placeTurn()), D.doc.half), 0.65); },
   options: () => [
     thingRow(t => sameThing(t, prefs.place), t => prefs.place = t),
-    prefs.place.k === 'chest' ? null : line(),
-    prefs.place.k === 'chest' ? null : slider('Size', MIN_SIZE, MAX_SIZE, () => prefs.placeSize, v => prefs.placeSize = v, { show: v => v + '%', stick: 100, tip: 'A bigger bush also hides pigs in a bigger circle' }),
-    prefs.place.k === 'chest' ? null : slider('Turn', 0, 359, () => prefs.placeTurn, v => { prefs.placeTurn = v; prefs.placeRandom = false; }, { show: v => v + '\u00b0', stick: 0 }),
-    prefs.place.k === 'chest' ? null : check('Random turn', () => prefs.placeRandom, v => prefs.placeRandom = v, 'Turn each one differently'),
+    oneLook(prefs.place.k) ? null : line(),
+    oneLook(prefs.place.k) ? null : slider('Size', MIN_SIZE, MAX_SIZE, () => prefs.placeSize, v => prefs.placeSize = v, { show: v => v + '%', stick: 100, tip: 'A bigger bush also hides pigs in a bigger circle' }),
+    oneLook(prefs.place.k) ? null : slider('Turn', 0, 359, () => prefs.placeTurn, v => { prefs.placeTurn = v; prefs.placeRandom = false; }, { show: v => v + '\u00b0', stick: 0 }),
+    oneLook(prefs.place.k) ? null : check('Random turn', () => prefs.placeRandom, v => prefs.placeRandom = v, 'Turn each one differently'),
   ],
 };
 
@@ -3063,7 +3080,7 @@ TOOLS.scatter = {
     const s = scatter, o = prefs.scatter;
     if (!s) return;
     for (const m of more) {
-      if (s.erase) { for (const [i, l] of itemsOf(D.doc)) if (SPOTS.includes(i.k) && i.k !== 'chest' && usable(D.doc, i, l) && Math.hypot(i.x - m.x, i.y - m.y) < o.r) s.gone.add(i.id); continue; }
+      if (s.erase) { for (const [i, l] of itemsOf(D.doc)) if (SPOTS.includes(i.k) && !oneLook(i.k) && usable(D.doc, i, l) && Math.hypot(i.x - m.x, i.y - m.y) < o.r) s.gone.add(i.id); continue; }
       if (s.last && Math.hypot(m.x - s.last.x, m.y - s.last.y) < o.r * 0.25) continue;
       s.last = m;
       const kinds = THINGS.filter(t => o.kinds.includes(thingKey(t)));
@@ -3081,7 +3098,7 @@ TOOLS.scatter = {
   cancel() { scatter = null; D.live = null; redraw(); },
   draw(g) { if (!mouse) return; g.beginPath(); g.arc(mouse.x, mouse.y, prefs.scatter.r, 0, Math.PI * 2); g.lineWidth = px(3); g.strokeStyle = '#0006'; g.stroke(); g.lineWidth = px(1.3); g.strokeStyle = '#fff'; g.setLineDash([px(6), px(4)]); g.stroke(); g.setLineDash([]); },
   options: () => [
-    thingRow(t => prefs.scatter.kinds.includes(thingKey(t)), t => { const k = thingKey(t), s = prefs.scatter; s.kinds = s.kinds.includes(k) ? s.kinds.filter(v => v !== k) : [...s.kinds, k]; }, t => t.k !== 'chest'), line(),
+    thingRow(t => prefs.scatter.kinds.includes(thingKey(t)), t => { const k = thingKey(t), s = prefs.scatter; s.kinds = s.kinds.includes(k) ? s.kinds.filter(v => v !== k) : [...s.kinds, k]; }, t => !oneLook(t.k)), line(),
     slider('Area', 40, 400, () => prefs.scatter.r, v => prefs.scatter.r = v, { show: r => (r * 2 / TILE).toFixed(1) + ' tiles', curve: true }),
     slider('Space', 40, 300, () => prefs.scatter.gap, v => prefs.scatter.gap = v, { show: v => v + '%', stick: 100, tip: 'How far apart they stay. Under 100% they may overlap' }),
     slider('Size from', MIN_SIZE, 200, () => prefs.scatter.from, v => { prefs.scatter.from = v; prefs.scatter.to = Math.max(v, prefs.scatter.to); }, { show: v => v + '%', stick: 100, small: true }),
@@ -3358,7 +3375,7 @@ function swapPaints() { [prefs.fore, prefs.back] = [prefs.back, prefs.fore]; lat
 
 let optionsKey = null;
 function refreshOptions() {
-  const t = tool(), key = D ? [t.name, prefs.shape, prefs.fill, !!prefs.fore.kind, prefs.place.k === 'chest', !!FLOAT.on, !!art.bush].join() : 'none', box = $('options');
+  const t = tool(), key = D ? [t.name, prefs.shape, prefs.fill, !!prefs.fore.kind, oneLook(prefs.place.k), !!FLOAT.on, !!art.bush].join() : 'none', box = $('options');
   if (key !== optionsKey) {
     optionsKey = key;
     box.textContent = '';
@@ -3488,7 +3505,7 @@ function navigatorFrame(all) {
 
 const field = (text, value, set, more) => { const i = h('input', { class: 'num wide', value, spellcheck: 'false', ...more }); i.onchange = () => { const v = parseFloat(i.value.replace(',', '.')); if (isNaN(v)) refresh(true); else set(v); }; i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); }; return h('label', { class: 'prop' }, h('span', {}, text), i); };
 const same = (items, get) => { const v = get(items[0]); return items.every(i => get(i) === v) ? v : null; };
-const kindName = { paint: ['brush stroke', 'brush strokes'], wall: ['wall', 'walls'], bush: ['bush', 'bushes'], hay: ['hay bale', 'hay bales'], puddle: ['puddle', 'puddles'], chest: ['chest', 'chests'], decor: ['decoration', 'decorations'] };
+const kindName = { paint: ['brush stroke', 'brush strokes'], wall: ['wall', 'walls'], bush: ['bush', 'bushes'], hay: ['hay bale', 'hay bales'], puddle: ['puddle', 'puddles'], chest: ['chest', 'chests'], decor: ['decoration', 'decorations'], spawn: ['spawn point', 'spawn points'] };
 const describe = items => { const n = {}; for (const i of items) n[i.k] = (n[i.k] || 0) + 1; return Object.entries(n).map(([k, c]) => c + ' ' + kindName[k][c === 1 ? 0 : 1]).join(', '); };
 
 function drawProperties(box, all) {
@@ -3498,7 +3515,7 @@ function drawProperties(box, all) {
   box.textContent = '';
   const items = picked();
   if (!items.length) { mapProperties(box); return; }
-  const b = boxAround(items), mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], turnable = items.filter(i => SPOTS.includes(i.k) && i.k !== 'chest'), walls = items.some(i => i.k === 'wall');
+  const b = boxAround(items), mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], turnable = items.filter(i => SPOTS.includes(i.k) && !oneLook(i.k)), walls = items.some(i => i.k === 'wall');
   const one = items.length === 1 ? items[0] : null;
   put(box, h('div', { class: 'prop-title' }, one && one.k === 'decor' ? DECOR[one.d] ? DECOR[one.d].name : one.d : describe(items), one && one.g ? h('span', { class: 'tag' }, 'in a group') : items.every(i => i.g && i.g === items[0].g) ? h('span', { class: 'tag' }, 'a group') : null));
   // Places are told in tiles from the middle of the map, as on the rulers.
@@ -3543,7 +3560,14 @@ function mapProperties(box) {
     has ? h('div', { class: 'bg' }, bgThumb(doc.bg), h('div', {}, h('div', {}, `${doc.bg.img.width} x ${doc.bg.img.height}`), h('button', { class: 'small-button', type: 'button', onclick: pickBackground }, 'Change...'), h('button', { class: 'small-button', type: 'button', onclick: removeBackground }, 'Remove')))
       : h('div', { class: 'row' }, h('button', { class: 'small-button', type: 'button', onclick: pickBackground }, 'Add a picture...'), h('span', { class: 'dim' }, 'now: plain grass')),
     has && (doc.bg.img.width !== SIZE || doc.bg.img.height !== SIZE) ? h('p', { class: 'warn' }, `The game needs a picture of ${SIZE} x ${SIZE}. This one is made that size when you save.`) : null,
-    h('p', { class: 'label' }, 'On this map'), h('p', { class: 'dim' }, KINDS.map(k => [k, count(doc, k)]).filter(([, n]) => n).map(([k, n]) => `${n} ${kindName[k][n === 1 ? 0 : 1]}`).join(', ') || 'Nothing yet.'));
+    h('p', { class: 'label' }, 'On this map'), h('p', { class: 'dim' }, KINDS.map(k => [k, count(doc, k)]).filter(([, n]) => n).map(([k, n]) => `${n} ${kindName[k][n === 1 ? 0 : 1]}`).join(', ') || 'Nothing yet.'),
+    h('p', { class: 'label' }, 'Where pigs start'), h('p', { class: 'dim' }, spawnNote(doc)));
+}
+// What the game makes of the spawn points of a map.
+function spawnNote(doc) {
+  const n = [...itemsOf(doc)].filter(([i, l]) => i.k === 'spawn' && !isGuide(doc, l)).length;
+  if (!n) return 'Anywhere on the map, somewhere else every match. To choose the places yourself, put down spawn points with the Objects tool (O).';
+  return n < MATCH_PIGS ? `At the spawn points, in a random order. ${MATCH_PIGS} pigs play a match, so ${MATCH_PIGS - n} of them start anywhere on the map.` : `At the spawn points. Every match the game picks ${MATCH_PIGS} of the ${n}.`;
 }
 function bgThumb(bg) { if (!bg.thumb) { const c = makeCanvas(88); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bg.img, 0, 0, 88, 88); bg.thumb = c; } return bg.thumb; }
 
@@ -3726,7 +3750,6 @@ function paintScreen() {
   drawMap(g, doc, D.picture, { smooth: view.zoom * k < 1 });
   if (prefs.grid) drawGrid(g, view, doc);
   drawEdges(g, view, doc);
-  if (prefs.zone) drawZone(g, view, doc);
   if (!['select', 'lasso'].includes(prefs.tool) && !FLOAT.on && D.sel.size) { g.globalAlpha = 0.5; drawPicked(g); g.globalAlpha = 1; }
   g.save(); tool().draw(g); g.restore();
   if (prefs.rulers) drawRulers(view, mouse);
@@ -3787,7 +3810,7 @@ const MENUS = {
     act('Everything on this layer', '', () => { const l = layerById(D.doc, D.layer); prefs.pick = 'all'; setTool('select'); pick(l.items.filter(i => usable(D.doc, i, l)).map(i => i.id)); }), null,
     { text: 'Clicks pick things', checked: prefs.pick === 'things', run: () => { prefs.pick = 'things'; later(); } }, { text: 'Clicks pick paint', checked: prefs.pick === 'paint', run: () => { prefs.pick = 'paint'; later(); } }, { text: 'Clicks pick everything', checked: prefs.pick === 'all', run: () => { prefs.pick = 'all'; later(); } }],
   View: () => [act('Zoom in', 'Ctrl++', () => view.step(1)), act('Zoom out', 'Ctrl+-', () => view.step(-1)), act('Whole map', 'Ctrl+0', () => view.fit()), act('Real size (100%)', 'Ctrl+1', () => view.zoomTo(1)), act('What is picked', '', () => { const b = boxAround(picked()); view.fit([b[0] - 60, b[1] - 60, b[2] + 60, b[3] + 60]); }, some), null,
-    toggle('Grid', "Ctrl+'", 'grid'), toggle('Rulers', 'Ctrl+R', 'rulers'), toggle('First circle of the zone', '', 'zone'), toggle('Smart guides', '', 'snap'), null, { text: 'Full screen', key: 'F11', checked: !!document.fullscreenElement, run: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}) }],
+    toggle('Grid', "Ctrl+'", 'grid'), toggle('Rulers', 'Ctrl+R', 'rulers'), toggle('Smart guides', '', 'snap'), null, { text: 'Full screen', key: 'F11', checked: !!document.fullscreenElement, run: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}) }],
   Window: () => [...Object.entries(PANELS).map(([id, p]) => ({ text: p.name, checked: prefs.panels && prefs.tabs[p.slot] === id, run: () => panels.show(p.slot, id, prefs.panels) })), null, toggle('Panels', 'Tab', 'panels'), { text: 'Put the panels back', run: () => { prefs.tabs = { a: 'color', b: 'properties', c: 'layers' }; prefs.wide = 292; prefs.panels = true; panels.lay(); later(); } }],
   Help: () => [{ text: 'How it works', run: showHelp }, { text: 'Keys', key: 'F1', run: showKeys }, null, { text: 'PihTools (skins and kill animations)', run: () => window.open('https://pihroyale.com/tools/', '_blank') }, { text: 'Play Pih Royale', run: () => window.open('https://pihroyale.com/', '_blank') }, null, ...DESKTOP.rows(), null, { text: `PihMaps ${VERSION}`, off: true, run() {} }],
 };
@@ -4075,7 +4098,8 @@ async function placePicture() { const file = await pickFile('image/*'); if (file
 async function exportPicture(all) {
   const { doc } = D, edge = all ? edgeOf(doc.half) : C, side = Math.round(edge * 2), c = makeCanvas(side), g = c.getContext('2d');
   g.translate(edge - C, edge - C);
-  drawMap(g, all ? doc : { ...doc, layers: doc.layers.map(l => ({ ...l, items: l.items.filter(i => i.k === 'paint') })) }, D.picture, { smooth: false });
+  // As the game shows it, so without the spawn points.
+  drawMap(g, { ...doc, layers: doc.layers.map(l => ({ ...l, items: l.items.filter(i => all ? i.k !== 'spawn' : i.k === 'paint') })) }, D.picture, { smooth: false });
   try { download(all ? fileName(doc.name, 'Map') + '.png' : 'farm.png', await toBlob(c)); } catch (e) { toast(e.message); }
 }
 async function sendMap() { await askSend('map', { name: fileName(D.doc.name, 'Map') + '.pihmap', text: await fileText(D.doc) }); }
@@ -4098,6 +4122,7 @@ function showHelp() {
   ask({ title: 'How it works', width: 520, body: h('div', { class: 'help' },
     h('p', {}, h('b', {}, 'Layers. '), 'Everything you make goes to the layer that is blue in the Layers panel. Drag layers to change their order, click the eye to hide one, the lock to protect it. The game gets one finished map.'),
     h('p', {}, h('b', {}, 'What lies on what. '), 'The game always draws the ground first, then puddles, decorations, walls and chests, then the pigs, and hay and bushes over them. Layers decide the order within each of those.'),
+    h('p', {}, h('b', {}, 'Spawn points '), `are where pigs start. They are with the objects, next to the chest. Every match the game picks others, for ${MATCH_PIGS} pigs. Without any, pigs start anywhere on the map.`),
     h('p', {}, h('b', {}, 'Selecting. '), 'V picks things, L draws around them. To move or recolor brush strokes, set "Pick" to Paint in the bar at the top.'),
     h('p', {}, h('b', {}, 'Guide layers '), 'are only for you, for example for a sketch: they are never in the game.'),
     h('p', {}, h('b', {}, 'Stamps. '), 'Pick a house you built and save it as a stamp to put it down again. Scatter spreads bushes and trees around by itself.'),

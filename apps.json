@@ -2,13 +2,13 @@
     "PihTools":  {
                      "version":  "2.1",
                      "size":  1259008,
-                     "sha256":  "96a74f4f18aa89b44bd2a7860696670da1d538b5a4b221789aa922ee28b49e7a",
+                     "sha256":  "7839fb0fdc58ae2b79d4459b6d30eb207da40937a2ee5b9997fe490ba8c45c9c",
                      "notes":  "The website now has a download button. Nothing else changed."
                  },
     "PihMaps":  {
-                    "version":  "1.1",
-                    "size":  1303040,
-                    "sha256":  "7602bf67b96c6ae0d98524c28f3139b199f4f865b0cc7e621fa5a7fb973afb75",
-                    "notes":  "The website now has a download button. Nothing else changed."
+                    "version":  "1.2",
+                    "size":  1305600,
+                    "sha256":  "a56bc2455b2764a8a3fdadcd8ae0303ef2650d5c56144552be73e5682357b98e",
+                    "notes":  "New: spawn points, the places where pigs start. They are with the objects, next to the chest. The circle of the zone is gone, as the first zone of the game now covers the whole map."
                 }
 }
