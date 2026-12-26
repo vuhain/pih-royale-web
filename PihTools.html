@@ -95,25 +95,25 @@ kbd { padding: 1px 6px; background: var(--field); border: 1px solid var(--edge);
 }
 body { display: grid; grid-template: 42px auto minmax(0, 1fr) auto 34px / minmax(0, 1fr); background: var(--mica); }
 .icon-button { width: 32px; height: 30px; display: inline-grid; place-items: center; border-radius: var(--round-small); }
-.icon-button:hover:not(:disabled) { background: var(--hover); }
+@media (hover: hover) { .icon-button:hover:not(:disabled) { background: var(--hover); } }
 
 #top { display: flex; align-items: center; gap: 4px; padding: 0 10px; min-width: 0; }
 #to-home { width: 34px; height: 32px; display: grid; place-items: center; border-radius: var(--round-small); }
 #to-home img, h1 img { image-rendering: pixelated; }
-#to-home:hover { background: var(--hover); }
+@media (hover: hover) { #to-home:hover { background: var(--hover); } }
 #menubar { display: flex; }
 .menu-name { padding: 6px 11px; border-radius: var(--round-small); }
-.menu-name:hover, .menu-name.open { background: var(--hover); }
+@media (hover: hover) { .menu-name:hover, .menu-name.open { background: var(--hover); } }
 #quick { display: flex; gap: 1px; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--edge); }
 #title { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--dim); }
 #name { width: 190px; min-width: 60px; padding: 5px 10px; border: 1px solid transparent; border-radius: var(--round-small); background: none; text-align: right; font-weight: 600; user-select: text; -webkit-user-select: text; }
 #name::placeholder { color: var(--dim); font-weight: 400; }
-#name:hover { background: var(--field); border-color: var(--edge); }
+@media (hover: hover) { #name:hover { background: var(--field); border-color: var(--edge); } }
 #name:focus { background: var(--field); border-color: var(--accent); outline: none; text-align: center; }
 #what { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #game, #record, #download { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: var(--button); border: 1px solid var(--edge); border-radius: 15px; font-size: 12px; white-space: nowrap; }
 #game span, #record span { display: grid; }
-#game:hover, #download:hover { background: var(--hover); }
+@media (hover: hover) { #game:hover, #download:hover { background: var(--hover); } }
 #game.on { color: #1c7a35; border-color: #9fd0ab; }
 .dark #game.on { color: #86d99b; border-color: #3f6b4a; }
 #record { background: #fde8e8; border-color: #f2b8b8; color: #b3261e; }
@@ -126,13 +126,13 @@ body { display: grid; grid-template: 42px auto minmax(0, 1fr) auto 34px / minmax
 .group-name { margin-top: 3px; font-size: 11px; color: var(--dim); }
 .column { display: flex; flex-direction: column; gap: 3px; }
 .rib { width: 32px; height: 31px; display: grid; place-items: center; border-radius: var(--round-small); border: 1px solid transparent; }
-.rib:hover, .shape:hover, .big:hover, .drop:hover { background: var(--hover); }
+@media (hover: hover) { .rib:hover, .shape:hover, .big:hover, .drop:hover { background: var(--hover); } }
 .rib.on, .big.on, .shape.on { background: var(--chosen); border-color: var(--chosen-edge); }
 .tools { display: grid; grid-template-columns: repeat(4, 32px); gap: 3px; }
 .big { display: flex; flex-direction: column; border: 1px solid transparent; border-radius: 7px; }
 .big-face { width: 50px; height: 44px; display: grid; place-items: center; }
 .big-more { height: 19px; display: grid; place-items: center; border-radius: 0 0 6px 6px; }
-.big-more:hover { background: #0000000f; }
+@media (hover: hover) { .big-more:hover { background: #0000000f; } }
 .drop { display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px; border: 1px solid var(--edge); border-radius: var(--round-small); background: var(--button); font-size: 12px; white-space: nowrap; }
 .drop b { font-weight: 400; }
 .drop span { display: grid; }
@@ -141,7 +141,7 @@ body { display: grid; grid-template: 42px auto minmax(0, 1fr) auto 34px / minmax
 .shape { width: 22px; height: 18px; display: grid; place-items: center; border-radius: 3px; border: 1px solid transparent; }
 .shape-one { display: none; }
 .color { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 5px 7px 4px; border: 1px solid transparent; border-radius: 7px; font-size: 11px; white-space: nowrap; }
-.color:hover { background: var(--hover); }
+@media (hover: hover) { .color:hover { background: var(--hover); } }
 .color.on { background: var(--chosen); border-color: var(--chosen-edge); }
 .color i { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--panel); box-shadow: 0 0 0 1px #0005; }
 .color:nth-of-type(2) i { width: 26px; height: 26px; margin: 3px; }
@@ -149,14 +149,14 @@ body { display: grid; grid-template: 42px auto minmax(0, 1fr) auto 34px / minmax
 .mine { display: contents; }
 .swatch { width: 19px; height: 19px; border-radius: 50%; border: 1px solid #0004; }
 .dark .swatch { border-color: #fff4; }
-.swatch:hover { transform: scale(1.18); }
+@media (hover: hover) { .swatch:hover { transform: scale(1.18); } }
 .swatch.empty { background: none; border: 1px dashed var(--edge); pointer-events: none; }
 .swatch.more { border: 0; background: conic-gradient(#f33, #fd2, #3c3, #2cf, #33f, #f3c, #f33); }
 .none { background: linear-gradient(45deg, #0000 45%, #e23b3b 45% 55%, #0000 55%), repeating-conic-gradient(#cdd3db 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
 .ticks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 4px 12px; font-size: 12px; align-items: center; }
 .magic { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--chosen-edge); background: var(--chosen); font-size: 12px; line-height: 1.25; }
 .magic span { display: grid; place-items: center; margin-bottom: 2px; color: var(--accent); }
-.magic:hover { filter: brightness(1.04); }
+@media (hover: hover) { .magic:hover { filter: brightness(1.04); } }
 
 main { position: relative; display: flex; min-height: 0; padding: 0; }
 #middle { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; background: var(--stage); }
@@ -188,11 +188,11 @@ main { position: relative; display: flex; min-height: 0; padding: 0; }
 .preview canvas { width: 168px; height: 168px; border-radius: 8px; image-rendering: pixelated; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .chip { padding: 3px 9px; border-radius: 12px; border: 1px solid var(--edge); font-size: 12px; background: var(--button); }
-.chip:hover { background: var(--hover); }
+@media (hover: hover) { .chip:hover { background: var(--hover); } }
 .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .soft { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 10px; background: var(--button); border: 1px solid var(--edge); border-radius: var(--round-small); font-size: 12px; white-space: nowrap; }
 .soft span { display: grid; }
-.soft:hover:not(:disabled) { background: var(--hover); }
+@media (hover: hover) { .soft:hover:not(:disabled) { background: var(--hover); } }
 .square { width: 30px; height: 28px; padding: 0; }
 .num { width: 54px !important; text-align: center; padding: 4px; }
 .slide { display: flex; align-items: center; gap: 8px; font-size: 12px; }
@@ -200,14 +200,14 @@ main { position: relative; display: flex; min-height: 0; padding: 0; }
 .slide input { flex: 1; min-width: 0; accent-color: var(--accent); }
 .slide b { width: 36px; text-align: right; font-weight: 400; color: var(--dim); }
 .layers { display: flex; flex-direction: column; gap: 2px; max-height: 210px; overflow-y: auto; scrollbar-width: thin; }
-.layer { flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 6px; border: 1px solid transparent; border-radius: 7px; cursor: default; touch-action: none; }
-.layer:hover { background: var(--hover); }
+.layer { flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 6px; border: 1px solid transparent; border-radius: 7px; cursor: default; touch-action: pan-y; }
+@media (hover: hover) { .layer:hover { background: var(--hover); } }
 .layer.on { background: var(--chosen); border-color: var(--chosen-edge); }
 .layer.pig { color: var(--dim); cursor: grab; }
 .layer-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .layer-buttons { gap: 4px; }
 .eye { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px; }
-button.eye:hover { background: #0001; }
+@media (hover: hover) { button.eye:hover { background: #0001; } }
 .eye.off { color: var(--dim); opacity: .6; }
 .thumb { background: repeating-conic-gradient(#d9dee6 0 25%, #fff 0 50%) 0 0 / 10px 10px; border-radius: 4px; image-rendering: pixelated; }
 .dragged { opacity: .45; }
@@ -217,7 +217,7 @@ button.eye:hover { background: #0001; }
 #strip { grid-row: 4; display: flex; align-items: center; gap: 10px; margin: 0 8px; padding: 7px 10px; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; min-width: 0; }
 .cells { flex: 1; display: flex; gap: 6px; padding: 3px; overflow-x: auto; scrollbar-width: thin; }
 .cell { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 68px; padding: 4px 5px 3px; border: 1px solid transparent; border-radius: 8px; touch-action: pan-x; }
-.cell:hover { background: var(--hover); }
+@media (hover: hover) { .cell:hover { background: var(--hover); } }
 .cell.marked { background: var(--pick); border-color: var(--edge); }
 .cell.on { background: var(--chosen); border-color: var(--chosen-edge); }
 .cell.playing { outline: 2px solid #46a35b; }
@@ -225,7 +225,7 @@ button.eye:hover { background: #0001; }
 .cell-hold { position: absolute; top: 6px; right: 6px; padding: 0 5px; background: #000a; color: #fff; border-radius: 8px; font-size: 10px; }
 .player { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; }
 .play { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
-.play:hover { filter: brightness(1.12); }
+@media (hover: hover) { .play:hover { filter: brightness(1.12); } }
 .frame-buttons { display: grid; gap: 3px; }
 .frame-buttons .soft { justify-content: flex-start; padding: 2px 9px; }
 
@@ -242,7 +242,7 @@ h1 { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; font-size:
 h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 #kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
 .kind { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 12px 16px; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; box-shadow: 0 2px 6px var(--shade); transition: transform .12s, box-shadow .12s; }
-.kind:hover { transform: translateY(-3px); box-shadow: 0 8px 20px var(--shade); border-color: var(--chosen-edge); }
+@media (hover: hover) { .kind:hover { transform: translateY(-3px); box-shadow: 0 8px 20px var(--shade); border-color: var(--chosen-edge); } }
 .kind canvas { width: 96px; height: 96px; image-rendering: pixelated; margin-bottom: 8px; }
 .kind b { font-size: 16px; font-weight: 600; }
 .kind span { color: var(--dim); }
@@ -250,12 +250,12 @@ h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 #to-maps { color: var(--accent); }
 #shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
 .work { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 8px 9px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
-.work:hover { border-color: var(--chosen-edge); box-shadow: 0 4px 12px var(--shade); }
+@media (hover: hover) { .work:hover { border-color: var(--chosen-edge); box-shadow: 0 4px 12px var(--shade); } }
 .work .thumb { width: 84px; height: 84px; border-radius: 8px; margin-bottom: 4px; }
 .work b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .work small { color: var(--dim); font-size: 11px; }
 .work-more { position: absolute; top: 5px; right: 5px; width: 26px; height: 24px; display: grid; place-items: center; border-radius: 5px; color: var(--dim); }
-.work-more:hover { background: var(--hover); color: var(--text); }
+@media (hover: hover) { .work-more:hover { background: var(--hover); color: var(--text); } }
 .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; max-height: 56vh; overflow: auto; padding: 2px; }
 .items .work .row { gap: 4px; margin-top: 4px; }
 .items .soft { padding: 3px 9px; }
@@ -266,7 +266,6 @@ h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 @media (max-width: 1080px) { #panels { width: 212px; } #guide div span { display: none; } #game span:last-child, #download span:last-child, #hint { display: none; } .preview canvas { width: 140px; height: 140px; } }
 @media (max-width: 760px) { #panels { display: none; } #what, #where { display: none !important; } #title { justify-content: flex-start; } #name { text-align: left; width: 120px; } .frame-buttons .soft { font-size: 0; gap: 0; } }
 @media (max-height: 640px) { .group-name { display: none; } .thumb { max-height: 44px; } #strip { padding: 3px 8px; } }
-@media (pointer: coarse) { .swatch { width: 22px; height: 22px; } .palette { grid-template-columns: repeat(11, 22px); } .menu-row { padding-top: 9px; padding-bottom: 9px; } .square { width: 36px; height: 34px; } }
 .toast { bottom: 148px; }
 .unit { white-space: nowrap; font-size: 12px; color: var(--dim); }
 @media (max-height: 820px) { .preview canvas { width: 128px; height: 128px; } .card-head { padding: 6px 12px; } #panels { gap: 6px; } .layers { max-height: 150px; } }
@@ -274,6 +273,39 @@ h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 @media (max-width: 900px) { #stage { margin-left: 100px; } }
 @media (max-height: 820px) { .cell .thumb { width: 42px !important; height: 42px !important; } #strip { padding: 4px 8px; } .play { width: 38px; height: 38px; } .frame-buttons .soft { padding: 1px 8px; } #guide { margin-top: 6px; padding: 4px 6px 4px 12px; } }
 @media (max-height: 740px) { .group-name { display: none; } #ribbon { padding-bottom: 6px; } }
+
+/* Scrolling with a finger, but no zooming of the page: not with two fingers and not with two quick taps on Undo. */
+html, body { touch-action: pan-x pan-y; -webkit-touch-callout: none; }
+button, label, input:not([type=range]) { touch-action: manipulation; }
+.layers, #panels { touch-action: pan-y; overscroll-behavior: contain; } #ribbon, .cells { touch-action: pan-x; overscroll-behavior: contain; }
+#ribbon *, .cells * { touch-action: pan-x; } .layers .layer, .layers .layer * { touch-action: pan-y; }
+.tall { touch-action: none; }
+.held { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Fingers need more room than a mouse. */
+@media (pointer: coarse) {
+  body { grid-template-rows: 46px auto minmax(0, 1fr) auto 42px; } #home { top: 46px; }
+  .icon-button, #to-home { width: 40px; height: 40px; } .menu-name { padding: 11px 12px; } #game, #record, #download { height: 36px; border-radius: 18px; }
+  #ribbon { scrollbar-width: thin; padding-bottom: 5px; } .group-body { min-height: 80px; }
+  .rib { width: 40px; height: 38px; } .tools { grid-template-columns: repeat(4, 40px); } .big-face { width: 54px; height: 46px; } .big-more { height: 30px; } .drop { min-height: 36px; padding: 3px 10px; }
+  .shapes { grid-template-columns: repeat(6, 34px); } .shape { width: 34px; height: 24px; }
+  .palette { grid-template-columns: repeat(11, 28px); gap: 1px; } .swatch { width: 26px; height: 26px; }
+  .check { min-height: 26px; } .check input { width: 20px; height: 20px; } .ticks { gap: 0 14px; }
+  #sliders { gap: 4px; } #sliders label { width: 44px; } .tall { width: 40px; } #zoom, .slide input { height: 34px; }
+  .menu-row { padding-top: 11px; padding-bottom: 11px; } .chip { padding: 8px 12px; border-radius: 17px; } .soft { min-height: 36px; padding: 6px 12px; } .square { width: 40px; height: 38px; }
+  .eye { width: 34px; height: 34px; } .layer { padding: 3px 5px; } .layers { max-height: 260px; } .card-head { padding-top: 11px; padding-bottom: 11px; }
+  #stage { margin-left: 0; }
+  .frame-buttons { grid-auto-flow: column; } .frame-buttons .soft { min-height: 40px; } .guide-x { padding: 12px; } #guide .dlg { min-height: 36px; } .work-more { width: 38px; height: 36px; } .dialog-x { width: 40px; height: 38px; } .dlg { min-height: 40px; }
+}
+@media (pointer: coarse) and (max-width: 900px) { #stage { margin-left: 118px; } }
+/* A phone held sideways: the picture gets the room. Two fingers zoom, so the bar at the bottom is not needed. */
+@media (pointer: coarse) and (max-height: 520px) {
+  body { grid-template-rows: 38px auto minmax(0, 1fr) auto 4px; } #home { top: 38px; } #status > *, #guide, .cell-name { display: none; }
+  .icon-button, #to-home { height: 36px; } .menu-name { padding: 8px 10px; } #game, #record, #download { height: 32px; }
+  #ribbon { padding: 3px 4px 4px; } .group-body { min-height: 70px; } .column, .tools { gap: 1px; } .rib { height: 34px; } .big-face { height: 40px; } .swatch { width: 24px; height: 24px; } .palette { gap: 0 1px; } .check { min-height: 23px; }
+  #strip { padding: 1px 6px; } .cell { padding: 2px; min-width: 44px; } .cell .thumb { width: 32px !important; height: 32px !important; } .play, .frame-buttons .soft { min-height: 34px; height: 34px; }
+  #sliders { padding: 4px 6px; } #sliders label { gap: 2px; } #sliders span { display: none; } .tall { height: 120px; }
+}
 
 </style>
 </head>
@@ -327,7 +359,7 @@ h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 </div>
 <script>
 'use strict';
-const VERSION = "2.2";
+const VERSION = "2.3";
 const CLASSIC = {"Hands/normal":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFJElEQVR4AeyYPZLUMBCFbaogooiIiIk4AgFnIOAkHISTEHAGAo5ARLzRRhQRBEN/KvVUW6OftmzZSy2U30rq39dvNLszPJke+b//AjzyCzCdcQMuInoN4j7uOVKAMPTlx91Ug4we4mQ95DlKgIsO3ZrKxCFEK3yz/wgBwvBrmSKE5AwXYbQAi+Hn168mIINlH3xAnUeIMFoAnWWx2iHVkbOpb+R6igAjB1pbe6QAxfdvvNoLrjmbCSjWMjFd21ECXH5/+z4Be7UZEpSY4gPqJ5caQGxDRBghQBheCIcH8gwSDit+kEOupsT97iLsKQDkFsNb8gwE1FZaiQFx4EVYtIU+C8eGQ48ASiBdw5UvcYE8YLgaiAG1OtGX9tdzdPuWkgBa7GaFXA65ds/evpmA9eVyrc3GkgusTfc2x+7Ff8PZ2CbZL56SAOHVtIV1v8iuHCB+ucBluhGhknZ1kc+BGrrn3ILyTNdSXkmAudQUe4pS8XmeSy63fZ7LNVIenHOFoz1bqCTAtQ7JFr8+fZksroEnbSwX9pYr+xatpgBcJYpQHLDPgThPw1zuGhs96FXKgSPAX4vDD5oCENQD29zuvbVsjt17871xwwSAAMQB+x6QC3pyvTk1Aa6/CCHx/OP7m5rY8N04DjLQGw5pO2z4sPOWkTX7C1Ds/f8naJtQiEbalPMo0INeWp8zXPS8dq3dgEUt24iGnDUAQvas9lErveip9TnDiTMrZ/YetAS4vg0oRuG0AUSw4z8S9KS39uSc4yb+4vUXn+stcCMCicAS4HwGLAdEUA7RXh2e2NYNIAYsRMDgbUDsYGzi5hUgzBCHtp/t+bB/QyAED/4RufAKw+HKKdrd3b0ChO/5XDEasCqkU/Bhl/0hD73oL81Cb/ZA7ezxCZqPR4DQRCvF4uGoDcNBfnCWZehje8AlPWtzfLIPt0PW4uMRoJhsHTQElpD177GnNj2At14rrlsAJZM2gBy+1L71TE1qp3Ww4Uvt3nO3ALUGSmoLMa1PDUBNte25DhEAghAGkFdg90DjWakBPHk9MV0CQOz+81dXP8gryPNA41k9TeBCXU9sGuMRYLe/8wzkQUqy5xwF4XNCNd0jAAWCCBQFGF68esnyIKBc4KYQYs3hJcb1XYA4QEHF9PPuHtuDgOGi/Fhd3Lw3wFWsFvRUbswa1Grt6esR4MIvnTUkGHxNPLFrcyKn5ic/alv0CGDz//n9JgHMe68qxJ+O3xfeHC+HEsE1AnC9wPTyw7tSvaKdgdagWKjgMJzgCAqRS7NXgPCNUP+G2xJbXwFba+0+7a38WKWWSwSvAFKv/KREypH7efbq6REgvPqWOgqbKxdcexEKxRo/0l5wgZNNi+fmLfAIYOtW9xAD1aANTmqDWom1vm4BUBjlcw0hCXK+Hhu1QC4XDnDJ+Ty2bgEoTmMIsM8B0ha5mJzN5rDPxWCjNxzY98IjQPgiVGsAkZpffQzjgcbX1lZPvhRJfvM7gUcAqdN8ZgiBZuTGAHoAKdMcTmKaj1eAcAtQNYV0UCKsw4RgaBD70Uu2k4cXcUV4BaAATXPAZxFiIGthAzx7m8teckJdWdNH7emaxmXPawTIFqgYF4QYYg2k7iJfzkOekQKkhNOBOBPDmgO+4ThSgNwwDM6nNZDzD7edJQADAwZEBKBnbIfhDAEYlIEB+8OGzTU6QwDlcfrwEDlDAH3lWQE8EEP3nA/DGQIwHMMytIIz9sNxlgAMytAKzqfgTAF2GXhrkb8AAAD//3LGQM8AAAAGSURBVAMA1EwZrsy6FvMAAAAASUVORK5CYII=","Hands/sprint":"data:image/png;base64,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","Hands/hit":"data:image/png;base64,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","Hands/dead":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFW0lEQVR4AeyYO44kRRCGazgASCBACHEADCQcXFyExwU4BT4GPqfgAngIFxcHCYMDIIQAgcReYDa+7IzaqOiMfNSre7S7yn8y4/3n37XdM/3a9JL/eyXAS/4ATLd4Ah5F9BokfN46U4B06f9//3OqQa6e8mQ/ZZ0lwKNeunUrk4cQrfTN8TMESJcfZYoQUnO4CEcLsLj8Gx+8NwG5WHERAxo0IiCEQsO77EcLUCRpL6kJJR+xH775dgLmvKsQNxGAy4xCRRita+UfKQCvVHF+frQXsZKPhM+//mryEP+DYJd1lACPf/zy2wTso80lQcScGNA4tfQA2cfFQTa3b0cIkC6v1CDPRdTu3amhVvPzOXyqNG9031MAyC0ur2Qgz4WA+qKdHECNz8m+NMfH1tprBFACfk+PfEQE8oDL1UAOqPXJMT9f7Rzu2yIBtNnVDrkS7Lj3P/7QmvMZf6nW+siZC8zB+22NPUvJFWfjm+S8WJEA6dW0jfW8qK4YnrC3K6WTz/V2rVZ5+j2qiQR4iIbi9/DNGY6PPLurH18EzempJcej1Jcc8Rc/PSIBJP+yKLb4+bvvJ4tL1vVPfxG1rzOvPZrLXKJqc/awXDhTY+Hzvd0UQIfTHPgGapPHYLWP2pnBrKg/HAHxWh5x0BSApDWAKHVKQm18LWjumtpWbx8/RAB/gZGLbKn1l+uxawLMb4Rc4JMvv7jqh4/YVUAc3u9tSQmXz/W2FuKHg9q64yOGnQUtvgESrwlAPIQdQhKDdKju+C0if0+O1rIzS2uw4aL26N4tgB3EQGwdBiFrq/+onVnM1P7YcMJmx+bcg5YA838DmtHYD4AIfuJngpnM1pnYJW4SDx9/ifV9Le4HUQisH/sWsBwQQTlYv/pKe+sJSH/d0dg3zHZV3dLAA3yLp5T+cIMzEJu/DWQrr5oA6fJaRjMaY+vOWXBFQHyHr8xhfgGynf6OgKsSyOdQhJoA2mPeacYgdiABGieh8It9ymKWn49t/N08hgSgK4PYFdaGgPqP2u0MO5t53sbXwrAAUUOGA0swyl3rpzczQG+PVt5qAZSMHwA5Yt6/1aYnvX0ffMS8v9deLUBtgJLaQkz70wPQU3177jUBNr27QxhAXtFLXPPZ6QF6a30ePcQ3f1rIebFqApCYRKCJx68//kS8CcgrfI/I1nz25gBJgEvUS8Lh5SXW9ZsgDTyoHQYX6sFw4xcFnif2i2jh1HoCCiUX15vvvn053MHPLVxWC/DfX//cwdUvFLZwWS3AZXT/z9ffeWsaQX/nbZlrBHjkTWdkLBcfySd3tCZz4ldzyruxRoDu5k8hcZMAvf/3nv3977AWvTW9HCICawR4+OizT6N+oZ8LjSBsFAQyp+bHni9fI8Cix9ZXYNFs0Nhjdo8AvLF4LKjuQWTRsMMIZnqe2NVuLQHSlx2l397yIzc3DwjN8T0PfhZcShzxydyqCC0BpL5/QQz0V4xl0hvUqkZjNQHSqx81RF2UL8UhCUqxNT56gVItHOBSiuHLsfApqAlAfRMQiJIgbRHleb+t4ezjatdma05r3yyADOj+WOQyPZCezZUvP/yx5xvvIQA9kwiZFPZhYAaQAZsvLz2q3wekL0NIKoEvIMRvSXA+TAguDfJMZskxrVGeqUh/7PUEaD92yM1CQBoQGAE1FlKb+sq+62oJkNTl1fYQFhCSLVzEZ9jL9Jyl61ybz7KFazXPlgBM9ETUJjYCrbM79da2Z2IjsLX2XO3RI0C1wVMPvhLgDl7B8Le0M7jd+gng/+oZ9wxn3FoAJcZTANQ+bb8HAXgKFKddXAfdgwDK5Sb7kxdgq2rPAQAA//8DzUKfAAAABklEQVQDADY2V66HUBBNAAAAAElFTkSuQmCC","NoHands/normal":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE7klEQVR4AeyYPZLUMBCFbaogooiIiIk4AgFnIOAkHISTEHAGAo5ARLzRRhQRBIM+rXuqLaulljyyi1oov5XUv6/faIbdeTI98n//BXjkF2A64wZcguglBPdxz5ECxKEvP+6mEsLoMS6shzxHCXCRoWtTqTiEqIXv9h8hQBy+lSlChJzhIowWYDX8/PrVBMJg2QcfEOcRIowWQGZZrXpIceRs4hu5niLAyIFaa48UwHz/Lld7xTVnUwFmLRXTtR0lwOX3t+8T0FebIYHFFB8QP7nUAME2RIQRAsThA+H4QJ5B4qHhBznkSsqyv7kItxQAcqvhNXkGAmKzVmLAMvAqbLHFPivHjkOPAEIgXeOVt7hAHjBcCcSAUp3Fl/aX8+L2LZYAUmyzQi6HXLtnb99MQPtyudqmY8kF2iZ7naP3wb/hrGxT2K8eS4D4aurCsl9lFw4Qv1zgMm1EKKRdXeRzoIbsOdcgPNPVyrMEmK2m2FNYxed5tlxu+zzbNVIenHOFF3u2kCXAtQ7JGr8+fZk0roEnbTQX9por+xqtqgBcJYpQHLDPgThPw1xui40e9LJy4Ajwl+Lwg6oABPVAN9d7by2do/fefG/cMAEgAHHAvgfkgp5cb05JgOsHISSef3y/qYkN38ZxkIHecEjbYcOHnbdMWLMfgMHe/52gbkIhGklTzqNAD3pJfc5wkXPrWroBq1q6EQ05SwCE9Fnso1Z60VPqc4YTZ1bO7D2oCXB9G1CMwmkDiGDHfyToSW/pyTnHLfjN6x98rrfARgQSgSbA+QxoDoggHBZ7cXhiazeAGLASAYO3AbGDsYubVwBmuDZKhr/aCToKFofEXqXTIgDFZFh9teJ3AEtjYoaDXst1f/hr66FjjtuDp/CzVQBKbYbHCCDGOhK6R06E1t49AmR7QAZogtnAHUZq0wN4y9Ti9ggQr37aAHIQTe17z9Skdlpnsem3QhpSPO8RwCwMKQgDM8jpoAagpjOlKWyIADCAMIC8ALsHEs9KDeDJ64npFeBy//mrqx/kBQzkgcSzeposXLreBr0CeHhtYhjIg03iQEO3AC9evRxIq630Hi7dAvy8u29jOTB6D5duAVrneRpuTAta6/fG9wjg/gAUUgwue+/amtP7QdgjgHeGfyJulwDe996fjs8Lb46Xg/VqtAjA/7NgevnhnVXPtDNQC8xChkNxgiMwItdmrwDx9375P1yX2PsK6Fqt+7S38GMNtVwieAUI9ewnJWJH3s5zq54eAeKrr6mjsLpy0XUrQrFY5UfaCy5w0mnLuXoLPALousU9xEAxaIeT2qBUotXXLQAKo3yuISRBztdjoxbI5cIBLjmfx9YtAMVpDAH2OUBaIxeTs+kc9rkYbPSGA/teeASQLxvNHhAxncrBMB6oFHNb68mf3SFZf38ZjtvHI8A2a2uZIQS2rtta6AFC1epwIab6eAWItwBVU4QOQoR1mBAMDZZ+9ArbycOLOBNeAShA0xzwacQYyGroAM9e57IPObFuWNNH7OmaxmXPLQJkCxSMK0IM0YJQd5UfzkOekQKkhNOBOBPDmgO+4ThSgNwwDM5vayDnH247SwAGBgyICEDO2A7DGQIwKAMD9ocNm2t0hgDC4/ThIXKGAPLKswJ4IIbsOR+GMwRgOIZlaAFn7IfjLAEYlKEFnE/BmQLcZOC9Rf4CAAD//wwUzfYAAAAGSURBVAMAkTjvnyCwOHEAAAAASUVORK5CYII=","NoHands/sprint":"data:image/png;base64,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","NoHands/hit":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFf0lEQVR4AeyZS64URxBFqy17YtkDtuFVeCFegUe2JU9t2VMkYMQKWAirYBsMQExAauKkMkpRWRn5reoSAlT3Rcb/RnR2vw/fLV/5v28L+MovwFK7AfcTFkTNEo5uSS+3ZmkB9/ubX0ksFiCgEdS535+/XEqQWiFO5BFPdYbcAnIEcrYeguvgtSRdjsTRU8TQQy6wyejA2rJvgRsR8dVfVIot2EX2PmH47iS5KZKzIyy2lidwVe4qJTHYRa5P7gbgvN1+eY1cotwlBmf9y2b425+/L8BLwwfUz22Q8/ASIvfiDN4CQlMpoIMHXcgc8tghtWDOpr5BGTjXZvAWwOCA3kjA+UsCnAGckYDzBt4CNkGDSngFcrnxam9cOZsJcGuZmKHjWQu4f/zv6QLs1WZI4DHFB9RPLjWA2E5ZwhkLCMML4fBAnkGC0vGFHHI1JZ4PX8KRC4DcZnhLnoGA2jxJDIgDb8KiLfTZOCaUkQUogVSGKw+XH/79G7EB5AHDlUAM2CSLojWNL+2vukS3P94CtNhOQiCHtCWEQWrP5VpbGk8NkNptjj1L3I6zsS1y3jzeAsKraQvreZPtKMSqK0defTVpc23NUh5xOXg53gJutrlNxp7C+vWsJNA1nnMLbLytk+ZqnJVpDDp+kWM/B5Bs8eG3vxYLKVx8GEADqKNnT9oYm+vFWy6cybfw8tTu3QD1h7cCCsUB5xwgS+Oc70gbPejl1YQjwF+Kww+qCyBoBhDW/BZCNsbmao2j5WkLgDyAMEMBzi0gFhBLDcD5DJQWsH4QQubHV892/bHhSx2WcM6fxnu6zbU1NR4/HFRXiQ0feszLfgDiLy0AvwvbhCAaaVN0zoDzDKgBtAZnelkdLqr3yuYF0FgbIdG1GYSsbs8aMyttTc701JrocEJHonNuQW0B69uAYhROG0AEO/5Hgp701p7oOW7id6+/+LJ/E8RusVuCOi0BtT1aWg4sQftHe3F4Yms3gBiwWQKG1gbEnowpbq0LYIa1UTL8aifoUfA4JPYqnZ4FUEyHtVcr/A0gNibmdNArXnd+89N+OW7qc2XvAii0Gx4jgBjyTNgeuSX09h5ZQLYHZIAlmA2cMFKbHqC1TC1uZgHh6qcNIAfR1D6rU5PaaZ1os2+FNKSozyzALQwpCAM3qNFBDUDNxpSusFMWAAMIA8grsLdA45HUAC15IzGjC7i//eOfpn6QVzBQCzQe2dIkchl6G4wuoIXXLoaBWrBLPNEwvICfnvx8Iq2+0jNchhfw/u27PpYnRs9wGV5A7zzfy43pQW/90fiRBTR/ACopBtdzq+zNGf0gHFlA6wxfRNzUAlrfe58GPi9ac1o5eK/GyAJuT17879Vz7QzUA7eQ44ic7C9qTuTWPLKATYXZV2BTrFM5onfLAvgJK8WG6hFENgUbFKdnyhO9WK22gPAbX+6nt3jl1uIOodV/5CHtBZccR2zSt7iE2gIkv/2BGGjP6IukNihl9fpKCwivvleQ7bL5nB+SIOcbsVEL5HLhAJecD1v0ubegtADyq4CAFwRpCy8utdsczqlf9VJvjanJ6QVIg+ZviwzTAqlZfeLw3d/20sJHLICaYQmRFPppoAeQBtPDS43i/wzpn5mJ24E/bIjRkuB82iIYGsSe9JJjeHp5hiT9ctQN0HpIyK2LgDTA0QNyLCQ31BV56FNbQNgur3YKYQEhEe6Df4UdpuUsVdfceBbhPsM8awugY0pEdXw90Dwrybe6PePrgc2152KNlgUUC0w6Icr3aDBZaiz9qgUwMIA1SwCqY3sYrlgAgzIw4PywYXONrliA8rh8eIhcsQB95ZEAHixDz+gPwxULYDiGZWgFOvaH46oFMChDK9AvwZULOGTg2SKfAQAA//8rV9PPAAAABklEQVQDAMZxQ65aTUr6AAAAAElFTkSuQmCC","trotter":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABHUlEQVR4AdyTLQ7CQBCFp4QgEYQgEASNRiE4BRLBITgG4QwIJIIzIFAIFIIgqipIJYKAWOY1bLvbdltayk/a7Nedvp3u68ymFfrw9RcGgosEPGkDGtDE8ENaBWI2GRHgF9XNTDqn6SPNQM/O8ZRk4H0l9twfbRoP+ghRhUnHeoQkg0hyHsFkoH2luvHzPAhVSV2pTkr+bDLwE94Nymlg7H9Su0znUM4WWdPFisByuyMVtAg6UHUZ87rFaCOuRUKcHAK37YHSuMzXJOGd8afzFIw4g2C1gOhHBtUqEXihgmunQZK49EpIFMI+e9Ldcb057VZvN/0Ud7VBrJ1D2AAJhfJVg8ztkaUmtUmtwLK6LQK1QY+y0hwNScLG/g/3AAAA//8tXynYAAAABklEQVQDAAITix9XdPK5AAAAAElFTkSuQmCC","grave":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABNklEQVR4nO3aPW7CQBAF4DdPe6LUKCdJQU2VgmOkpkpBkZMgCqoUFLnORolsyVoR2RCY3dWbr0L8zZ/tkQxACCGEEEIIkqxS3NxKPlaj8OPx8+KLq9WTe17WQuE1G2EexS8tfOp8/sJm8/LwHNli8aPd7uP3O9BxA5rHVqfvdRQQ4tjy9D2OAkIcawb/2feTnV8FIY4QR4hLnsH+Ot/L5++5QeYQ4pJnsHKy4+Q9J14ixBHiCHGEOEIcIY4Ql2oGr7n/R4Q4QhwhjhBHiCPEEeIIcYQ4QhwhLv3jsw/93f6GmObRgDw+eFs/w9NcvO3+kG9pRroih+xd9DWmuQ3NsHteA3LLxZeGXHPV+wGn91f0gAvfZ9v9Ab0Ycl10ClgvF8E5xYAW12WdrcEW//YbQgghhIAufQNsKkyckQZnaQAAAABJRU5ErkJggg=="};
 // ---- Shared by PihMaps and PihTools: small helpers, windows, menus and the color picker ----
 
@@ -970,18 +1002,20 @@ const GAME = {
 //   on.hover(p or null)                                   while nothing is down
 //   on.changed()                                          when it was zoomed, moved or resized
 // p is { x, y, sx, sy, button, shift, alt, ctrl, touch, pressure }. more holds the places in between, for smooth lines.
+// With calm, a finger only starts to draw when it moves, stays for a moment or lets go, so two fingers that zoom never draw or
+// fill anything. on.onLift(p) tells which tools wait until it lets go.
 // Two fingers, the middle button or Space with a drag move the picture. After a pen was used, one finger moves it too.
 
 class Viewport {
-  constructor(canvas, on, { min = 0.05, max = 16 } = {}) {
-    Object.assign(this, { canvas, on, min, max, x: 0, y: 0, zoom: 1, fitted: true, box: [0, 0, 100, 100], space: false, hand: false, pad: 0.94 });
-    this.pointers = new Map(); this.mode = null; this.pen = false; this.lines = 0;
+  constructor(canvas, on, { min = 0.05, max = 16, calm = false } = {}) {
+    Object.assign(this, { canvas, on, min, max, calm, x: 0, y: 0, zoom: 1, fitted: true, box: [0, 0, 100, 100], space: false, hand: false, pad: 0.94 });
+    this.pointers = new Map(); this.mode = null; this.pen = false; this.lines = 0; this.held = null;
     canvas.style.touchAction = 'none';
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     canvas.addEventListener('pointerdown', e => this.down(e));
     canvas.addEventListener('pointermove', e => this.move(e));
     canvas.addEventListener('pointerup', e => this.up(e));
-    canvas.addEventListener('pointercancel', e => { this.pointers.delete(e.pointerId); if (this.mode === 'draw' && this.drawer === e.pointerId) { this.mode = null; this.on.cancel(); } else if (!this.pointers.size) this.mode = null; });
+    canvas.addEventListener('pointercancel', e => { this.release(); this.pointers.delete(e.pointerId); if (this.mode === 'draw' && this.drawer === e.pointerId) { this.mode = null; this.on.cancel(); } else if (this.calm && this.mode === 'pinch') this.oneLeft(); else if (!this.pointers.size) this.mode = null; });
     canvas.addEventListener('pointerleave', e => { if (!this.mode && e.pointerType !== 'touch') this.on.hover(null); });
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
@@ -1045,12 +1079,16 @@ class Viewport {
 
   down(e) {
     if (e.pointerType === 'pen') this.pen = true;
+    // The hand that rests on the screen while the pen draws, or that comes down late in a line, does nothing.
+    if (this.calm && e.pointerType === 'touch' && this.mode === 'draw' && (this.drawerType === 'pen' || performance.now() - this.began > 350)) return;
+    // The pen comes down with the hand already there: the pen is what counts.
+    if (this.calm && e.pointerType === 'pen' && this.mode) { this.release(); if (this.mode === 'draw') this.on.cancel(); this.mode = null; this.pointers.clear(); }
     this.pointers.set(e.pointerId, this.at(e));
     try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     if (e.pointerType === 'touch' && this.pointers.size >= 2) {
       // A second finger: what the first one started is taken back, and both move the picture.
-      if (this.mode === 'draw') this.on.cancel();
+      if (this.held) this.release(); else if (this.mode === 'draw') this.on.cancel();
       this.mode = 'pinch'; this.pinch = this.fingers();
       return;
     }
@@ -1061,8 +1099,20 @@ class Viewport {
       return;
     }
     if (e.button !== 0 && e.button !== 2) return;
-    this.mode = 'draw'; this.drawer = e.pointerId; this.button = e.button;
-    this.on.down(this.point(e));
+    this.mode = 'draw'; this.drawer = e.pointerId; this.drawerType = e.pointerType; this.began = performance.now(); this.button = e.button;
+    const p = this.point(e);
+    if (this.calm && p.touch) { const wait = this.on.onLift && this.on.onLift(p); this.held = { p, wait, timer: wait ? 0 : setTimeout(() => this.begin(), 90) }; return; }
+    this.on.down(p);
+  }
+  // What a finger was held back for: it draws after all.
+  begin() { const { p } = this.held; this.release(); this.on.down(p); }
+  release() { if (this.held) { clearTimeout(this.held.timer); this.held = null; } }
+  // One of two fingers was lifted: the other one goes on moving the picture.
+  oneLeft() {
+    if (this.pointers.size > 1) { this.pinch = this.fingers(); return; }
+    this.mode = this.pointers.size ? 'pan' : null;
+    if (this.mode) this.last = [...this.pointers.values()][0];
+    this.cursor();
   }
   fingers() {
     const [a, b] = [...this.pointers.values()];
@@ -1078,26 +1128,36 @@ class Viewport {
       this.pinch = now; this.fitted = false;
       this.on.changed();
     } else if (this.mode === 'pan') {
+      if (this.calm && !this.pointers.has(e.pointerId)) return;
       const [sx, sy] = this.at(e);
       this.shift(this.last[0] - sx, this.last[1] - sy);
       this.last = [sx, sy];
     } else if (this.mode === 'draw') {
       if (e.pointerId !== this.drawer) return;
+      if (this.held) {
+        const [sx, sy] = this.at(e), { p, wait } = this.held;
+        if (wait || Math.hypot(sx - p.sx, sy - p.sy) < 5) return;
+        this.begin();
+      }
       const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
       this.on.move(this.point(e), (all.length > 1 ? all : [e]).map(v => this.point(v)));
     } else if (e.pointerType !== 'touch') this.on.hover(this.point(e));
   }
   up(e) {
-    this.pointers.delete(e.pointerId);
+    const known = this.pointers.delete(e.pointerId);
+    if (this.calm && !known) return;
     if (this.mode === 'draw') {
       if (e.pointerId !== this.drawer) return;
+      // A tap. Tools that waited work where the finger let go.
+      if (this.held) { if (this.held.wait) this.held.p = this.point(e); this.begin(); if (this.mode !== 'draw') return; }
       this.mode = null;
       this.on.up(this.point(e));
       if (e.pointerType !== 'touch') this.on.hover(this.point(e));
-    } else if (!this.pointers.size || this.mode === 'pan') { this.mode = null; this.cursor(); }
+    } else if (this.calm && this.mode === 'pinch') this.oneLeft();
+    else if (!this.pointers.size || this.mode === 'pan') { this.mode = null; this.cursor(); }
   }
   // Forgets what is being drawn, for Escape.
-  drop() { if (this.mode === 'draw') { this.mode = 'done'; this.on.cancel(); } }
+  drop() { if (this.mode === 'draw') { this.mode = 'done'; if (this.held) this.release(); else this.on.cancel(); } }
 }
 
 // ---- Pixels ----
@@ -1520,10 +1580,20 @@ const resizeDoc = (doc, size) => ({ ...doc, size, frames: doc.frames.map(f => ({
 
 // ---- Pictures ----
 
-const canvases = new WeakMap();
+// A drawing that is being changed is a new picture for every movement. While canvasOf.again is on, the canvases of the last few
+// of those are used again: making one each time is slow on a tablet.
+const canvases = new WeakMap(), reused = [];
 function canvasOf(px) {
   let c = canvases.get(px);
-  if (!c) { const n = sideOf(px); canvases.set(px, c = makeCanvas(n)); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px), n, n), 0, 0); }
+  if (!c) {
+    const n = sideOf(px);
+    if (canvasOf.again) {
+      const at = reused.length >= 12 ? reused.findIndex(r => r.c.width === n) : -1, old = at >= 0 ? reused.splice(at, 1)[0] : null;
+      if (old) canvases.delete(old.px); else if (reused.length >= 12) reused.shift();
+      c = old ? old.c : makeCanvas(n); reused.push({ px, c });
+    } else c = makeCanvas(n);
+    canvases.set(px, c); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px), n, n), 0, 0);
+  }
   return c;
 }
 const pngOf = px => toBlob(canvasOf(px));
@@ -2102,7 +2172,8 @@ const inside = p => { const n = side(), x = Math.floor(p.x), y = Math.floor(p.y)
 
 // ---- Selecting ----
 
-const HANDLE = 5;
+// The squares to pull it by are bigger for fingers.
+const coarse = window.matchMedia('(pointer: coarse)'), HANDLE = () => coarse.matches ? 8 : 5;
 // The box around what is selected: { x, y, w, h, a }, x and y are its middle.
 const pickedBox = () => W.float || (W.sel ? { x: W.sel.x + W.sel.w / 2, y: W.sel.y + W.sel.h / 2, w: W.sel.w, h: W.sel.h, a: 0 } : null);
 // The places to pull it by, on the screen: eight around it, and one above to turn it.
@@ -2114,7 +2185,7 @@ function handlesOf(b) {
 }
 function handleAt(p) {
   const b = pickedBox(); if (!b) return null;
-  const reach = p.touch ? 18 : 9, all = handlesOf(b), small = Math.min(b.w, b.h) * view.zoom < 26;
+  const reach = p.touch ? 24 : 9, all = handlesOf(b), small = Math.min(b.w, b.h) * view.zoom < 26;
   let best = null, far = reach;
   for (const [k, [x, y]] of Object.entries(all)) { if (small && k !== 'spin' && k.includes('0')) continue; const d = Math.hypot(x - p.sx, y - p.sy); if (d < far) { far = d; best = k; } }
   return best;
@@ -2312,7 +2383,7 @@ const TOOLS = {
   }), key: 'P', icon: 'brush', tip: 'Draws round, for coloring' },
   eraser: { ...brush('Eraser', () => ({ round: true, rgba: [0, 0, 0, Math.round(prefs.solid * 2.55)], kind: 'erase' })), key: 'E', icon: 'eraser', tip: 'Makes pixels see-through again' },
   fill: {
-    name: 'Fill', key: 'G', icon: 'fill', tip: 'Fills an area of one color',
+    once: true, name: 'Fill', key: 'G', icon: 'fill', tip: 'Fills an area of one color',
     down(p) {
       if (p.alt) { pickColor(p); return; }
       const at = inside(p); if (!at || !canDraw()) return;
@@ -2324,7 +2395,7 @@ const TOOLS = {
     move() {}, up() {}, cancel() {}, cursor: () => 'crosshair', draw: drawCell,
   },
   text: {
-    name: 'Text', key: 'A', icon: 'text', tip: 'Click where the words go',
+    once: true, name: 'Text', key: 'A', icon: 'text', tip: 'Click where the words go',
     async down(p) { const at = [p.x, p.y]; view.mode = null; if (canDraw()) await askText(at); },
     move() {}, up() {}, cancel() {}, cursor: () => 'text', draw() {},
   },
@@ -2333,7 +2404,7 @@ const TOOLS = {
     down(p) { pickColor(p); }, move(p) { pickColor(p); }, up() { if (prefs.tool === 'pick') setTool(this.before && this.before !== 'pick' ? this.before : 'pencil'); }, cancel() {}, cursor: () => 'crosshair', draw: drawCell,
   },
   swap: {
-    name: 'Swap a color', key: 'R', icon: 'swap', tip: 'Click a color: it becomes Color 1 in all the pictures',
+    once: true, name: 'Swap a color', key: 'R', icon: 'swap', tip: 'Click a color: it becomes Color 1 in all the pictures',
     down(p) {
       const at = inside(p); if (!at) return;
       const i = (at[1] * side() + at[0]) * 4, px = here()[i + 3] ? here() : flatOf(W.doc, W.frame), was = [px[i], px[i + 1], px[i + 2]], css = p.button === 2 ? prefs.two : prefs.one, to = rgbaOf(css);
@@ -2345,7 +2416,7 @@ const TOOLS = {
     },
     move() {}, up() {}, cancel() {}, cursor: () => 'crosshair', draw: drawCell,
   },
-  zoom: { name: 'Magnifier', key: 'Z', icon: 'zoom', tip: 'Click to come closer, right-click to go back', down(p) { view.zoomAt(p.sx, p.sy, p.button === 2 ? 1 / 1.5 : 1.5); }, move() {}, up() {}, cancel() {}, cursor: () => 'zoom-in', draw() {} },
+  zoom: { once: true, name: 'Magnifier', key: 'Z', icon: 'zoom', tip: 'Click to come closer, right-click to go back', down(p) { view.zoomAt(p.sx, p.sy, p.button === 2 ? 1 / 1.5 : 1.5); }, move() {}, up() {}, cancel() {}, cursor: () => 'zoom-in', draw() {} },
   move: {
     name: 'Move', key: 'M', icon: 'move', tip: 'Drags everything on this layer',
     down(p) { if (!canDraw()) return; if (isEmpty(here())) { toast('This layer is empty.'); return; } drag = { from: p, start: null }; },
@@ -2739,7 +2810,8 @@ function layerRow(l) {
   const eye = h('button', { class: 'eye' + (l.vis ? '' : ' off'), type: 'button', title: l.vis ? 'Hide' : 'Show', 'aria-label': (l.vis ? 'Hide ' : 'Show ') + l.name, html: icon(l.vis ? 'eye' : 'eyeoff', 16), onclick: e => { e.stopPropagation(); commit(l.vis ? 'Hide layer' : 'Show layer', { doc: withLayer(W.doc, l.id, { vis: !l.vis }) }); } });
   const row = h('div', { class: 'layer' + (l.id === W.layer ? ' on' : ''), title: 'Click to draw on it. Drag to change the order. Double-click to rename it' }, eye, thumb(pxOf(W.doc, W.frame, l.id), 32), h('span', { class: 'layer-name' }, l.name), l.solid < 100 && h('span', { class: 'dim' }, l.solid + '%'));
   row.ondblclick = e => { if (!e.target.closest('.eye')) renameLayer(l.id); };
-  row.oncontextmenu = e => { e.preventDefault(); goLayer(l.id); openMenu([{ text: 'Rename...', run: () => renameLayer(l.id) }, { text: 'Copy', run: copyLayer }, { text: 'Merge with the layer under it', run: mergeLayer }, null, { text: 'Delete', off: layersOf(W.doc).length < 2, run: deleteLayer }], { x: e.clientX, y: e.clientY }); };
+  row.menu = e => { goLayer(l.id); openMenu([{ text: 'Rename...', run: () => renameLayer(l.id) }, { text: 'Copy', run: copyLayer }, { text: 'Merge with the layer under it', run: mergeLayer }, null, { text: 'Delete', off: layersOf(W.doc).length < 2, run: deleteLayer }], { x: e.clientX, y: e.clientY }); };
+  row.oncontextmenu = e => { e.preventDefault(); if (!fingerHeld) row.menu(e); };
   dragRow(row, l.id);
   return row;
 }
@@ -2748,24 +2820,39 @@ async function renameLayer(id) {
   const l = layerIn(W.doc, id), name = h('input', { class: 'field', maxlength: MAX_NAME, value: l.name });
   if (await ask({ title: 'Name of the layer', width: 320, body: name, buttons: [{ text: 'Cancel', value: null }, { text: 'OK', value: true, kind: 'go' }] }) && name.value.trim()) commit('Rename layer', { doc: withLayer(W.doc, id, { name: name.value.trim() }) });
 }
+// A finger scrolls a list. Only after it was held still for a moment it drags, and letting go then opens the menu.
+// start(held): what a drag needs. held.on: it may drag. held.stop() when it is over.
+let fingerHeld = false;          // Android's own long press comes meanwhile, and is not for the menu then
+function holdFirst(el, e) {
+  if (e.pointerType !== 'touch') return { on: true, touch: false, stop() {} };
+  const held = { on: false, touch: true, timer: setTimeout(() => { held.on = fingerHeld = true; el.classList.add('held'); if (navigator.vibrate) navigator.vibrate(12); }, 300), stop() { clearTimeout(held.timer); el.classList.remove('held'); el.removeEventListener('touchmove', keep); setTimeout(() => { fingerHeld = false; }, 60); } };
+  const keep = ev => { if (held.on && ev.cancelable) ev.preventDefault(); };
+  el.addEventListener('touchmove', keep, { passive: false });
+  return held;
+}
 // Drags a row of the layers to another place.
 function dragRow(row, id) {
   row.addEventListener('pointerdown', e => {
     if (e.button || e.target.closest('button')) return;
-    const list = row.parentElement, from = e.clientY;
-    let to = null;
+    const list = row.parentElement, from = e.clientY, held = holdFirst(row, e);
+    let to = null, gone = false;
     const move = ev => {
-      if (!layerDrag && Math.abs(ev.clientY - from) < 5) return;
+      if (ev.pointerId !== e.pointerId || (!layerDrag && Math.abs(ev.clientY - from) < (held.touch ? 9 : 5))) return;
+      if (!held.on) { gone = true; clearTimeout(held.timer); }
+      if (gone) return;
       if (!layerDrag) { layerDrag = id; row.setPointerCapture(e.pointerId); row.classList.add('dragged'); }
       const rows = [...list.children], k = rows.findIndex(r => { const b = r.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; });
       rows.forEach((r, i) => { r.classList.toggle('drop-above', i === (k < 0 ? -1 : k)); r.classList.toggle('drop-below', k < 0 && i === rows.length - 1); });
       to = rows.length - (k < 0 ? rows.length : k);      // the list on the screen starts with the top layer
     };
-    const up = () => {
+    const up = ev => {
+      if (ev.pointerId !== e.pointerId) return;
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
-      const dragged = layerDrag; layerDrag = null;
+      const dragged = layerDrag, off = gone || ev.type === 'pointercancel'; layerDrag = null; held.stop();
       list.querySelectorAll('.drop-above, .drop-below, .dragged').forEach(r => r.classList.remove('drop-above', 'drop-below', 'dragged'));
-      if (dragged && to !== null) moveLayer(id, to); else if (!dragged && id !== 'pig') goLayer(id);
+      // Taken over by the browser, for scrolling: nothing was meant for this row.
+      if (off) { if (dragged) refresh(); return; }
+      if (dragged && to !== null) moveLayer(id, to); else if (!dragged && id !== 'pig') { goLayer(id); if (held.touch && held.on) row.menu(ev); }
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   });
@@ -2809,26 +2896,33 @@ function makeCell(f, i) {
   c.addEventListener('pointerdown', e => {
     if (e.button) return;
     PLAY.stop();
-    const from = [e.clientX, e.clientY], list = c.parentElement;
-    let to = null, moved = false;
+    const from = [e.clientX, e.clientY], list = c.parentElement, held = holdFirst(c, e);
+    let to = null, moved = false, gone = false;
     const move = ev => {
-      if (!moved && Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) < 6) return;
+      if (ev.pointerId !== e.pointerId || (!moved && Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) < (held.touch ? 9 : 6))) return;
+      if (!held.on) { gone = true; clearTimeout(held.timer); }
+      if (gone) return;
       if (!moved) { moved = true; c.setPointerCapture(e.pointerId); if (!W.marks.has(c.at)) goFrame(c.at); c.classList.add('dragged'); }
       const all = [...list.children], k = all.findIndex(r => { const b = r.getBoundingClientRect(); return ev.clientX < b.left + b.width / 2; });
       to = k < 0 ? all.length : k;
       all.forEach((r, n) => { r.classList.toggle('drop-left', n === to); r.classList.toggle('drop-right', to === all.length && n === all.length - 1); });
     };
     const up = ev => {
+      if (ev.pointerId !== e.pointerId) return;
+      held.stop();
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
       list.querySelectorAll('.drop-left, .drop-right, .dragged').forEach(r => r.classList.remove('drop-left', 'drop-right', 'dragged'));
       if (moved) { if (to !== null && ev.type === 'pointerup') moveFrames(chosen(), to); return; }
+      if (gone || ev.type === 'pointercancel') return;
+      if (held.touch && held.on) { c.menu(ev); return; }
       if (e.ctrlKey || e.metaKey) { if (!W.marks.size) W.marks.add(W.frame); if (W.marks.has(c.at) && W.marks.size > 1) W.marks.delete(c.at); else W.marks.add(c.at); goFrame(W.marks.has(c.at) ? c.at : [...W.marks][0], true); }
       else if (e.shiftKey) { const [a, b] = [Math.min(W.frame, c.at), Math.max(W.frame, c.at)], was = W.frame; W.marks = new Set(Array.from({ length: b - a + 1 }, (_, n) => a + n)); goFrame(was, true); }
       else goFrame(c.at);
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   });
-  c.oncontextmenu = e => { e.preventDefault(); if (!W.marks.has(c.at)) goFrame(c.at); openMenu([{ text: 'Copy', key: 'Ctrl+C', run: copyFrames }, { text: 'Paste after it', key: 'Ctrl+V', off: !clip || !clip.frames, run: pasteFrames }, { text: 'Copy ' + frameWord(), key: 'D', run: copyFrameHere }, null, { text: 'Delete', run: deleteFrames }], { x: e.clientX, y: e.clientY }); };
+  c.oncontextmenu = e => { e.preventDefault(); if (!fingerHeld) c.menu(e); };
+  c.menu = e => { if (!W.marks.has(c.at)) goFrame(c.at); openMenu([{ text: 'Copy', key: 'Ctrl+C', run: copyFrames }, { text: 'Paste after it', key: 'Ctrl+V', off: !clip || !clip.frames, run: pasteFrames }, { text: 'Copy ' + frameWord(), key: 'D', run: copyFrameHere }, null, { text: 'Delete', run: deleteFrames }], { x: e.clientX, y: e.clientY }); };
   c.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); goFrame(c.at); } };
   return c;
 }
@@ -2952,7 +3046,8 @@ const view = new Viewport($('canvas'), {
   hover: p => { mouse = p; view.cursor(); redraw(); refreshStatus(); },
   changed: () => { if (mouse) [mouse.x, mouse.y] = view.toMap(mouse.sx, mouse.sy); redraw(); refreshStatus(); },
   cursor: () => W ? tool().cursor() : 'default',
-}, { min: 0.5, max: 64 });
+  onLift: () => !!W && !PLAY.on && !!tool().once,
+}, { min: 0.5, max: 64, calm: true });
 view.pad = 0.94;
 view.snap = z => z * view.ratio >= 3 ? Math.floor(z * view.ratio) / view.ratio : z;     // whole pixels look best
 const ctx = view.canvas.getContext('2d', { alpha: false });
@@ -2962,19 +3057,35 @@ const ctx = view.canvas.getContext('2d', { alpha: false });
 let waiting = 0;
 function redraw() { if (!waiting) waiting = requestAnimationFrame(() => { waiting = 0; paintScreen(); }); }
 const FLOORS = { checks: ['#ffffff', '#eaeef3'], grass: ['rgb(118,174,74)', 'rgb(128,186,82)'], dark: ['#2b2b2b', '#353535'] };
-function paintScreen() {
-  const k = view.ratio, g = ctx, css = getComputedStyle(document.documentElement);
+// What lies under the picture: the stage, a shadow and the floor. It is only drawn again when the picture is somewhere else.
+const under = { key: '', canvas: makeCanvas(1) };
+function floorUnder(k, n, x0, y0, wide) {
+  const c = view.canvas, key = [c.width, c.height, k, n, x0, y0, wide, prefs.floor, prefs.dark].join();
+  if (under.key === key) return under.canvas;
+  under.key = key;
+  if (under.canvas.width !== c.width || under.canvas.height !== c.height) { under.canvas.width = c.width; under.canvas.height = c.height; }
+  const g = under.canvas.getContext('2d', { alpha: false }), css = getComputedStyle(document.documentElement);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  g.fillStyle = css.getPropertyValue('--stage'); g.fillRect(0, 0, view.canvas.width, view.canvas.height);
-  if (!W || !view.w) return;
-  const doc = now(), i = PLAY.on ? PLAY.frame : W.frame, n = sizeOf(doc, Math.max(0, i)), z = view.zoom, [x0, y0] = view.toScreen(0, 0), wide = n * z;
+  g.fillStyle = css.getPropertyValue('--stage'); g.fillRect(0, 0, c.width, c.height);
   g.setTransform(k, 0, 0, k, 0, 0);
-  g.save(); g.shadowColor = css.getPropertyValue('--shade'); g.shadowBlur = 16; g.shadowOffsetY = 3; g.fillStyle = '#fff'; g.fillRect(x0, y0, wide, wide); g.restore();
-  // The floor under the picture. Its squares are as big as some whole pixels.
-  const [a, b] = FLOORS[prefs.floor] || FLOORS.checks, step = n >= 48 ? n / 16 : n / 8;
-  g.save(); g.beginPath(); g.rect(x0, y0, wide, wide); g.clip();
+  // A soft shadow out of a few thin ones. A blurred one is slow, and this is drawn all the time while the picture moves.
+  g.save(); g.fillStyle = css.getPropertyValue('--shade'); g.globalAlpha = 0.3; for (const r of [10, 7, 5, 3, 1]) { g.beginPath(); g.roundRect(x0 - r, y0 - r + 3, wide + 2 * r, wide + 2 * r, r); g.fill(); } g.restore();
+  // Its squares are as big as some whole pixels.
+  const [a, b] = FLOORS[prefs.floor] || FLOORS.checks, step = n >= 48 ? n / 16 : n / 8, wideStep = step * wide / n;
   g.fillStyle = a; g.fillRect(x0, y0, wide, wide); g.fillStyle = b;
-  for (let v = 0; v < n / step; v++) for (let u = v % 2; u < n / step; u += 2) g.fillRect(x0 + u * step * z, y0 + v * step * z, step * z, step * z);
+  g.save(); g.beginPath(); g.rect(x0, y0, wide, wide); g.clip();
+  g.beginPath(); for (let v = 0; v < n / step; v++) for (let u = v % 2; u < n / step; u += 2) g.rect(x0 + u * wideStep, y0 + v * wideStep, wideStep, wideStep); g.fill();
+  g.restore();
+  return under.canvas;
+}
+function paintScreen() {
+  const k = view.ratio, g = ctx;
+  if (!W || !view.w) return;
+  canvasOf.again = !!W.live;
+  const doc = now(), i = PLAY.on ? PLAY.frame : W.frame, n = sizeOf(doc, Math.max(0, i)), z = view.zoom, [x0, y0] = view.toScreen(0, 0), wide = n * z;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(floorUnder(k, n, x0, y0, wide), 0, 0);
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.save(); g.beginPath(); g.rect(x0, y0, wide, wide); g.clip();
   g.imageSmoothingEnabled = z * k < 1;
   const put = (px, alpha = 1) => { g.globalAlpha = alpha; g.drawImage(canvasOf(px), x0, y0, wide, wide); g.globalAlpha = 1; };
   if (doc.kind === 'kill') {
@@ -3018,7 +3129,7 @@ function drawPicked(g) {
   g.beginPath(); g.moveTo(...p['0,-1']); g.lineTo(...p.spin); g.stroke();
   for (const [key, [x, y]] of Object.entries(p)) {
     if (tiny && key !== 'spin' && key.includes('0')) continue;
-    g.beginPath(); if (key === 'spin') g.arc(x, y, HANDLE + 1, 0, 7); else g.rect(x - HANDLE + 0.5, y - HANDLE + 0.5, HANDLE * 2 - 1, HANDLE * 2 - 1);
+    g.beginPath(); if (key === 'spin') g.arc(x, y, HANDLE() + 1, 0, 7); else g.rect(x - HANDLE() + 0.5, y - HANDLE() + 0.5, HANDLE() * 2 - 1, HANDLE() * 2 - 1);
     g.fill(); g.stroke();
   }
   g.restore();
@@ -3054,6 +3165,8 @@ function refreshTop() {
   const r = $('record'); r.hidden = !REPLAY.recording(); r.lastChild.textContent = REPLAY.frames.length;
   $('light').innerHTML = icon(prefs.dark ? 'sun' : 'moon', 18); $('light').title = prefs.dark ? 'Light colors' : 'Dark colors'; $('light').setAttribute('aria-label', $('light').title);
 }
+// Safari zooms the whole page with two fingers, whatever the page says.
+for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, e => e.preventDefault());
 function setDark(on) { prefs.dark = on; savePrefs(); document.documentElement.classList.toggle('dark', on); document.querySelector('meta[name=theme-color]').content = on ? '#202327' : '#eef3fa'; DESKTOP.dark(on); refresh(); }
 
 // ---- Menus ----
@@ -3349,6 +3462,7 @@ function showHelp() {
     h('p', {}, h('b', {}, 'A trail '), `is one drop, or up to ${MOST_DROPS} different ones. Press New drop at the bottom for another. The pig drops them in turn, from left to right.`),
     h('p', {}, h('b', {}, 'A kill animation '), 'is a row of frames. Copy a frame, change it a little, and go on. "Stays" makes a frame last longer. What you draw on the layer above the pig is in front of it, the one below is behind it.'),
     h('p', {}, h('b', {}, 'Selecting. '), 'Drag around a part. Then drag it, pull its corners, or turn it with the round handle. It stays loose until you click somewhere else.'),
+    h('p', {}, h('b', {}, 'With your fingers. '), 'One finger draws, two fingers move and zoom the picture. After you used a pen, one finger moves it too. Hold a layer, a frame or a drop for a moment to drag it, or let go to see what you can do with it.'),
     h('p', {}, h('b', {}, 'Your drawings '), 'are kept in this browser by themselves, on the first page. Save makes a file you can keep or send. "Send to the developer" sends it to the person who makes the game.')) });
 }
 
