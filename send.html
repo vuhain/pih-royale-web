@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Send to the developer</title>
+<p>The Windows programs PihTools and PihMaps use this page to send a file to the person who makes Pih Royale. There is nothing to do here.</p>
+<script>
+// The relay (Tools/worker) only takes files from this website. The Windows programs show their own page, not the website's,
+// so they open this one out of sight and hand it the file. Names that end in .example exist only inside those programs.
+const FROM = ['https://pihtools.example', 'https://pihmaps.example'], RELAY = 'https://pihtools-send.pihroyale-tools.workers.dev';
+window.addEventListener('message', async e => {
+  if (!FROM.includes(e.origin) || e.source !== parent || !e.data || !e.data.pihSend) return;
+  const answer = m => e.source.postMessage(m, e.origin);
+  try {
+    const res = await fetch(RELAY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(e.data.pihSend) });
+    const out = await res.json().catch(() => ({}));
+    answer(res.ok ? { ok: true } : { ok: false, message: out.message });
+  } catch (err) { answer({ ok: false, message: 'no connection.' }); }
+});
+if (parent !== window) for (const to of FROM) parent.postMessage({ ready: true }, to);
+</script>
+</html>

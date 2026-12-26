@@ -1,0 +1,14 @@
+{
+    "PihTools":  {
+                     "version":  "2.0",
+                     "size":  1257984,
+                     "sha256":  "93850101d7d07fb0cb3857d2b5482e7526764f28ddc8cfa47c76ff32ca6d176c",
+                     "notes":  "A new PihTools."
+                 },
+    "PihMaps":  {
+                    "version":  "1.0",
+                    "size":  1302016,
+                    "sha256":  "040ee3d3c480ac6bf7bebc1553046f30202bca389d854b873cedc466d9f159d2",
+                    "notes":  "The first PihMaps."
+                }
+}
