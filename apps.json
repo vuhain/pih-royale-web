@@ -1,14 +1,14 @@
 {
     "PihTools":  {
-                     "version":  "2.0",
-                     "size":  1257984,
-                     "sha256":  "93850101d7d07fb0cb3857d2b5482e7526764f28ddc8cfa47c76ff32ca6d176c",
-                     "notes":  "A new PihTools."
+                     "version":  "2.1",
+                     "size":  1259008,
+                     "sha256":  "96a74f4f18aa89b44bd2a7860696670da1d538b5a4b221789aa922ee28b49e7a",
+                     "notes":  "The website now has a download button. Nothing else changed."
                  },
     "PihMaps":  {
-                    "version":  "1.0",
-                    "size":  1302016,
-                    "sha256":  "040ee3d3c480ac6bf7bebc1553046f30202bca389d854b873cedc466d9f159d2",
-                    "notes":  "The first PihMaps."
+                    "version":  "1.1",
+                    "size":  1303040,
+                    "sha256":  "7602bf67b96c6ae0d98524c28f3139b199f4f865b0cc7e621fa5a7fb973afb75",
+                    "notes":  "The website now has a download button. Nothing else changed."
                 }
 }
