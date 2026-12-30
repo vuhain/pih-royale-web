@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="TemplateData/icon.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=50a16f5dbf">
+    <link rel="stylesheet" href="TemplateData/style.css?v=b4984cf4bb">
   </head>
   <body>
     <div class="page">
@@ -228,12 +228,12 @@
       var buildUrl = "Build";
       // The files keep their names from one version to the next. PublishWeb.ps1 puts a new mark here each
       // time, so a browser never mixes files it kept from the last version with new ones.
-      var version = "?v=50a16f5dbf";
+      var version = "?v=b4984cf4bb";
       var loaderUrl = buildUrl + "/Web.loader.js" + version;
 
       // The files of a new version have to be downloaded first, which takes longer than the start a player is used to. So
       // the page says why to anyone who last played an older version here.
-      const versionKey = "pih-version", thisVersion = "50a16f5dbf";
+      const versionKey = "pih-version", thisVersion = "b4984cf4bb";
       try {
         const last = localStorage.getItem(versionKey);
         if (last && last !== thisVersion) {
@@ -242,7 +242,7 @@
       } catch (e) {}
       // Browsers may show a page they kept for ten minutes. So the page asks for the number of the newest build, and loads
       // itself again if it is an older one. The game does the same while its main menu is open (Updater.cs).
-      const thisBuild = Number("16");
+      const thisBuild = Number("17");
       // Only when the website really gives out a page with that build. Just after a publish it can still be the old one,
       // and loading that again and again would never end.
       pih.loadBuild = async (build) => {
